@@ -1,85 +1,90 @@
 # Unihertz Atom (2018) — Omamobile port notes
 
-Status: **STAGE 0 — stock facts collected, sources locked down.**
+Status: **STAGE 0 complete** — stock facts + full hardware map recovered from the
+stock firmware's DTB/DTBO and the live device. Kernel base chosen.
 
-## Device identity (confirmed from the live unit over adb)
+## Device identity (confirmed from the live unit over adb + stock firmware)
 
 | Field | Value |
 |---|---|
 | Serial | `ATOMHZ0000033674` |
 | Model / codename | Atom (`atom`) — the **2018** Atom, *not* the 2020 Atom L/XL |
-| Board | `g35v63c2k_dfl` |
-| SoC | MediaTek **MT6763V** (Helio P23) — 8× Cortex-A53 (4×2.0 + 4×1.65 GHz), 64-bit ARMv8-A |
-| GPU | Mali-G71 (Bifrost) — `/dev/mali0` present |
-| RAM | 4 GB (MemTotal 3922864 kB) |
-| Storage | 64 GB eMMC (`mmcblk0`) |
-| Display | 240×432, density 120 (physical, from `wm size`/`density`) |
-| OS | Android 9 (Pie), vendor kernel **4.4.146** |
+| Board | `g39v63c2k_dfl` (scatter + preloader; `ro.product.board` says `g35…` — vendor typo in build prop) |
+| SoC | MediaTek **MT6763V** (Helio P23) — 8× Cortex-A53 (4×2.0 + 4×1.65 GHz), ARMv8-A |
+| GPU | Mali-G71 (Bifrost) |
+| RAM / storage | 4 GB (MemTotal 3922864 kB) / 64 GB eMMC (`mmcblk0`) |
+| Display | 240×432 (native), density 120 |
+| OS | Android 9, vendor kernel **4.4.146** |
 | Build | `Unihertz/Atom/Atom:9/PPR1.180610.011/root.20191114.164415:user/release-keys` |
-| Display ID | `Unihertz_Atom_20191114` |
-| Security patch | 2019-10-05 |
-| Bootloader | unlocked (per owner) |
-| Partition scheme | **single-slot, non-A/B** (`ro.build.ab_update` empty, no `_a`/`_b`) |
+| Bootloader | unlocked |
+| Partition scheme | **single-slot, non-A/B** |
 
-## Partition map (`/dev/block/platform/bootdevice/by-name`)
+## Hardware map (recovered from DTB + DTBO + kernel strings + live I²C probe)
 
-```
-boot_para  p1    expdb      p4    nvcfg   p6    nvdata  p7    metadata  p8
-protect1   p9    protect2   p10   seccfg  p11   sec1    p12   proinfo   p13
-md1img     p14   md1dsp     p15   spmfw   p16   sspm_1  p17   sspm_2    p18
-gz1        p19   gz2        p20   nvram   p21   lk      p22   lk2       p23
-boot       p24   logo       p25   odmdtbo p26   tee1    p27   tee2      p28
-vendor     p29   system     p30   cache   p31   userdata p32  flashinfo p33
-preloader_a = mmcblk0boot0, preloader_b = mmcblk0boot1
-```
+Root `compatible = "mediatek,mt6763"`. Serial console: `console=ttyMT0,921600n1`
+(from `/chosen/bootargs`) — that is the earlycon line for M1.
 
-Notes: `md1img` = modem firmware (closed). `odmdtbo` = the board's DTBO overlay
-(the Atom's own device-tree delta — high-value reverse target). `lk`/`lk2` =
-MediaTek Little Kernel bootloader. No `super` partition, no A/B.
+| Component | Chip | Bus / addr | Mainline status |
+|---|---|---|---|
+| SoC | MT6763V | — | `mtk-mainline/mt6763` fork (6.1-rc5): clk + pinctrl + dtsi |
+| PMIC (main) | **MT6356** | pwrap | needs port (mt6358/mt6357 close in mainline) |
+| Charger / Type-C | **MT6370** | i2c 0x34 | mainline `mt6370` mfd/charger/tcpc exists |
+| Display | **Novatek NT35695B** DSI cmd (AUO) | dsi0 | need driver (common MTK LCM; port from a published mt6763 tree) |
+| Backlight/bias | Richtek **RT5081** | — | need driver (name from `lcmname` = `…_auo_rt5081_drv`) |
+| Touch | **Focaltech FT5x06** | i2c 0x38 | mainline `edt-ft5x06` / `focaltech,fts` |
+| Accel + gyro | InvenSense **ICM-206xx** | i2c 0x69 | mainline `inv-mpu6050` IIO |
+| ALS / proximity | EM3071x / LTR578 / CM36686 (pick by probe) | i2c 0x51 | ltr559/ltr501 close; others need drivers |
+| Magnetometer | QST **QMC5983** | — | `qmc5883c` close; may need a small driver |
+| Fingerprint | Goodix | — | no mainline (hard) |
+| Camera main | ? | i2c 0x1a | MTK ISP has no mainline driver (hard) |
+| Camera sub | ? | i2c 0x10 | same |
+| Wi-Fi / BT | MTK combo (`mediatek,wifi` @ 0x180f0000) | — | no mainline driver (hard) |
+| USB | `mtk-usb` (MTK musb) | — | mainline `mtk-musb` |
+| Misc | MTK vibrator, RGB LED, button backlight | — | trivial |
 
 ## Access constraints
 
-- Stock `user` build, SELinux enforcing, **no root** → shell user (`uid 2000`) cannot read
-  `/proc/cmdline`, `/proc/partitions`, `/sys/firmware/fdt`, `/proc/device-tree`, or the
-  `boot` partition.
-- `adb root` unavailable (release-keys user build).
-- Therefore the DTB must be recovered from the **stock firmware image** (contains
-  `boot.img`, which embeds the board DTB), not pulled from the live device.
+- Stock `user` build, SELinux enforcing, **no root** → shell cannot read
+  `/proc/cmdline`, `/sys/firmware/fdt`, or the block devices. `adb root` unavailable.
+- DTB recovered from the **stock firmware** instead (no root needed): boot.img is a
+  standard `ANDROID!` header with a gzip kernel + appended DTB; the board-specific
+  DTBO overlay (`odmdtbo.img`, MTK header magic `0x58881688`) carries the panel,
+  touch, sensor and camera config.
 
 ## Sources / reference material
 
-- **Kernel base:** `gitlab.com/mtk-mainline/mt6763/linux`, branch `mt6763/dev` (Linux 6.1-rc5).
-  Already present: MT6763 clock driver (`drivers/clk/mediatek/clk-mt6763.c`), pinctrl
-  (`pinctrl-mt6763.c` + pinfunc header), SoC DTSI (`mt6763.dtsi`, `mt6763v.dtsi`), and a
-  working board example `mt6763v-volla-yggdrasil.dts` (Volla Phone 2020, also MT6763V).
-- **Unihertz never published the 2018 Atom's kernel source** (GPL gap; only Atom L/XL, which
-  are MT6771). Confirmed via /e/OS community. The `g35v63c2k_dfl` board DTS must be
-  reconstructed from the DTB (decompile) + `odmdtbo`.
-- **Vendor reference kernels (MT6763, Android 9, 4.4.x)**, for driver/DTS cross-reference:
-  - `JamiKettunen/android_kernel_volla_mt6763` (Volla Phone)
-  - `GS290-dev/android_kernel_gigaset_mt6763`
-  - `vendor-mtk-sources/NOTE5-X605-Kernel-4.4` (Infinix Note 5)
-  - `Power535/android_kernel_common_MT6763`
-  - `umidigi-mt6763-dev` (UMIDIGI A5 Pro)
-- **RE tooling:** `nonamebard/rea` (REA) — for closed blobs later (preloader, `lk`, modem,
-  panel init).
+- **Kernel base:** `gitlab.com/mtk-mainline/mt6763/linux`, branch `mt6763/dev`
+  (Linux 6.1-rc5): `clk-mt6763.c`, `pinctrl-mt6763.c`, `mt6763.dtsi`, `mt6763v.dtsi`,
+  and a working board example `mt6763v-volla-yggdrasil.dts` (Volla Phone 2020, MT6763V).
+- **Stock firmware:** `Unihertz_Atom_MT6763_20180625_8.1.0.zip` (full SP Flash ROM —
+  the recovery net). `firmware/` is gitignored; the decompiled DTS lives in
+  `device/atom/dts/`.
+- **Vendor kernel references (MT6763, 4.4.x)** for the NT35695B LCM init table and
+  board DTS cross-reference (Unihertz never published the Atom's kernel source):
+  `JamiKettunen/android_kernel_volla_mt6763`, `GS290-dev/android_kernel_gigaset_mt6763`,
+  `Power535/android_kernel_common_MT6763`, `vendor-mtk-sources/NOTE5-X605-Kernel-4.4`,
+  `umidigi-mt6763-dev`.
+- **RE tooling:** `nonamebard/rea` (REA) — for closed blobs (preloader, `lk`, modem).
+- **Dump tooling:** `mtkclient` (venv at `~/.local/share/mtkclient-venv`, udev rule
+  `51-mtk.rules`) — BROM readback for a full backup + the exact Android 9 build,
+  without root or flashing.
 
 ## Milestones
 
-- [ ] **M0** Stock firmware downloaded; `boot.img` extracted; board DTB decompiled to DTS
-      (`g35v63c2k_dfl`) + `odmdtbo` extracted. Stage-0 notes complete (this file).
-- [ ] **M1** First mainline boot: `mt6763v.dtsi` + new `mt6763-unihertz-atom.dts` (from the
-      decompiled DTB), UART/earlycon first, eMMC next. RAM-only via `fastboot boot`.
-- [ ] **M2** Display (DSI) + simplefb, touch, buttons.
-- [ ] **M3** Wi-Fi/BT, battery/charging, haptics, sensors, torch.
-- [ ] Long pole / likely-blocked: modem (`md1img`, closed MTK RILD) and cameras (MTK ISP,
-      no mainline driver). Treat as stretch goals, not prerequisites.
+- [x] **M0** Stock firmware; base DTB + board DTBO decompiled; hardware map written.
+- [ ] **M1** First mainline boot: `mt6763v.dtsi` + new `mt6763-unihertz-atom.dts`,
+      UART/earlycon (`ttyMT0,921600`) + eMMC. RAM-only via `fastboot boot`.
+- [ ] **M2** Display (NT35695B DSI cmd + simplefb), touch (FT5x06), buttons.
+- [ ] **M3** MT6370 charger/Type-C, MT6356 regulators + gauge, sensors (IIO),
+      vibrator, LEDs, USB.
+- [ ] **Long pole** Wi-Fi/BT (closed MTK combo), cameras (no mainline ISP),
+      fingerprint.
+- [ ] **Out of reach** modem (`md1img`, closed MTK RILD) — treat as non-goal.
 
 ## Safety / recovery
 
-Single-slot device → Omamobile's "stock stays on slot A" model does not apply. Rule for this
-port: **never write `boot`/`system`/`preloader` during bring-up.** Work RAM-only
-(`fastboot boot`) for as long as possible. Recovery net = SP Flash Tool (`Firmware Upgrade`
-mode) + official Unihertz stock ROM. Full device backup (`mmcblk0` dump) is blocked by the
-no-root constraint — get it the moment a temporary root path (e.g. Magisk via patched
-`boot.img`) is available.
+Single-slot device → Omamobile's "stock stays on slot A" model does not apply. Rule:
+**never write `boot`/`system`/`preloader` during bring-up** — RAM-only (`fastboot boot`)
+for as long as possible. Recovery net = SP Flash Tool (`Firmware Upgrade`) + the stock
+ROM zip, and a BROM readback via `mtkclient` for a full eMMC backup before anything
+destructive.
