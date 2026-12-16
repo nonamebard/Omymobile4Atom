@@ -51,6 +51,19 @@ Root `compatible = "mediatek,mt6763"`. Serial console: `console=ttyMT0,921600n1`
   DTBO overlay (`odmdtbo.img`, MTK header magic `0x58881688`) carries the panel,
   touch, sensor and camera config.
 
+## Bootloader / fastboot (`fastboot getvar all`)
+
+- `unlocked: yes`, `secure: no`, `warranty: no` — unlocked via `fastboot flashing unlock`
+  on 2026-12-16 (factory reset; nothing was on the device).
+- `slot-count: 0` — single-slot, no A/B (confirms the partition map).
+- `product: g35v63c2k_dfl` — the bootloader/lk reports `g35…`, while the scatter and the
+  preloader filename say `g39v63c2k_dfl`; vendor inconsistency, keep both in mind for DTS
+  naming.
+- `version-bootloader: g35v63c2k_dfl---20200103095432`, `hw-revision: ca01`.
+- `version-baseband: MOLY.LR12A.R2.MP.V95.6` (modem firmware rev).
+- `max-download-size: 0x8000000` (128 MB fastboot ceiling).
+- Full partition sizes: `device/atom/fastboot-getvar.txt`.
+
 ## Sources / reference material
 
 - **Kernel base:** `gitlab.com/mtk-mainline/mt6763/linux`, branch `mt6763/dev`
