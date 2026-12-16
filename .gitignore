@@ -1,0 +1,21 @@
+# vendor firmware and large binaries — never commit
+firmware/
+refs/
+
+# binary artifacts (vendor DTB/DTBO, images) — commit only decompiled text (.dts)
+*.img
+*.bin
+*.zip
+*.7z
+*.rar
+*.dtb
+*.dtbo
+*.tar
+*.tar.gz
+*.xz
+*.gz
+
+# scratch
+*.log
+out/
+build/
