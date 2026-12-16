@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Device Tree Source for the Unihertz Atom (2018)
+ *
+ * Board: g39v63c2k_dfl (the bootloader/lk reports g35v63c2k_dfl — vendor
+ * inconsistency; both appear in the stock firmware).
+ *
+ * Based on the Volla Phone (yggdrasil) board DTS in the mtk-mainline/mt6763
+ * fork, which is the reference MT6763V bring-up.
+ */
+
+/dts-v1/;
+
+#include "mt6763v.dtsi"
+
+/ {
+	model = "Unihertz Atom";
+	compatible = "unihertz,atom", "mediatek,mt6763v", "mediatek,mt6763";
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+		stdout-path = "serial0:921600n8";
+		/* maxcpus=1 and clk_ignore_unused are REQUIRED on mt6763 for now
+		 * (see mt6763.dtsi: secondary-CPU bring-up panics, and the watchdog
+		 * reboots without clk_ignore_unused). console matches stock. */
+		bootargs = "maxcpus=1 clk_ignore_unused console=ttyMT0,921600n1 earlycon";
+	};
+
+	/* Required by the stock lk bootloader to merge its DTBO overlay. */
+	gpio@10005000 {
+		linux,phandle = <0xdead>;
+		phandle = <0xdead>;
+	};
+	__symbols__ {
+		gpio = "/gpio@10005000";
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		/* Stock DTB value (486 MiB), same as the Volla reference. The Atom
+		 * actually has 4 GiB; lk patches this on the normal boot path. Keep
+		 * the proven value for the first RAM-only boot, widen it later. */
+		reg = <0x0 0x40000000 0x0 0x1e605000>;
+	};
+};
+
+&uart0 {
+	status = "okay";
+};
+
+&usb2 {
+	status = "okay";
+
+	usb_con: connector {
+		compatible = "usb-c-connector";
+		label = "USB-C";
+	};
+};
+
+&usb2phy {
+	status = "okay";
+};
