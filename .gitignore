@@ -19,3 +19,7 @@ refs/
 *.log
 out/
 build/
+
+# working dir (unpacked firmware artifacts)
+extracted/
+*.Image
