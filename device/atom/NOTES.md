@@ -85,8 +85,13 @@ Root `compatible = "mediatek,mt6763"`. Serial console: `console=ttyMT0,921600n1`
 ## Milestones
 
 - [x] **M0** Stock firmware; base DTB + board DTBO decompiled; hardware map written.
-- [ ] **M1** First mainline boot: `mt6763v.dtsi` + new `mt6763-unihertz-atom.dts`,
-      UART/earlycon (`ttyMT0,921600`) + eMMC. RAM-only via `fastboot boot`.
+- [~] **M1** First mainline boot: **DONE 2026-12-16** — `Image.gz` + `mt6763-unihertz-atom.dtb`
+      packaged as a v0 boot image and RAM-booted via `fastboot boot`. lk handed off, the
+      kernel probed drivers (musb took USB → device dropped off the bus), panicked at
+      "no root fs" (empty ramdisk, the expected good signal), and the watchdog rebooted
+      to Android. Still open: an *observable* console (lk framebuffer via REA, or UART)
+      and a real initramfs; **eMMC/msdc is not in the fork yet** — that is the big gap
+      before a persistent rootfs.
 - [ ] **M2** Display (NT35695B DSI cmd + simplefb), touch (FT5x06), buttons.
 - [ ] **M3** MT6370 charger/Type-C, MT6356 regulators + gauge, sensors (IIO),
       vibrator, LEDs, USB.
