@@ -99,6 +99,38 @@ Root `compatible = "mediatek,mt6763"`. Serial console: `console=ttyMT0,921600n1`
       fingerprint.
 - [ ] **Out of reach** modem (`md1img`, closed MTK RILD) — treat as non-goal.
 
+## Bring-up log — console + watchdog (2026-12-17)
+
+- **Root obtained** via Magisk 31.1: patched the Android 9 `boot-verified.img`,
+  `fastboot flash boot` → `su -c id` = `uid=0`. Unlocks `/proc/mtk_memcfg`,
+  `pm grant`, full `dd` of partitions, etc.
+- **lk framebuffer (screen console target):** `mblock-6-framebuffer` at
+  **`0x7fd60000`, size `0x190000`** (read from `/proc/mtk_memcfg/memory_layout`
+  after `echo 0 > /proc/sys/kernel/kptr_restrict`). `fb0` = `mtkfb`,
+  virtual 256×1344, **stride 1024 (bytes)**, 32bpp, visible 240×432, rotate 0.
+  Board DTS `framebuffer0` node = `simple-framebuffer` @ 0x7fd60000,
+  `a8r8g8b8`, width 240, stride 1024, height 432; `console=tty0`.
+- **Gotcha — `CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER=y`** (in the fork's
+  defconfig) means fbcon *never* takes over the console on a simple-framebuffer-
+  only device (it waits for a DRM driver). Result: kernel boots but **no text on
+  screen** — confirmed from user screenshots (silent screen → "unlocked, boot in
+  5s" reboot). Fix: `scripts/config -d FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER`.
+- **Watchdog:** MTK TOPRGU max timeout is **31 s** (`WDT_MAX_TIMEOUT`) and **lk
+  starts it before handoff** (`[WDT] wdt init` in lk.img strings). If nothing
+  pets it the hardware resets with no panic and no log → "reboots to Android"
+  ~30–70 s after boot, regardless of USB gadget / framebuffer / init layout.
+  `mtk_wdt` probes (`mediatek,mt6763-wdt`), re-arms on probe via
+  `mtk_wdt_set_timeout`→`mtk_wdt_ping` if lk left it enabled, then init must pet
+  `/dev/watchdog` (busybox `watchdog -t 5 /dev/watchdog &`). Disabling the driver
+  did NOT help (worse — nothing feeds lk's watchdog).
+- **pstore/ramoops:** added a `ramoops` node @ `0x54410000` (stock pstore
+  region) so the console survives a reboot. Caveat: Android's stock kernel uses a
+  *`mediatek,pstore`* driver at the same address in MTK format, so it overwrites
+  the mainline ramoops content — reading it post-reboot shows Android's log, not
+  ours. A different reserved region + a read path is still needed.
+- **USB console dead end:** `ttyACM0` enumerates but 0 bytes — mt6763 musb bulk
+  data path is broken in this fork; screen console is the way forward.
+
 ## Safety / recovery
 
 Single-slot device → Omamobile's "stock stays on slot A" model does not apply. Rule:

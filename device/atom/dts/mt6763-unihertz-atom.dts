@@ -22,11 +22,12 @@
 	};
 
 	chosen {
-		stdout-path = "serial0:921600n8";
+		stdout-path = &framebuffer0;
 		/* maxcpus=1 and clk_ignore_unused are REQUIRED on mt6763 for now
 		 * (see mt6763.dtsi: secondary-CPU bring-up panics, and the watchdog
-		 * reboots without clk_ignore_unused). console matches stock. */
-		bootargs = "maxcpus=1 clk_ignore_unused console=ttyMT0,921600n1 earlycon";
+		 * reboots without clk_ignore_unused). console=tty0 = fbcon on the
+		 * lk framebuffer. */
+		bootargs = "maxcpus=1 clk_ignore_unused console=tty0";
 	};
 
 	/* Required by the stock lk bootloader to merge its DTBO overlay. */
@@ -45,6 +46,28 @@
 		 * the proven value for the first RAM-only boot, widen it later. */
 		reg = <0x0 0x40000000 0x0 0x1e605000>;
 	};
+
+	/* Framebuffer left behind by lk (stock /proc/mtk_memcfg: mblock-6-
+	 * framebuffer @ 0x7fd60000, size 0x190000; fb0 = 256x1344 virtual,
+	 * stride 1024, 32bpp, visible 240x432). */
+	framebuffer0: framebuffer@7fd60000 {
+		compatible = "simple-framebuffer";
+		reg = <0x0 0x7fd60000 0x0 0x190000>;
+		format = "a8r8g8b8";
+		width = <240>;
+		stride = <1024>;
+		height = <432>;
+	};
+
+	/* pstore/ramoops: console log survives a reboot, readable from
+	 * Android's /sys/fs/pstore/console-ramoops (same region as stock). */
+	ramoops: ramoops@54410000 {
+		compatible = "ramoops";
+		reg = <0x0 0x54410000 0x0 0xe0000>;
+		record-size = <0x1000>;
+		console-size = <0x80000>;
+		pmsg-size = <0x10000>;
+	};
 };
 
 &uart0 {
@@ -53,11 +76,7 @@
 
 &usb2 {
 	status = "okay";
-
-	usb_con: connector {
-		compatible = "usb-c-connector";
-		label = "USB-C";
-	};
+	dr_mode = "peripheral";
 };
 
 &usb2phy {
