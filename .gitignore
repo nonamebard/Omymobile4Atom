@@ -23,3 +23,8 @@ build/
 # working dir (unpacked firmware artifacts)
 extracted/
 *.Image
+
+# local device backups and helper tools — never commit
+backups/
+tools/
+hwparam.json

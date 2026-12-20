@@ -1,16 +1,11 @@
 // SPDX-License-Identifier: (GPL-2.0 OR MIT)
-/*
- * Device Tree Source for the Unihertz Atom (2018)
- *
- * Board: g39v63c2k_dfl (the bootloader/lk reports g35v63c2k_dfl — vendor
- * inconsistency; both appear in the stock firmware).
- *
- * Based on the Volla Phone (yggdrasil) board DTS in the mtk-mainline/mt6763
- * fork, which is the reference MT6763V bring-up.
- */
-
 /dts-v1/;
 
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/pinctrl/mediatek,mt6763-pinfunc.h>
+#include <dt-bindings/pinctrl/mt65xx.h>
 #include "mt6763v.dtsi"
 
 / {
@@ -23,10 +18,6 @@
 
 	chosen {
 		stdout-path = &framebuffer0;
-		/* maxcpus=1 and clk_ignore_unused are REQUIRED on mt6763 for now
-		 * (see mt6763.dtsi: secondary-CPU bring-up panics, and the watchdog
-		 * reboots without clk_ignore_unused). console=tty0 = fbcon on the
-		 * lk framebuffer. */
 		bootargs = "maxcpus=1 clk_ignore_unused console=tty0";
 	};
 
@@ -39,35 +30,208 @@
 		gpio = "/gpio@10005000";
 	};
 
-	memory@40000000 {
+	memory {
 		device_type = "memory";
-		/* Stock DTB value (486 MiB), same as the Volla reference. The Atom
-		 * actually has 4 GiB; lk patches this on the normal boot path. Keep
-		 * the proven value for the first RAM-only boot, widen it later. */
+		/* Stock DTB placeholder; lk patches /memory dynamically at boot. */
 		reg = <0x0 0x40000000 0x0 0x1e605000>;
 	};
 
-	/* Framebuffer left behind by lk (stock /proc/mtk_memcfg: mblock-6-
-	 * framebuffer @ 0x7fd60000, size 0x190000; fb0 = 256x1344 virtual,
-	 * stride 1024, 32bpp, visible 240x432). */
-	framebuffer0: framebuffer@7fd60000 {
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		pstore@54410000 {
+			compatible = "ramoops";
+			reg = <0x0 0x54410000 0x0 0xe0000>;
+			record-size = <0x1000>;
+			console-size = <0x40000>;
+			ftrace-size = <0x1000>;
+			pmsg-size = <0x10000>;
+		};
+	};
+
+	framebuffer0: framebuffer@7fdd0000 {
 		compatible = "simple-framebuffer";
-		reg = <0x0 0x7fd60000 0x0 0x190000>;
+		reg = <0x0 0x7fdd0000 0x0 0x66000>;
 		format = "a8r8g8b8";
 		width = <240>;
-		stride = <1024>;
+		stride = <960>;
 		height = <432>;
 	};
 
-	/* pstore/ramoops: console log survives a reboot, readable from
-	 * Android's /sys/fs/pstore/console-ramoops (same region as stock). */
-	ramoops: ramoops@54410000 {
-		compatible = "ramoops";
-		reg = <0x0 0x54410000 0x0 0xe0000>;
-		record-size = <0x1000>;
-		console-size = <0x80000>;
-		pmsg-size = <0x10000>;
+	/*
+	 * Placeholder fixed supplies for eMMC while MT6356 PMIC is not yet
+	 * enabled; lk leaves VEMC (3.3V) and VIO18 (1.8V) powered on at boot.
+	 */
+	vemc_3v3: regulator-vemc {
+		compatible = "regulator-fixed";
+		regulator-name = "vemc_3v3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
 	};
+
+	vio18_1v8: regulator-vio18 {
+		compatible = "regulator-fixed";
+		regulator-name = "vio18_1v8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	/* Touchscreen power enable (GPIO 79, active high from stock DTBO). */
+	ctp_vcc: regulator-ctp-vcc {
+		compatible = "regulator-fixed";
+		regulator-name = "ctp_vcc";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		gpio = <&pio 79 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <10000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+};
+
+&pio {
+	ctp_pins_default: ctp-default {
+		pins-eint {
+			pinmux = <MT6763_GPIO1__FUNC_GPIO1>;
+			input-enable;
+			bias-disable;
+		};
+
+		pins-rst-pwr {
+			pinmux = <MT6763_GPIO10__FUNC_GPIO10>,
+				 <MT6763_GPIO79__FUNC_GPIO79>;
+		};
+	};
+
+	mmc0_pins_default: mmc0-default {
+		pins-cmd-dat {
+			pinmux = <MT6763_GPIO123__FUNC_MSDC0_DAT0>,
+				 <MT6763_GPIO128__FUNC_MSDC0_DAT1>,
+				 <MT6763_GPIO125__FUNC_MSDC0_DAT2>,
+				 <MT6763_GPIO132__FUNC_MSDC0_DAT3>,
+				 <MT6763_GPIO126__FUNC_MSDC0_DAT4>,
+				 <MT6763_GPIO129__FUNC_MSDC0_DAT5>,
+				 <MT6763_GPIO127__FUNC_MSDC0_DAT6>,
+				 <MT6763_GPIO130__FUNC_MSDC0_DAT7>,
+				 <MT6763_GPIO122__FUNC_MSDC0_CMD>;
+			input-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+
+		pins-clk {
+			pinmux = <MT6763_GPIO124__FUNC_MSDC0_CLK>;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+		};
+
+		pins-rst {
+			pinmux = <MT6763_GPIO133__FUNC_MSDC0_RSTB>;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+	};
+
+	mmc0_pins_uhs: mmc0-uhs {
+		pins-cmd-dat {
+			pinmux = <MT6763_GPIO123__FUNC_MSDC0_DAT0>,
+				 <MT6763_GPIO128__FUNC_MSDC0_DAT1>,
+				 <MT6763_GPIO125__FUNC_MSDC0_DAT2>,
+				 <MT6763_GPIO132__FUNC_MSDC0_DAT3>,
+				 <MT6763_GPIO126__FUNC_MSDC0_DAT4>,
+				 <MT6763_GPIO129__FUNC_MSDC0_DAT5>,
+				 <MT6763_GPIO127__FUNC_MSDC0_DAT6>,
+				 <MT6763_GPIO130__FUNC_MSDC0_DAT7>,
+				 <MT6763_GPIO122__FUNC_MSDC0_CMD>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_10mA>;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+
+		pins-clk {
+			pinmux = <MT6763_GPIO124__FUNC_MSDC0_CLK>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+		};
+
+		pins-ds {
+			pinmux = <MT6763_GPIO131__FUNC_MSDC0_DSL>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+		};
+
+		pins-rst {
+			pinmux = <MT6763_GPIO133__FUNC_MSDC0_RSTB>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+	};
+};
+
+&mmc0 {
+	status = "okay";
+	pinctrl-names = "default", "state_uhs";
+	pinctrl-0 = <&mmc0_pins_default>;
+	pinctrl-1 = <&mmc0_pins_uhs>;
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	cap-mmc-highspeed;
+	mmc-ddr-1_8v;
+	mmc-hs200-1_8v;
+	cap-mmc-hw-reset;
+	no-sdio;
+	no-sd;
+	vmmc-supply = <&vemc_3v3>;
+	vqmmc-supply = <&vio18_1v8>;
+	assigned-clocks = <&topckgen CLK_TOP_MUX_MSDC50_0>;
+	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_CK>;
+	non-removable;
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <100000>;
+
+	touchscreen@38 {
+		compatible = "edt,edt-ft5406";
+		reg = <0x38>;
+		interrupt-parent = <&pio>;
+		interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&pio 10 GPIO_ACTIVE_LOW>;
+		vcc-supply = <&ctp_vcc>;
+		iovcc-supply = <&vio18_1v8>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ctp_pins_default>;
+		touchscreen-size-x = <240>;
+		touchscreen-size-y = <432>;
+	};
+};
+
+&i2c1 {
+	status = "okay";
+	clock-frequency = <400000>;
+};
+
+&i2c5 {
+	status = "okay";
+	clock-frequency = <400000>;
+};
+
+&keypad {
+	status = "okay";
+	keypad,num-rows = <2>;
+	keypad,num-columns = <3>;
+	mediatek,debounce-us = <32000>;
+	linux,keymap = <
+		MATRIX_KEY(0x00, 0x01, KEY_VOLUMEDOWN)
+		MATRIX_KEY(0x00, 0x02, KEY_BACK)
+		MATRIX_KEY(0x01, 0x00, KEY_VOLUMEUP)
+		MATRIX_KEY(0x01, 0x02, KEY_MENU)
+	>;
 };
 
 &uart0 {

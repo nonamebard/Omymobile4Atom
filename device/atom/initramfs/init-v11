@@ -1,0 +1,188 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export HOME=/root
+export TERM=vt100
+export PS1='atom# '
+
+/bin/busybox --install -s /bin 2>/dev/null
+
+mount -t proc none /proc 2>/dev/null
+mount -t sysfs none /sys 2>/dev/null
+mount -t devtmpfs none /dev 2>/dev/null
+mkdir -p /dev/pts /sys/kernel/config /tmp /root /newroot
+mount -t devpts devpts /dev/pts 2>/dev/null
+mount -t configfs none /sys/kernel/config 2>/dev/null
+mount -t tmpfs tmpfs /tmp 2>/dev/null
+
+LOG=/tmp/init.log
+log() {
+    echo "$*" >> "$LOG"
+    echo "$*" > /dev/kmsg 2>/dev/null
+    echo "$*" > /dev/tty0 2>/dev/null
+}
+
+log "=== Atom Mainline v11 (simpledrm + NBD) initramfs starting ==="
+
+# 1. Feed MTK watchdog immediately (max timeout 31s)
+WDT_PID=""
+if [ -c /dev/watchdog ]; then
+    watchdog -t 5 /dev/watchdog &
+    WDT_PID=$!
+    log "watchdog: feeding /dev/watchdog every 5s (pid=$WDT_PID)"
+elif [ -c /dev/watchdog0 ]; then
+    watchdog -t 5 /dev/watchdog0 &
+    WDT_PID=$!
+    log "watchdog: feeding /dev/watchdog0 every 5s (pid=$WDT_PID)"
+else
+    log "watchdog: /dev/watchdog NOT FOUND"
+fi
+
+# 2. Configure USB composite gadget g1: acm.usb0 + ecm.usb0
+G=/sys/kernel/config/usb_gadget/g1
+mkdir -p "$G" 2>/dev/null
+echo 0x1d6b > "$G/idVendor"
+echo 0x0104 > "$G/idProduct"
+echo 0x0100 > "$G/bcdDevice"
+echo 0x0200 > "$G/bcdUSB"
+echo 0xEF > "$G/bDeviceClass"
+echo 0x02 > "$G/bDeviceSubClass"
+echo 0x01 > "$G/bDeviceProtocol"
+
+mkdir -p "$G/strings/0x409"
+echo "atom-shell-001" > "$G/strings/0x409/serialnumber"
+echo "Unihertz" > "$G/strings/0x409/manufacturer"
+echo "Atom Mainline Omarchy" > "$G/strings/0x409/product"
+
+mkdir -p "$G/configs/c.1/strings/0x409"
+echo "ACM+ECM" > "$G/configs/c.1/strings/0x409/configuration"
+echo 250 > "$G/configs/c.1/MaxPower"
+
+mkdir -p "$G/functions/acm.usb0"
+ln -s "$G/functions/acm.usb0" "$G/configs/c.1/" 2>/dev/null
+
+ECM_OK=0
+if mkdir -p "$G/functions/ecm.usb0" 2>/dev/null; then
+    echo "02:00:00:aa:bb:01" > "$G/functions/ecm.usb0/dev_addr" 2>/dev/null || true
+    echo "02:00:00:aa:bb:02" > "$G/functions/ecm.usb0/host_addr" 2>/dev/null || true
+    if ln -s "$G/functions/ecm.usb0" "$G/configs/c.1/" 2>/dev/null; then
+        ECM_OK=1
+    fi
+fi
+
+UDC=""
+i=0
+while [ $i -lt 25 ]; do
+    UDC=$(ls /sys/class/udc/ 2>/dev/null | head -n 1)
+    [ -n "$UDC" ] && break
+    sleep 0.2
+    i=$((i + 1))
+done
+
+if [ -n "$UDC" ]; then
+    if echo "$UDC" > "$G/UDC" 2>>"$LOG"; then
+        log "usb_gadget: bound g1 (acm.usb0 + ecm.usb0=$ECM_OK) to $UDC"
+    else
+        log "usb_gadget: ACM+ECM bind failed, falling back to acm.usb0"
+        echo "" > "$G/UDC" 2>/dev/null || true
+        rm -f "$G/configs/c.1/ecm.usb0" 2>/dev/null || true
+        rmdir "$G/functions/ecm.usb0" 2>/dev/null || true
+        ECM_OK=0
+        echo "ACM" > "$G/configs/c.1/strings/0x409/configuration"
+        echo "$UDC" > "$G/UDC" 2>>"$LOG" || true
+    fi
+else
+    log "usb_gadget: NO UDC found"
+fi
+
+# 3. Bring up usb0 network interface + fallback debug shell on :2323
+NC_PID=""
+USB0_UP=0
+if [ "$ECM_OK" = "1" ]; then
+    k=0
+    while [ ! -d /sys/class/net/usb0 ] && [ $k -lt 25 ]; do
+        sleep 0.2
+        k=$((k + 1))
+    done
+    if [ -d /sys/class/net/usb0 ]; then
+        ip addr add 172.16.42.1/24 dev usb0 2>/dev/null || ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up 2>/dev/null || true
+        ip link set usb0 up 2>/dev/null || true
+        USB0_UP=1
+        log "net: usb0 UP at 172.16.42.1/24"
+        if command -v nc >/dev/null 2>&1; then
+            (while true; do nc -lk -p 2323 -e /bin/sh 2>/dev/null; sleep 1; done) &
+            NC_PID=$!
+            log "net: fallback nc shell started on tcp/2323 (pid=$NC_PID)"
+        fi
+    else
+        log "net: usb0 interface not found"
+    fi
+fi
+
+# 4. Try booting Arch Linux ARM rootfs over NBD (172.16.42.2:10809 -> /dev/nbd0)
+if [ "$USB0_UP" = "1" ] && command -v nbd-client >/dev/null 2>&1; then
+    [ -b /dev/nbd0 ] || mknod /dev/nbd0 b 43 0 2>/dev/null || true
+    log "nbd: waiting up to 15s for 172.16.42.2:10809..."
+    t=0
+    NBD_OK=0
+    while [ $t -lt 15 ]; do
+        if nbd-client -p -t 15 172.16.42.2 10809 /dev/nbd0 >>"$LOG" 2>&1; then
+            NBD_OK=1
+            break
+        fi
+        sleep 1
+        t=$((t + 1))
+    done
+
+    if [ "$NBD_OK" = "1" ]; then
+        log "nbd: connected /dev/nbd0, mounting ext4 on /newroot"
+        if mount -t ext4 -o rw,noatime /dev/nbd0 /newroot >>"$LOG" 2>&1; then
+            if [ -x /newroot/sbin/init ]; then
+                log "nbd: /newroot/sbin/init found - switching root to Arch Linux ARM!"
+                [ -n "$NC_PID" ] && kill "$NC_PID" 2>/dev/null || true
+                killall nc 2>/dev/null || true
+                [ -n "$WDT_PID" ] && kill "$WDT_PID" 2>/dev/null || true
+                mkdir -p /newroot/dev /newroot/proc /newroot/sys /newroot/run
+                umount /dev/pts 2>/dev/null || true
+                umount /sys/kernel/config 2>/dev/null || true
+                umount /tmp 2>/dev/null || true
+                mount --move /dev /newroot/dev 2>/dev/null || true
+                mount --move /proc /newroot/proc 2>/dev/null || true
+                mount --move /sys /newroot/sys 2>/dev/null || true
+                exec switch_root /newroot /sbin/init
+                log "nbd: switch_root failed! falling back to initramfs shell"
+            else
+                log "nbd: /newroot/sbin/init not executable, unmounting"
+                umount /newroot 2>/dev/null || true
+            fi
+        else
+            log "nbd: mount /dev/nbd0 failed"
+        fi
+    else
+        log "nbd: 172.16.42.2:10809 unreachable after 15s - staying in initramfs shell"
+    fi
+fi
+
+# 5. Fallback: run hardware probe & stay in interactive root shell
+[ -x /bin/hw-probe ] && /bin/hw-probe
+
+(
+    j=0
+    while [ ! -c /dev/ttyGS0 ] && [ $j -lt 50 ]; do
+        sleep 0.2
+        j=$((j + 1))
+    done
+    if [ -c /dev/ttyGS0 ]; then
+        log "ttyGS0: READY - spawning interactive root shell"
+        while true; do
+            setsid cttyhack /bin/sh -l </dev/ttyGS0 >/dev/ttyGS0 2>&1
+            sleep 1
+        done
+    else
+        log "ttyGS0: NOT FOUND after waiting"
+    fi
+) &
+
+while true; do
+    setsid cttyhack /bin/sh -l </dev/tty0 >/dev/tty0 2>&1 || /bin/sh
+    sleep 1
+done

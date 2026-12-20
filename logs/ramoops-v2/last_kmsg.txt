@@ -1,0 +1,2 @@
+ram console header, hw_status: 5, fiq step 0.
+Not Clear, old status is 5.

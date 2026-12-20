@@ -1,0 +1,310 @@
+=== UNAME ===
+Linux (none) 6.1.0-rc5 #14 SMP Sun Dec 20 23:49:49 MSK 2026 aarch64 Linux
+=== MOUNT DEBUGFS ===
+=== MMC_HOST ===
+/sys/class/mmc_host/:
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:02 .
+drwxr-xr-x   68 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 mmc0 -> ../../devices/platform/soc/11230000.mmc/mmc_host/mmc0
+
+/sys/class/mmc_host/mmc0/:
+total 0
+drwxr-xr-x    3 0        0                0 Jan  1 00:02 .
+drwxr-xr-x    3 0        0                0 Jan  1 00:02 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 device -> ../../../11230000.mmc
+drwxr-xr-x    2 0        0                0 Jan  1 00:02 power
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 subsystem -> ../../../../../../class/mmc_host
+-rw-r--r--    1 0        0             4096 Jan  1 00:02 uevent
+=== PLATFORM MMC ===
+/sys/bus/platform/devices/11230000.mmc/:
+total 0
+drwxr-xr-x    4 0        0                0 Jan  1 00:02 .
+drwxr-xr-x   16 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 driver -> ../../../../bus/platform/drivers/mtk-msdc
+-rw-r--r--    1 0        0             4096 Jan  1 00:02 driver_override
+drwxr-xr-x    3 0        0                0 Jan  1 00:02 mmc_host
+-r--r--r--    1 0        0             4096 Jan  1 00:02 modalias
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 of_node -> ../../../../firmware/devicetree/base/soc/mmc@11230000
+drwxr-xr-x    2 0        0                0 Jan  1 00:02 power
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 subsystem -> ../../../../bus/platform
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:platform:10000000.clock-controller -> ../../../virtual/devlink/platform:10000000.clock-controller--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:platform:10001000.clock-controller -> ../../../virtual/devlink/platform:10001000.clock-controller--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:platform:10005000.pin-controller -> ../../../virtual/devlink/platform:10005000.pin-controller--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:platform:regulator-vemc -> ../../../virtual/devlink/platform:regulator-vemc--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:platform:regulator-vio18 -> ../../../virtual/devlink/platform:regulator-vio18--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:regulator:regulator.1 -> ../../../virtual/devlink/regulator:regulator.1--platform:11230000.mmc
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 supplier:regulator:regulator.2 -> ../../../virtual/devlink/regulator:regulator.2--platform:11230000.mmc
+-rw-r--r--    1 0        0             4096 Jan  1 00:02 uevent
+
+/sys/bus/platform/drivers/mtk-msdc/:
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:02 .
+drwxr-xr-x  146 0        0                0 Jan  1 00:02 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:02 11230000.mmc -> ../../../../devices/platform/soc/11230000.mmc
+--w-------    1 0        0             4096 Jan  1 00:02 bind
+--w-------    1 0        0             4096 Jan  1 00:02 uevent
+--w-------    1 0        0             4096 Jan  1 00:02 unbind
+=== DEVICES_DEFERRED ===
+=== MMC0 DEBUGFS IOS ===
+clock:		0 Hz
+vdd:		0 (invalid)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	0 (off)
+bus width:	0 (1 bits)
+timing spec:	0 (legacy)
+signal voltage:	1 (1.80 V)
+driver type:	0 (driver type B)
+=== MMC0 DEBUGFS REGS ===
+=== MMC0 DEBUGFS CAPS ===
+0xc0001143
+=== MMC0 DEBUGFS CAPS2 ===
+0x00280020
+=== INTERRUPTS ===
+           CPU0       
+ 11:       8282     GICv3  30 Level     arch_timer
+ 16:          0   mt-eint   1 Edge      edt-ft5406
+228:        587  MT_SYSIRQ  73 Level     musb-hdrc.1.auto
+229:          0  MT_SYSIRQ 176 Edge      mt6779-keypad
+230:          7  MT_SYSIRQ  84 Level     11007000.i2c
+231:          0  MT_SYSIRQ 131 Level     11014000.i2c
+232:          0  MT_SYSIRQ  87 Level     1100f000.i2c
+233:          8  MT_SYSIRQ  79 Level     11230000.mmc
+IPI0:         0       Rescheduling interrupts
+IPI1:         0       Function call interrupts
+IPI2:         0       CPU stop interrupts
+IPI3:         0       CPU stop (for crash dump) interrupts
+IPI4:         0       Timer broadcast interrupts
+IPI5:         0       IRQ work interrupts
+IPI6:         0       CPU wake-up interrupts
+Err:          0
+=== CLK_SUMMARY (msdc|mmc) ===
+    msdc30_3_sel                      0        0        0    26000000          0     0  50000         N
+ msdcpll_d16                          0        0        0           0          0     0  50000         Y
+ msdcpll_d8                           0        0        0           0          0     0  50000         Y
+ msdcpll_d4                           0        0        0           0          0     0  50000         Y
+ msdcpll_d2                           0        0        0           0          0     0  50000         Y
+    msdc30_2_sel                      0        0        0           0          0     0  50000         N
+       infra_msdc2_sck                0        0        0           0          0     0  50000         N
+    msdc30_1_sel                      0        0        0           0          0     0  50000         Y
+       infra_msdc1_sck                0        0        0           0          0     0  50000         Y
+ msdcpll_ck                           0        0        0           0          0     0  50000         Y
+    msdc50_0_sel                      0        0        0           0          0     0  50000         N
+       infra_msdc2_self               0        0        0           0          0     0  50000         N
+       infra_msdc1_self               0        0        0           0          0     0  50000         N
+       infra_msdc0_self               0        0        0           0          0     0  50000         N
+       infra_msdc0_sck                0        0        0           0          0     0  50000         N
+       infra_msdc2                    0        0        0           0          0     0  50000         N
+       infra_msdc1                    0        0        0           0          0     0  50000         Y
+          msdc50_hclk_sel             0        0        0           0          0     0  50000         N
+             infra_md_msdc0           0        0        0           0          0     0  50000         N
+             infra_ap_msdc0           0        0        0           0          0     0  50000         N
+             infra_msdc0              0        0        0           0          0     0  50000         N
+=== DEVMEM MSDC0 ===
+0x11230000: /bin/sh: line 27: devmem: not found
+0x11230004: /bin/sh: line 27: devmem: not found
+0x11230008: /bin/sh: line 27: devmem: not found
+0x1123000c: /bin/sh: line 27: devmem: not found
+0x11230010: /bin/sh: line 27: devmem: not found
+0x11230014: /bin/sh: line 27: devmem: not found
+0x11230030: /bin/sh: line 27: devmem: not found
+0x11230034: /bin/sh: line 27: devmem: not found
+0x11230038: /bin/sh: line 27: devmem: not found
+0x11230050: /bin/sh: line 27: devmem: not found
+0x11230058: /bin/sh: line 27: devmem: not found
+0x11230060: /bin/sh: line 27: devmem: not found
+0x11230070: /bin/sh: line 27: devmem: not found
+0x11230074: /bin/sh: line 27: devmem: not found
+0x112300f0: /bin/sh: line 27: devmem: not found
+0x112300f4: /bin/sh: line 27: devmem: not found
+0x11230208: /bin/sh: line 27: devmem: not found
+0x1123020c: /bin/sh: line 27: devmem: not found
+=== DEVMEM MSDC0_TOP (0x11f50000) ===
+0x11f50000: /bin/sh: line 32: devmem: not found
+0x11f50004: /bin/sh: line 32: devmem: not found
+0x11f50008: /bin/sh: line 32: devmem: not found
+0x11f5000c: /bin/sh: line 32: devmem: not found
+0x11f50010: /bin/sh: line 32: devmem: not found
+0x11f50014: /bin/sh: line 32: devmem: not found
+0x11f50018: /bin/sh: line 32: devmem: not found
+0x11f5001c: /bin/sh: line 32: devmem: not found
+=== DEVMEM IOCFG_TL ===
+0x11f30000: /bin/sh: line 37: devmem: not found
+0x11f30010: /bin/sh: line 37: devmem: not found
+0x11f300a0: /bin/sh: line 37: devmem: not found
+0x11f300b0: /bin/sh: line 37: devmem: not found
+0x11f300c0: /bin/sh: line 37: devmem: not found
+0x11f300d0: /bin/sh: line 37: devmem: not found
+=== REGULATORS ===
+regulator.0: name=regulator-dummy state= uv=
+regulator.1: name=vemc_3v3 state= uv=3300000
+regulator.2: name=vio18_1v8 state= uv=1800000
+regulator.3: name=ctp_vcc state=enabled uv=2800000
+=== BLOCK DEVICES ===
+/sys/block/:
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 .
+dr-xr-xr-x   12 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop0 -> ../devices/virtual/block/loop0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop1 -> ../devices/virtual/block/loop1
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop2 -> ../devices/virtual/block/loop2
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop3 -> ../devices/virtual/block/loop3
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop4 -> ../devices/virtual/block/loop4
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop5 -> ../devices/virtual/block/loop5
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop6 -> ../devices/virtual/block/loop6
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop7 -> ../devices/virtual/block/loop7
+=== DMESG MMC/MSDC/PINCTRL ===
+[    0.545129] pinctrl core: initialized pinctrl subsystem
+[    0.558833] regulator-dummy: no parameters, enabled
+[    1.539548] reg-fixed-voltage regulator-vemc: vemc_3v3 supplying 3300000uV
+[    1.566036] reg-fixed-voltage regulator-vio18: vio18_1v8 supplying 1800000uV
+[    1.594321] reg-fixed-voltage regulator-ctp-vcc: ctp_vcc supplying 2800000uV
+[    4.246470] usb_phy_generic usb_phy_generic.0.auto: supply vcc not found, using dummy regulator
+[    4.512273] mtk-msdc 11230000.mmc: Looking up vmmc-supply from device tree
+[    4.533568] mtk-msdc 11230000.mmc: Looking up vqmmc-supply from device tree
+[    7.486167] eMMC:  none
+=== END_DIAG ===
+
+
+=== ALL TOP-LEVEL CLKS (rate > 0 or pll) ===
+                                 enable  prepare  protect                                duty  hardware
+   clock                          count    count    count        rate   accuracy phase  cycle    enable
+-------------------------------------------------------------------------------------------------------
+ sysclk                               1        1        0    13000000          0     0  50000         Y
+ clk32k                               1        1        0       32000          0     0  50000         Y
+ clk26m                               0        0        0    26000000          0     0  50000         Y
+    ssusb_top_xhci_sel                0        0        0    26000000          0     0  50000         N
+    ssusb_top_sys_sel                 0        0        0    26000000          0     0  50000         N
+    disppwm_sel                       0        0        0    26000000          0     0  50000         Y
+    scam_sel                          0        0        0    26000000          0     0  50000         N
+    atb_sel                           0        0        0    26000000          0     0  50000         N
+    scp_sel                           0        0        0    26000000          0     0  50000         N
+    msdc30_3_sel                      0        0        0    26000000          0     0  50000         N
+    uart_sel                          0        0        0    26000000          0     0  50000         N
+       infra_uart3                    0        0        0    26000000          0     0  50000         N
+       infra_uart2                    0        0        0    26000000          0     0  50000         N
+       infra_uart1                    0        0        0    26000000          0     0  50000         Y
+       infra_uart0                    0        0        0    26000000          0     0  50000         N
+    pwm_sel                           0        0        0    26000000          0     0  50000         N
+    clk13m                            0        0        0    13000000          0     0  50000         Y
+    f_f26m_ck                         0        0        0    26000000          0     0  50000         Y
+       infra_sspm_32k_self            0        0        0    26000000          0     0  50000         Y
+       infra_sspm_26m_self            0        0        0    26000000          0     0  50000         Y
+       infra_md_tmp_share             0        0        0    26000000          0     0  50000         Y
+       infracfg_ao_audio_26m_bclk_ck       0        0        0    26000000          0     0  50000         Y
+       infra_irtx                     0        0        0    26000000          0     0  50000         N
+       infra_dramc_f26m               0        0        0    26000000          0     0  50000         Y
+       infra_auxadc_md                0        0        0    26000000          0     0  50000         Y
+       infra_auxadc                   0        0        0    26000000          0     0  50000         Y
+       infra_dvfsrc                   0        0        0    26000000          0     0  50000         Y
+       infra_sej                      0        0        0    26000000          0     0  50000         Y
+       infra_pmic_conn                0        0        0    26000000          0     0  50000         Y
+       infra_pmic_md                  0        0        0    26000000          0     0  50000         Y
+       infra_pmic_ap                  0        0        0    26000000          0     0  50000         Y
+       infra_pmic_tmr                 0        0        0    26000000          0     0  50000         Y
+ osc_d32                              0        0        0           0          0     0  50000         Y
+ osc_d16                              0        0        0           0          0     0  50000         Y
+    fpwrap_ulposc_sel                 0        0        0           0          0     0  50000         Y
+ osc_d8                               0        0        0           0          0     0  50000         Y
+ osc_d4                               0        0        0           0          0     0  50000         Y
+ osc_d2                               0        0        0           0          0     0  50000         Y
+ ad_osc_ck                            0        0        0           0          0     0  50000         Y
+ msdcpll_d16                          0        0        0           0          0     0  50000         Y
+ msdcpll_d8                           0        0        0           0          0     0  50000         Y
+ msdcpll_d4                           0        0        0           0          0     0  50000         Y
+ msdcpll_d2                           0        0        0           0          0     0  50000         Y
+    msdc30_2_sel                      0        0        0           0          0     0  50000         N
+       infra_msdc2_sck                0        0        0           0          0     0  50000         N
+    msdc30_1_sel                      0        0        0           0          0     0  50000         Y
+       infra_msdc1_sck                0        0        0           0          0     0  50000         Y
+ msdcpll_ck                           0        0        0           0          0     0  50000         Y
+    msdc50_0_sel                      0        0        0           0          0     0  50000         N
+       infra_msdc2_self               0        0        0           0          0     0  50000         N
+       infra_msdc1_self               0        0        0           0          0     0  50000         N
+       infra_msdc0_self               0        0        0           0          0     0  50000         N
+       infra_msdc0_sck                0        0        0           0          0     0  50000         N
+ mfgpll_ck                            0        0        0           0          0     0  50000         Y
+    mfg_sel                           0        0        0           0          0     0  50000         Y
+ mmpll_ck                             0        0        0           0          0     0  50000         Y
+    mm_sel                            0        0        0           0          0     0  50000         Y
+=== CHECK APMIXED DRIVER ===
+total 0
+drwxr-xr-x    3 0        0                0 Jan  1 00:03 .
+drwxr-xr-x   16 0        0                0 Jan  1 00:00 ..
+-rw-r--r--    1 0        0             4096 Jan  1 00:03 driver_override
+-r--r--r--    1 0        0             4096 Jan  1 00:03 modalias
+lrwxrwxrwx    1 0        0                0 Jan  1 00:03 of_node -> ../../../../firmware/devicetree/base/soc/clock-controller@1000c000
+drwxr-xr-x    2 0        0                0 Jan  1 00:03 power
+lrwxrwxrwx    1 0        0                0 Jan  1 00:03 subsystem -> ../../../../bus/platform
+-rw-r--r--    1 0        0             4096 Jan  1 00:03 uevent
+-r--r--r--    1 0        0             4096 Jan  1 00:03 waiting_for_supplier
+=== BUSYBOX DEVMEM MSDC0 ===
+0x11230000: devmem: applet not found
+0x11230004: devmem: applet not found
+0x11230008: devmem: applet not found
+0x1123000c: devmem: applet not found
+0x11230010: devmem: applet not found
+0x11230014: devmem: applet not found
+=== BUSYBOX DEVMEM IOCFG_TL ===
+0x11f30000: devmem: applet not found
+0x11f30010: devmem: applet not found
+0x11f300a0: devmem: applet not found
+0x11f300b0: devmem: applet not found
+0x11f300c0: devmem: applet not found
+0x11f300d0: devmem: applet not found
+=== END_CHECK ===
+
+=== APMIXEDSYS (MAINPLL/UNIVPLL/MSDCPLL/MMPLL) ===
+0x1000c008: 0xfffe03f0
+0x1000c00c: 0x07ffffff
+0x1000c010: 0x0000a00f
+0x1000c018: 0xbb070fff
+0x1000c020: 0x00032bf0
+0x1000c220: 0xb1000181
+0x1000c224: 0x01150000
+0x1000c22c: 0x80000001
+0x1000c230: 0xb10001e1
+0x1000c234: 0x80180000
+0x1000c23c: 0x80000001
+0x1000c250: 0x00000181
+0x1000c254: 0x031c9d89
+0x1000c25c: 0x80000001
+0x1000c270: 0x00000181
+0x1000c274: 0x03204ec4
+0x1000c27c: 0x80000001
+=== TOPCKGEN CK_CFG_3 (0x10000070) ===
+0x10000070: 0x04818100
+=== INFRACFG_AO PDN_STA0/1/2/3 ===
+0x10001090: 0x136f9810
+0x10001094: 0x000e0864
+0x100010ac: 0x08240001
+0x100010c8: 0x000001c7
+=== MSDC0 (0x11230000) ===
+0x11230000: 0x040c0000
+0x11230004: 0x040c0000
+0x11230008: 0x040c0000
+0x1123000c: 0x040c0000
+0x11230010: 0x040c0000
+0x11230014: 0x040c0000
+0x112300b0: 0x040c0000
+0x112300b4: 0x040c0000
+0x11230208: 0x040c0000
+0x1123020c: 0x040c0000
+=== MSDC0_TOP (0x11f50000) ===
+0x11f50000: 0x0000a000
+0x11f50004: 0x00000800
+0x11f50008: 0x00000003
+0x11f5000c: 0x00018000
+0x11f50010: 0x00000000
+0x11f50014: 0x00000000
+0x11f50018: 0x00000000
+0x11f5001c: 0x00000000
+=== IOCFG_TL (0x11f30000) ===
+0x11f30000: 0x000000ff
+0x11f30010: 0x0000001f
+0x11f300a0: 0x00044444
+0x11f300b0: 0x00000000
+0x11f300c0: 0x11111611
+0x11f300d0: 0x00001161
+=== END_RDREG ===

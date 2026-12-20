@@ -1,0 +1,194 @@
+Linux (none) 6.1.0-rc5 #14 SMP Sun Dec 20 23:49:49 MSK 2026 aarch64 Linux
+ 00:01:32 up 1 min,  0 users,  load average: 0.03, 0.02, 0.00
+              total        used        free      shared  buff/cache   available
+Mem:           3840          59        3761           0          20        3700
+Swap:             0           0           0
+===EMMC
+brw-------    1 0        0         179,   0 Jan  1 00:00 /dev/mmcblk0
+brw-------    1 0        0         179,  32 Jan  1 00:00 /dev/mmcblk0boot0
+brw-------    1 0        0         179,  64 Jan  1 00:00 /dev/mmcblk0boot1
+brw-------    1 0        0         179,   1 Jan  1 00:00 /dev/mmcblk0p1
+brw-------    1 0        0         179,  10 Jan  1 00:00 /dev/mmcblk0p10
+brw-------    1 0        0         179,  11 Jan  1 00:00 /dev/mmcblk0p11
+brw-------    1 0        0         179,  12 Jan  1 00:00 /dev/mmcblk0p12
+brw-------    1 0        0         179,  13 Jan  1 00:00 /dev/mmcblk0p13
+brw-------    1 0        0         179,  14 Jan  1 00:00 /dev/mmcblk0p14
+brw-------    1 0        0         179,  15 Jan  1 00:00 /dev/mmcblk0p15
+brw-------    1 0        0         179,  16 Jan  1 00:00 /dev/mmcblk0p16
+brw-------    1 0        0         179,  17 Jan  1 00:00 /dev/mmcblk0p17
+brw-------    1 0        0         179,  18 Jan  1 00:00 /dev/mmcblk0p18
+brw-------    1 0        0         179,  19 Jan  1 00:00 /dev/mmcblk0p19
+brw-------    1 0        0         179,   2 Jan  1 00:00 /dev/mmcblk0p2
+brw-------    1 0        0         179,  20 Jan  1 00:00 /dev/mmcblk0p20
+brw-------    1 0        0         179,  21 Jan  1 00:00 /dev/mmcblk0p21
+brw-------    1 0        0         179,  22 Jan  1 00:00 /dev/mmcblk0p22
+brw-------    1 0        0         179,  23 Jan  1 00:00 /dev/mmcblk0p23
+brw-------    1 0        0         179,  24 Jan  1 00:00 /dev/mmcblk0p24
+brw-------    1 0        0         179,  25 Jan  1 00:00 /dev/mmcblk0p25
+brw-------    1 0        0         179,  26 Jan  1 00:00 /dev/mmcblk0p26
+brw-------    1 0        0         179,  27 Jan  1 00:00 /dev/mmcblk0p27
+brw-------    1 0        0         179,  28 Jan  1 00:00 /dev/mmcblk0p28
+brw-------    1 0        0         179,  29 Jan  1 00:00 /dev/mmcblk0p29
+brw-------    1 0        0         179,   3 Jan  1 00:00 /dev/mmcblk0p3
+brw-------    1 0        0         179,  30 Jan  1 00:00 /dev/mmcblk0p30
+brw-------    1 0        0         179,  31 Jan  1 00:00 /dev/mmcblk0p31
+brw-------    1 0        0         259,   0 Jan  1 00:00 /dev/mmcblk0p32
+brw-------    1 0        0         259,   1 Jan  1 00:00 /dev/mmcblk0p33
+brw-------    1 0        0         179,   4 Jan  1 00:00 /dev/mmcblk0p4
+brw-------    1 0        0         179,   5 Jan  1 00:00 /dev/mmcblk0p5
+brw-------    1 0        0         179,   6 Jan  1 00:00 /dev/mmcblk0p6
+brw-------    1 0        0         179,   7 Jan  1 00:00 /dev/mmcblk0p7
+brw-------    1 0        0         179,   8 Jan  1 00:00 /dev/mmcblk0p8
+brw-------    1 0        0         179,   9 Jan  1 00:00 /dev/mmcblk0p9
+crw-------    1 0        0         242,   0 Jan  1 00:00 /dev/mmcblk0rpmb
+major minor  #blocks  name
+
+ 179        0   61071360 mmcblk0
+ 179        1       1024 mmcblk0p1
+ 179        2      32768 mmcblk0p2
+ 179        3        512 mmcblk0p3
+ 179        4      20480 mmcblk0p4
+ 179        5       1024 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      65536 mmcblk0p7
+ 179        8      32768 mmcblk0p8
+ 179        9       8192 mmcblk0p9
+ 179       10       9696 mmcblk0p10
+ 179       11       8192 mmcblk0p11
+ 179       12       2048 mmcblk0p12
+ 179       13       3072 mmcblk0p13
+ 179       14      65536 mmcblk0p14
+ 179       15      16384 mmcblk0p15
+ 179       16       1024 mmcblk0p16
+ 179       17       1024 mmcblk0p17
+ 179       18       1024 mmcblk0p18
+ 179       19      16384 mmcblk0p19
+ 179       20      16384 mmcblk0p20
+ 179       21      65536 mmcblk0p21
+ 179       22       1024 mmcblk0p22
+ 179       23       1024 mmcblk0p23
+ 179       24      32768 mmcblk0p24
+ 179       25       8192 mmcblk0p25
+ 179       26      16384 mmcblk0p26
+ 179       27       5120 mmcblk0p27
+ 179       28       9216 mmcblk0p28
+ 179       29     671744 mmcblk0p29
+ 179       30    3670016 mmcblk0p30
+ 179       31     442368 mmcblk0p31
+ 259        0   55795695 mmcblk0p32
+ 259        1      16384 mmcblk0p33
+ 179       32       4096 mmcblk0boot0
+ 179       64       4096 mmcblk0boot1
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 .
+dr-xr-xr-x   12 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop0 -> ../devices/virtual/block/loop0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop1 -> ../devices/virtual/block/loop1
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop2 -> ../devices/virtual/block/loop2
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop3 -> ../devices/virtual/block/loop3
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop4 -> ../devices/virtual/block/loop4
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop5 -> ../devices/virtual/block/loop5
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop6 -> ../devices/virtual/block/loop6
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop7 -> ../devices/virtual/block/loop7
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 mmcblk0 -> ../devices/platform/soc/11230000.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 mmcblk0boot0 -> ../devices/platform/soc/11230000.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk0/mmcblk0boot0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 mmcblk0boot1 -> ../devices/platform/soc/11230000.mmc/mmc_host/mmc0/mmc0:0001/block/mmcblk0/mmcblk0boot1
+=== /sys/bus/mmc/devices/mmc0:0001 ===
+DH6DMB
+MMC
+150100444836444d42058f21c8e934ab
+0x00200000
+===IOS
+clock:		200000000 Hz
+actual clock:	185999917 Hz
+vdd:		21 (3.3 ~ 3.4 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	3 (8 bits)
+timing spec:	9 (mmc HS200)
+signal voltage:	1 (1.80 V)
+driver type:	0 (driver type B)
+===CLK
+    msdcpll                           0        0        0   185999917          0     0  50000         Y
+       msdcpll_ck                     0        0        0   185999917          0     0  50000         Y
+          msdc50_0_sel                0        0        0   185999917          0     0  50000         N
+             infra_msdc2_self         0        0        0   185999917          0     0  50000         N
+             infra_msdc1_self         0        0        0   185999917          0     0  50000         N
+             infra_msdc0_self         0        0        0   185999917          0     0  50000         N
+             infra_msdc0_sck          0        0        0   185999917          0     0  50000         N
+       msdcpll_d2                     0        0        0    92999958          0     0  50000         Y
+          msdc30_2_sel                0        0        0    92999958          0     0  50000         N
+             infra_msdc2_sck          0        0        0    92999958          0     0  50000         N
+          msdc30_1_sel                0        0        0    92999958          0     0  50000         Y
+             infra_msdc1_sck          0        0        0    92999958          0     0  50000         Y
+       msdcpll_d4                     0        0        0    46499979          0     0  50000         Y
+       msdcpll_d8                     0        0        0    23249989          0     0  50000         Y
+       msdcpll_d16                    0        0        0    11624994          0     0  50000         Y
+                msdc50_hclk_sel       0        0        0   136500000          0     0  50000         N
+                   infra_md_msdc0       0        0        0   136500000          0     0  50000         N
+                   infra_ap_msdc0       0        0        0   136500000          0     0  50000         N
+                   infra_msdc0        0        0        0   136500000          0     0  50000         N
+             infra_msdc2              0        0        0    78000000          0     0  50000         N
+             infra_msdc1              0        0        0    78000000          0     0  50000         Y
+    msdc30_3_sel                      0        0        0    26000000          0     0  50000         N
+===GPT
+mmcblk0p1 (2048 sectors): DEVNAME=mmcblk0p1 PARTNAME=boot_para 
+mmcblk0p10 (19392 sectors): DEVNAME=mmcblk0p10 PARTNAME=protect2 
+mmcblk0p11 (16384 sectors): DEVNAME=mmcblk0p11 PARTNAME=seccfg 
+mmcblk0p12 (4096 sectors): DEVNAME=mmcblk0p12 PARTNAME=sec1 
+mmcblk0p13 (6144 sectors): DEVNAME=mmcblk0p13 PARTNAME=proinfo 
+mmcblk0p14 (131072 sectors): DEVNAME=mmcblk0p14 PARTNAME=md1img 
+mmcblk0p15 (32768 sectors): DEVNAME=mmcblk0p15 PARTNAME=md1dsp 
+mmcblk0p16 (2048 sectors): DEVNAME=mmcblk0p16 PARTNAME=spmfw 
+mmcblk0p17 (2048 sectors): DEVNAME=mmcblk0p17 PARTNAME=sspm_1 
+mmcblk0p18 (2048 sectors): DEVNAME=mmcblk0p18 PARTNAME=sspm_2 
+mmcblk0p19 (32768 sectors): DEVNAME=mmcblk0p19 PARTNAME=gz1 
+mmcblk0p2 (65536 sectors): DEVNAME=mmcblk0p2 PARTNAME=recovery 
+mmcblk0p20 (32768 sectors): DEVNAME=mmcblk0p20 PARTNAME=gz2 
+mmcblk0p21 (131072 sectors): DEVNAME=mmcblk0p21 PARTNAME=nvram 
+mmcblk0p22 (2048 sectors): DEVNAME=mmcblk0p22 PARTNAME=lk 
+mmcblk0p23 (2048 sectors): DEVNAME=mmcblk0p23 PARTNAME=lk2 
+mmcblk0p24 (65536 sectors): DEVNAME=mmcblk0p24 PARTNAME=boot 
+mmcblk0p25 (16384 sectors): DEVNAME=mmcblk0p25 PARTNAME=logo 
+mmcblk0p26 (32768 sectors): DEVNAME=mmcblk0p26 PARTNAME=odmdtbo 
+mmcblk0p27 (10240 sectors): DEVNAME=mmcblk0p27 PARTNAME=tee1 
+mmcblk0p28 (18432 sectors): DEVNAME=mmcblk0p28 PARTNAME=tee2 
+mmcblk0p29 (1343488 sectors): DEVNAME=mmcblk0p29 PARTNAME=vendor 
+mmcblk0p3 (1024 sectors): DEVNAME=mmcblk0p3 PARTNAME=para 
+mmcblk0p30 (7340032 sectors): DEVNAME=mmcblk0p30 PARTNAME=system 
+mmcblk0p31 (884736 sectors): DEVNAME=mmcblk0p31 PARTNAME=cache 
+mmcblk0p32 (111591391 sectors): DEVNAME=mmcblk0p32 PARTNAME=userdata 
+mmcblk0p33 (32768 sectors): DEVNAME=mmcblk0p33 PARTNAME=flashinfo 
+mmcblk0p4 (40960 sectors): DEVNAME=mmcblk0p4 PARTNAME=expdb 
+mmcblk0p5 (2048 sectors): DEVNAME=mmcblk0p5 PARTNAME=frp 
+mmcblk0p6 (65536 sectors): DEVNAME=mmcblk0p6 PARTNAME=nvcfg 
+mmcblk0p7 (131072 sectors): DEVNAME=mmcblk0p7 PARTNAME=nvdata 
+mmcblk0p8 (65536 sectors): DEVNAME=mmcblk0p8 PARTNAME=metadata 
+mmcblk0p9 (16384 sectors): DEVNAME=mmcblk0p9 PARTNAME=protect1 
+===INPUT
+crw-------    1 0        0          13,  64 Jan  1 00:00 /dev/input/event0
+crw-------    1 0        0          13,  65 Jan  1 00:00 /dev/input/event1
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="mt6779-keypad"
+P: Phys=
+S: Sysfs=/devices/platform/soc/10010000.keypad/input/input0
+U: Uniq=
+H: Handlers=kbd event0 
+B: PROP=0
+B: EV=13
+B: KEY=40000800 c000000000000 0
+B: MSC=10
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="generic ft5x06 (79)"
+P: Phys=
+S: Sysfs=/devices/platform/soc/11007000.i2c/i2c-0/0-0038/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=260800000000003
+
+===DMESG

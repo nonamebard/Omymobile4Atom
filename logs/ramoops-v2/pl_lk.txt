@@ -1,0 +1,3405 @@
+show buff sig 0xcdab3412, size 0x40000,pl size 0x1f2f, lk size 0x2a09f!
+Pll init start...
+mtcmos Start..
+mtcmos Done!
+Pll init Done!
+[PWRAP] si_en_sel = 0, si_ck_sel = 0, *PMIC_WRAP_SI_SAMPLE_CTRL = 0, rdata = 56A9
+[PWRAP] InitSiStrobe (7, 0, 5A65) Data Boundary Is Found !!
+[PWRAP] InitSiStrobe (7, 7, 5A65) Data Boundary Is Found !!
+Current RTC time:[2010/1/1 0:21:49]
+DATE_CODE_YY:0, DATE_CODE_WW:0
+[SegCode] Segment Code:0x11, PROJECT_CODE:0x0, FAB_CODE:0x0, RW_STA:0x0, CTL:0x0, DCM:0x4
+[PMIC]Preloader Start
+[PMIC]MT6356 CHIP Code = 0x5640
+[PMIC]POWER_HOLD ON
+[PMIC]PowerHold = 0x1
+[PMIC]TOP_RST_STATUS[0x15C]=0x4F
+[PMIC]PONSTS[0xA]=0x14
+[PMIC]POFFSTS[0xC]=0x20
+[PMIC]PGSTATUS0[0x14]=0xFFFF
+[PMIC]PGSTATUS1[0x16]=0xE000
+[PMIC]PSOCSTATUS[0x18]=0x0
+[PMIC]BUCK_OC_SDN_STATUS[0xB3A]=0x0
+[PMIC]BUCK_OC_SDN_EN[0xB4A]=0x9F
+[PMIC]THERMALSTATUS[0x1A]=0x0
+[PMIC]STRUP_CON4[0x374]=0x0
+[PMIC]TOP_RST_MISC[0x156]=0x1204
+[PMIC]TOP_CLK_TRIM[0x20C]=0x6CC0
+[pmic_check_rst] PMIC Cold Reset
+[PMIC]just_rst = 0
+[PMIC] pmic_auxadc_init_setting_v1
+battery exists
+[PMIC]disable usbdl wo battery
+[PMIC]pmic_wdt_set
+[PMIC]pmic_wdt_set Reg[0x156]=0x1225
+[PMIC] pmic_smps_testmode_b
+[I2C] 355: id=6,addr: 6B, transfer timeout
+[I2C] 232: I2C structure:
+[I2C] Clk=13650,Id=6,Mode=1,St_rs=0,Dma_en=0,Op=3,Poll_en=1,Irq_stat=0
+[I2C] Trans_len=1,Trans_num=2,Trans_auxlen=1,Data_size=FFFF,speed=100
+[I2C] 235: base address 0x11005000
+[I2C] 257: I2C register:
+[I2C] SLAVE_ADDR=D6,INTR_MASK=F8,INTR_STAT=0,CONTROL=38,TRANSFER_LEN=1
+[I2C] TRANSAC_LEN=2,DELAY_LEN=2,TIMING=216,LTIMING=96,START=1,FIFO_STAT=110
+[I2C] IO_CONFIG=1A0,HS=0,DCM_EN=6,DEBUGSTAT=241,EXT_CONF=8001,TRANSFER_LEN_AUX=1,CLOCK_DIV=4
+[I2C] 905: write_read 0x10001 bytes fails,ret=-110.
+mt6311_read_byte: i2c_read: ret_code: -1
+[I2C] 355: id=6,addr: 6B, transfer timeout
+[I2C] 232: I2C structure:
+[I2C] Clk=13650,Id=6,Mode=1,St_rs=0,Dma_en=0,Op=3,Poll_en=1,Irq_stat=0
+[I2C] Trans_len=1,Trans_num=2,Trans_auxlen=1,Data_size=FFFF,speed=100
+[I2C] 235: base address 0x11005000
+[I2C] 257: I2C register:
+[I2C] SLAVE_ADDR=D6,INTR_MASK=F8,INTR_STAT=0,CONTROL=38,TRANSFER_LEN=1
+[I2C] TRANSAC_LEN=2,DELAY_LEN=2,TIMING=216,LTIMING=96,START=1,FIFO_STAT=110
+[I2C] IO_CONFIG=1A0,HS=0,DCM_EN=6,DEBUGSTAT=241,EXT_CONF=8001,TRANSFER_LEN_AUX=1,CLOCK_DIV=4
+[I2C] 905: write_read 0x10001 bytes fails,ret=-110.
+mt6311_read_byte: i2c_read: ret_code: -1
+[update_mt6311_chip_id] proj_id=0x0, swcid=0x1, g_mt6311_cid=0x1
+[6311_prb] PL g_mt6311_hw_exist=0, g_mt6311_driver_ready=1
+[6311_prb] PL No I2C_EXT_BUCK_CHANNEL (6)
+[6311_prb] PL No GPIO_EXT_BUCK_VSEL_PIN (0x0)
+[rt5738_driver_probe]
+[rt5738_hw_component_detect] exist = 1, Chip ID = 0
+rt5738_vdd2_hw_init
+[0x0]=0xA5 [0x1]=0xA5 [0x2]=0x92 [0x3]=0x0 [0x4]=0x0 [0x5]=0x81 [rt5738_driver_probe] PL g_rt5738_0_hw_exist=1, g_rt5738_driver_ready=1
+[rt5738_hw_component_detect] exist = 1, Chip ID = 0
+rt5738_vddq_hw_init
+[0x0]=0x14 [0x1]=0x3C [0x2]=0x92 [0x3]=0x0 [0x4]=0x0 [0x5]=0x81 [rt5738_driver_probe] PL g_rt5738_1_hw_exist=1, g_rt5738_driver_ready=1
+[rt5738_driver_probe] PL No I2C_EXT_BUCK_CHANNEL (1)
+register vs1 OK
+register vmodem OK
+register vcore OK
+register vsram_others OK
+register vsram_gpu OK
+register vproc OK
+register vs2 OK
+register vsram_proc OK
+register vpa OK
+register vdram OK
+register vsim1 OK
+register vsim2 OK
+register vmc OK
+[MT6356] 1 7,80
+[MT6356] 1 5,48
+[MT6356] 1 7,64
+[MT6356] 1 4,64
+[MT6356] 1 3,64
+[MT6356] 1 2,48
+[MT6356] 1 1,44
+[MT6356] get volt 7, 64, 900000
+vsram_proc = 900000 uV
+[MT6356] get volt 4, 64, 900000
+vsram_gpu = 900000 uV
+[MT6356] get volt 3, 64, 900000
+vsram_others = 900000 uV
+[MT6356] get volt 5, 48, 800000
+vproc = 800000 uV
+[MT6356] get volt 2, 48, 800000
+vcore = 800000 uV
+[MT6356] get volt 1, 44, 775000
+vmodem = 775000 uV
+[MT6356] 2 7,1
+[MT6356] 2 4,0
+[MT6356] 2 3,1
+[MT6356] 2 5,1
+[MT6356] 2 2,1
+[MT6356] 2 1,1
+[pmic_init]Done
+vproc/vsram run as hw default
+[PLFM] Init PWRAP: OK(0)
+[PLFM] Init PMIC: OK(0)
+[PLFM] chip_hw_ver[CA01], chip_sw_ver[1]
+
+[BLDR] Build Time: 20200103-095432
+clk_buf_dump_dts_log: PMIC_CLK_BUF?_STATUS=2 1 1 2 0 0 1
+clk_buf_dump_dts_log: PMIC_CLK_BUF?_DRV_CURR=-1 -1 -1 -1 -1 -1 -1
+clk_buf_dump_clkbuf_log DCXO_CW00=0x4E1D, CW02=0x3AEE, CW11=0xB800, CW14=0x82B5, CW16=0x9455, CW20=0x811, top_spi_con1=0x1
+clk_buf_dump_clkbuf_log DCXO_CW00=0x4E1D, CW02=0x3AEE, CW11=0xB800, CW14=0x82B5, CW16=0x9455, CW20=0x811, top_spi_con1=0x0
+clk_buf_init_pmic_wrap: DCXO_CONN_ADR0/WDATA0/ADR1/WDATA1=0x2AC/0/2AC/1
+clk_buf_init_pmic_wrap: DCXO_NFC_ADR0/WDATA0/ADR1/WDATA1/EN=0x9CA/100/9C8/100/3
+[RGU] EMI_DCS_SUCCESS 0
+[RGU] DVFSRC_SUCCESS 0
+[DDR Reserve] ddr reserve mode not be enabled yet
+[RGU] ==== Dump RGU Reg ========
+[RGU] RGU MODE:      0x4D
+[RGU] RGU LENGTH:    0xFFE0
+[RGU] RGU STA:       0x0
+[RGU] RGU INTERVAL:  0xFFF
+[RGU] RGU SWSYSRST:  0x8000
+[RGU] RGU DEBUG_CTL: 0x200F1
+[RGU] RGU LATCH_CTL: 0x0
+[RGU] ==== Dump RGU Reg End ====
+[RGU] g_rgu_status: 2048 (0x800)
+[RGU] mtk_wdt_mode_config mode value=10, tmp:22000010
+[RGU] PL P ON
+[RGU] Bypass pwrkey info: Bypass powerkey flag found
+[RGU] mtk_wdt_mode_config mode value=5D, tmp:2200005D
+[RGU] mtk_wdt_reset_deglitch_enable: MTK_WDT_RSTDEG_EN1(8000A357), MTK_WDT_RSTDEG_EN2(800067D2)
+[RGU] rgu_update_reg: 0, bits: 0xC000, addr: 0x10007040, val: 0x200F1
+[RGU] rgu_update_reg: 0, bits: 0x300, addr: 0x100070A0, val: 0xFF
+[RGU] mtk_wdt_init: MTK_WDT_DEBUG_CTL(0x200F1)
+[RGU] mtk_wdt_init: MTK_WDT_DEBUG_CTL2(0xFF)
+[RGU] mtk_wdt_init: MTK_WDT_LATCH_CTL(0x1F71)
+[RGU] mtk_wdt_init: MTK_WDT_REQ_MODE(3E0013), MTK_WDT_REQ_IRQ_EN(3E0013)
+Enter mtk_kpd_gpio_set! 
+after set KP enable: KP_SEL = 0x1C70 !
+[RTC] enable_dcxo first con = 0x486, osc32con = 0xDBEE, sec = 0x25C0
+[RTC] get_frequency_meter: input=0x0, ouput=5
+[RTC] get_frequency_meter: input=0x0, ouput=0
+[RTC] get_frequency_meter: input=0x0, ouput=0
+[RTC] get_frequency_meter: input=0x0, ouput=5
+[RTC] get_frequency_meter: input=0x0, ouput=3943
+[RTC] rtc_boot_check1 powerkey1 = 0xA357, powerkey2 = 0x67D2, without LPD
+[RTC] bbpu = 0x1, con = 0x486, osc32con = 0xDBEE, sec = 0x25C0, yea = 0xC502
+[RTC] rtc_boot_check2 powerkey1 = 0xA357, powerkey2 = 0x67D2
+[RTC] rtc_boot_check Writeif_unlock
+[RTC] EOSC_Cali: RG_FQMTR_CKSEL=0x42
+[RTC] get_frequency_meter: input=0xF, ouput=800
+[RTC] EOSC_Cali: val=0x320
+[RTC] get_frequency_meter: input=0x7, ouput=683
+[RTC] EOSC_Cali: val=0x2AB
+[RTC] get_frequency_meter: input=0xB, ouput=743
+[RTC] EOSC_Cali: val=0x2E7
+[RTC] get_frequency_meter: input=0xD, ouput=773
+[RTC] EOSC_Cali: val=0x305
+[RTC] get_frequency_meter: input=0xE, ouput=788
+[RTC] EOSC_Cali: val=0x314
+[RTC] get_frequency_meter: input=0xE, ouput=788
+[RTC] get_frequency_meter: input=0xF, ouput=802
+[RTC] EOSC cali val = 0xDACE
+[RTC] RTC_SPAR0=0x0 
+[RTC] XO_XMODE_M = 1 , XO_EN32K_M = 1
+[RTC] 32k-less mode
+[RTC] rtc_2sec_reboot_check 0x25C0, without 2sec reboot, type 0x2
+[RTC] rtc_2sec_stat_clear
+[RTC] rtc_lpd_init RTC_CON=0x486
+[RTC] irqsta = 0x0, pdn1 = 0x0, pdn2 = 0x201, spar0 = 0x80, spar1 = 0x800
+[RTC] new_spare0 = 0x4000, new_spare1 = 0x5001, new_spare2 = 0x1, new_spare3 = 0x6501
+[RTC] bbpu = 0x1, con = 0x486, cali = 0x25C0, osc32con = 0xDAEE
+[PLFM] WDT reboot bypass power key!
+[PMIC]POWER_HOLD ON
+[PMIC]PowerHold = 0x1
+[RTC] rtc_bbpu_power_on done
+[PMIC]init_setting
+[PMIC] init setting date: 2017-05-10, Done
+battery exists
+[pl_battery_init] is_fg_init:0 , force_init:0 bat:1
+[fg_get_time] low:0xD high:0x0 rtime:0xx 0x6 p1=6 p2=16!
+[fg_get_soff_time] low:0xB high:0x0 rtime:0xx 0x5 p1=5 p2=14!
+[fg_init] fg_reset_status 0 do_init_fgadc_reset 1 fg_curr_time 6 fg_soff_valid:1 		shutdown_pmic_time 5 hw_id 0x5640 sw_id 0x5640, 4350 1 0x1 0x2329 1 0
+battery exists
+[pl_check_bat_protect_status]: check VBAT=4293 mV with 0 mV, VCHR 5061 mV ,VCHR_HV=6500  start charging... 
+[pl_check_bat_protect_status]: check VBAT=4293 mV with 0 mV, stop charging... 
+mtk_kpd_gpio_set Already! 
+Log Turned Off.
+
+Current RTC time:[2010/1/1 0:21:54]
+[10] bootarg_addr: 0x4489da80, bootarg_size: 0x169b
+[10] [WDT]  mtk_wdt_mode LK config  mode value=5d
+[10] [WDT]  mtk_wdt_mode_config LK  mode value=10, tmp:22000010
+[10] [WDT] wdt init
+[10] [WDT]  mtk_wdt_mode LK config  mode value=10
+[10] [WDT]  mtk_wdt_mode_config LK  mode value=5d, tmp:2200005d
+[10] [PWRAP] pwrap_init_lk
+[10] [PWRAP] is_pwrap_init_done 1
+[10] [PWRAP] [PMIC_WRAP]wrap_init already init, do nothing
+[10] [pmic_init] LK Start..................
+[10] [pmic_init] MT6356 CHIP Code = 0x5640
+[10] [pmic_init] Done
+[10] welcome to lk
+
+[10] LK_VER_TAG = g35v63c2k_dfl---20200103095432
+[10] calling constructors
+[10] initializing heap
+[10] heap base 0x560c5454 size 3386284 bytes
+[10] initializing threads
+[10] initializing dpc
+[10] initializing timers
+[10] creating bootstrap completion thread
+[10] iothread starts.
+[10] Wait for bootstrap2...
+[10] top of bootstrap2()
+[11] thread: bootstrap2, bottom(stack) = 0x560c954c, limit(stack) = 0x560c754c
+[11] mblock[0].start: 0x40000000, sz: 0x2ffc0000, limit: 0x56400000, max_addr: 0x0, target: -1, reserved_addr: 0x56000000,reserved_size: 0x400000
+[11] mblock_reserve dbg[0]: 1, 1, 1, 1
+[11] mblock[1].start: 0x73c00000, sz: 0xc2f0000, limit: 0x56400000, max_addr: 0x6ffc0000, target: 0, reserved_addr: 0x56000000,reserved_size: 0x400000
+[11] mblock_reserve dbg[1]: 1, 0, 1, 1
+[11] mblock[2].start: 0x80000000, sz: 0x40000000, limit: 0x56400000, max_addr: 0x6ffc0000, target: 0, reserved_addr: 0x56000000,reserved_size: 0x400000
+[11] mblock_reserve dbg[2]: 1, 0, 1, 1
+[11] mblock[3].start: 0xc0000000, sz: 0x80000000, limit: 0x56400000, max_addr: 0x6ffc0000, target: 0, reserved_addr: 0x56000000,reserved_size: 0x400000
+[11] mblock_reserve dbg[3]: 1, 0, 1, 1
+[11] mblock[0]: 40000000, 16000000 from mblock
+mblock[1]: 56400000, 19bc0000 from mblock
+[11] mblock_reserve: 56000000 - 56400000 from mblock 0
+[11] mblock_reserve [0].start: 0x40000000, sz: 0x16000000
+[11] mblock_reserve [1].start: 0x56400000, sz: 0x19bc0000
+[12] mblock_reserve [2].start: 0x73c00000, sz: 0xc2f0000
+[12] mblock_reserve [3].start: 0x80000000, sz: 0x40000000
+[12] mblock_reserve [4].start: 0xc0000000, sz: 0x80000000
+[12] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[12] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[12] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[12] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[12] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[12] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[12] mblock[0].start: 0x40000000, sz: 0x16000000, limit: 0x5e900000, max_addr: 0x0, target: -1, reserved_addr: 0x4e000000,reserved_size: 0x8000000
+[12] mblock_reserve dbg[0]: 1, 1, 1, 1
+[12] mblock[1].start: 0x56400000, sz: 0x19bc0000, limit: 0x5e900000, max_addr: 0x56000000, target: 0, reserved_addr: 0x56900000,reserved_size: 0x8000000
+[12] mblock_reserve dbg[1]: 1, 1, 1, 1
+[12] mblock[2].start: 0x73c00000, sz: 0xc2f0000, limit: 0x5e900000, max_addr: 0x6ffc0000, target: 1, reserved_addr: 0x56900000,reserved_size: 0x8000000
+[13] mblock_reserve dbg[2]: 1, 0, 1, 1
+[13] mblock[3].start: 0x80000000, sz: 0x40000000, limit: 0x5e900000, max_addr: 0x6ffc0000, target: 1, reserved_addr: 0x56900000,reserved_size: 0x8000000
+[13] mblock_reserve dbg[3]: 1, 0, 1, 1
+[13] mblock[4].start: 0xc0000000, sz: 0x80000000, limit: 0x5e900000, max_addr: 0x6ffc0000, target: 1, reserved_addr: 0x56900000,reserved_size: 0x8000000
+[13] mblock_reserve dbg[4]: 1, 0, 1, 1
+[13] mblock[1]: 56400000, 500000 from mblock
+mblock[2]: 5e900000, 116c0000 from mblock
+[13] mblock_reserve: 56900000 - 5e900000 from mblock 1
+[13] mblock_reserve [0].start: 0x40000000, sz: 0x16000000
+[13] mblock_reserve [1].start: 0x56400000, sz: 0x500000
+[13] mblock_reserve [2].start: 0x5e900000, sz: 0x116c0000
+[14] mblock_reserve [3].start: 0x73c00000, sz: 0xc2f0000
+[14] mblock_reserve [4].start: 0x80000000, sz: 0x40000000
+[14] mblock_reserve [5].start: 0xc0000000, sz: 0x80000000
+[14] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[14] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[14] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[14] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[14] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[14] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[14] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[14] initializing platform
+[14] platform_init()
+[14] [SD0] Host controller intialization start
+[14] [SD0] SET_CLK(260kHz): SCLK(260kHz) MODE(0) DDR(0) DIV(350) DS(0) RS(0)
+[14] [SD0] Host controller intialization done
+[15] [mmc_init]: msdc0 start mmc_init_card()
+[15] [mmc_init_card]: start
+[46] [SD0] EXT_CSD_ERASE_GRP_DEF is Off, wp_size = 8192KB
+[SD0] csd.write_prot_grpsz = 15, csd.erase_sctsz = 1024
+[47] [SD0] Switch to High-Speed mode!
+[48] [SD0] Switch to DDR buswidth
+[48] [SD0] SET_CLK(260kHz): SCLK(260kHz) MODE(2) DDR(1) DIV(175) DS(0) RS(0)
+[48] [SD0] Size: 59640 MB, Max.Speed: 52000 kHz, blklen(512), nblks(122142720)
+[48] [SD0] Initialized, eMMC50
+[48] [SD0] SET_CLK(52000kHz): SCLK(45500kHz) MODE(2) DDR(1) DIV(1) DS(0) RS(0)
+[48] [mmc_init_card]: finish successfully
+[48] [mt_part_register_device]
+[49] [PART_COMMON_LK][partition init]
+[49] [GPT_LK]Parsing Primary GPT now...
+[50] [GPT_LK] user part id = 8
+[50] [GPT_LK][0]name=boot_para, start_sect=0x40, nr_sects=0x800, uuid=f57ad330-39c2-4488-9bb0-00cb43c9ccd4
+[50] [GPT_LK][1]name=recovery, start_sect=0x840, nr_sects=0x10000, uuid=fe686d97-3544-4a41-be21-167e25b61b6f
+[50] [GPT_LK][2]name=para, start_sect=0x10840, nr_sects=0x400, uuid=1cb143a8-b1a8-4b57-b251-945c5119e8fe
+[50] [GPT_LK][3]name=expdb, start_sect=0x10c40, nr_sects=0xa000, uuid=3b9e343b-cdc8-4d7f-9fa6-b6812e50ab62
+[50] [GPT_LK][4]name=frp, start_sect=0x1ac40, nr_sects=0x800, uuid=5f6a2c79-6617-4b85-ac02-c2975a14d2d7
+[50] [GPT_LK][5]name=nvcfg, start_sect=0x1b440, nr_sects=0x10000, uuid=4ae2050b-5db5-4ff7-aad3-5730534be63d
+[50] [GPT_LK][6]name=nvdata, start_sect=0x2b440, nr_sects=0x20000, uuid=1f9b0939-e16b-4bc9-a5bc-dc2ee969d801
+[50] [GPT_LK][7]name=metadata, start_sect=0x4b440, nr_sects=0x10000, uuid=d722c721-0dee-4cb8-8a83-2c63cd1393c7
+[50] [GPT_LK][8]name=protect1, start_sect=0x5b440, nr_sects=0x4000, uuid=e02179a8-ceb5-48a9-8831-4f1c9c5a8695
+[50] [GPT_LK][9]name=protect2, start_sect=0x5f440, nr_sects=0x4bc0, uuid=84b09a81-fad2-41ac-890e-407c24975e74
+[51] [GPT_LK][10]name=seccfg, start_sect=0x64000, nr_sects=0x4000, uuid=e8f0a5ef-8d1b-42ea-9c2a-835cd77de363
+[51] [GPT_LK][11]name=sec1, start_sect=0x68000, nr_sects=0x1000, uuid=d5f0e175-a6e1-4db7-94c0-f82ad032950b
+[51] [GPT_LK][12]name=proinfo, start_sect=0x69000, nr_sects=0x1800, uuid=1d9056e1-e139-4fca-8c0b-b75fd74d81c6
+[51] [GPT_LK][13]name=md1img, start_sect=0x6a800, nr_sects=0x20000, uuid=7792210b-b6a8-45d5-ad91-3361ed14c608
+[51] [GPT_LK][14]name=md1dsp, start_sect=0x8a800, nr_sects=0x8000, uuid=138a6db9-1032-451d-91e9-0fa38ff94fbb
+[51] [GPT_LK][15]name=spmfw, start_sect=0x92800, nr_sects=0x800, uuid=756d934c-50e3-4c91-af46-02d824169ca7
+[51] [GPT_LK][16]name=sspm_1, start_sect=0x93000, nr_sects=0x800, uuid=a3f3c267-5521-42dd-a724-3bdec20c7c6f
+[51] [GPT_LK][17]name=sspm_2, start_sect=0x93800, nr_sects=0x800, uuid=8c68cd2a-ccc9-4c5d-8b57-34ae9b2dd481
+[51] [GPT_LK][18]name=gz1, start_sect=0x94000, nr_sects=0x8000, uuid=6a5cebf8-54a7-4b89-8d1d-c5eb140b095b
+[51] [GPT_LK][19]name=gz2, start_sect=0x9c000, nr_sects=0x8000, uuid=a0d65bf8-e8de-4107-9434-1d318c843d37
+[52] [GPT_LK][20]name=nvram, start_sect=0xa4000, nr_sects=0x20000, uuid=46f0c0bb-f227-4eb6-b82f-66408e13e36d
+[52] [GPT_LK][21]name=lk, start_sect=0xc4000, nr_sects=0x800, uuid=fbc2c131-6392-4217-b51e-548a6edb03d0
+[52] [GPT_LK][22]name=lk2, start_sect=0xc4800, nr_sects=0x800, uuid=e195a981-e285-4734-8025-ec323e9589d9
+[52] [GPT_LK][23]name=boot, start_sect=0xc5000, nr_sects=0x10000, uuid=e29052f8-5d3a-4e97-adb5-5f312ce6610a
+[52] [GPT_LK][24]name=logo, start_sect=0xd5000, nr_sects=0x4000, uuid=9c3cabd7-a35d-4b45-8c57-b80775426b35
+[52] [GPT_LK][25]name=odmdtbo, start_sect=0xd9000, nr_sects=0x8000, uuid=e7099731-95a6-45a6-a1e5-1b6aba032cf1
+[52] [GPT_LK][26]name=tee1, start_sect=0xe1000, nr_sects=0x2800, uuid=8273e1ab-846f-4468-b999-ee2ea8e50a16
+[52] [GPT_LK][27]name=tee2, start_sect=0xe3800, nr_sects=0x4800, uuid=d26472f1-9ebc-421d-ba14-311296457c90
+[52] [GPT_LK][28]name=vendor, start_sect=0xe8000, nr_sects=0x148000, uuid=b72ccbe9-2055-46f4-a167-4a069c201738
+[52] [GPT_LK][29]name=system, start_sect=0x230000, nr_sects=0x700000, uuid=9c1520f3-c2c5-4b89-8242-fe4c61208a9e
+[53] [GPT_LK][30]name=cache, start_sect=0x930000, nr_sects=0xd8000, uuid=902d5f3f-434a-4de7-8988-321e88c9b8aa
+[53] [GPT_LK][31]name=userdata, start_sect=0xa08000, nr_sects=0x6a6bfdf, uuid=bece74c8-d8e2-4863-9bfe-5b0b66bb920f
+[53] [GPT_LK][32]name=flashinfo, start_sect=0x7473fdf, nr_sects=0x8000, uuid=ff1342cf-b7be-44d5-a25e-a435addd2702
+[53] [GPT_LK]Success to find valid GPT.
+[53] [SD0] EXT_CSD_ERASE_GRP_DEF is Off, wp_size = 8192KB
+[SD0] csd.write_prot_grpsz = 15, csd.erase_sctsz = 1024
+[53] [SD0] boot device found
+[54] [LK_BOOT] Load 'para' partition to 0x560cc7a0 (6144 bytes in 1 ms)
+[54] [LK_BOOT] Load 'boot' partition to 0x560d1750 (3696 bytes in 0 ms)
+[54] mblock[0].start: 0x40000000, sz: 0x16000000, limit: 0x54080000, max_addr: 0x0, target: -1, reserved_addr: 0x54000000,reserved_size: 0x80000
+[54] mblock_reserve dbg[0]: 1, 1, 1, 1
+[54] mblock[1].start: 0x56400000, sz: 0x500000, limit: 0x54080000, max_addr: 0x56000000, target: 0, reserved_addr: 0x54000000,reserved_size: 0x80000
+[54] mblock_reserve dbg[1]: 1, 0, 1, 1
+[54] mblock[2].start: 0x5e900000, sz: 0x116c0000, limit: 0x54080000, max_addr: 0x56000000, target: 0, reserved_addr: 0x54000000,reserved_size: 0x80000
+[55] mblock_reserve dbg[2]: 1, 0, 1, 1
+[55] mblock[3].start: 0x73c00000, sz: 0xc2f0000, limit: 0x54080000, max_addr: 0x56000000, target: 0, reserved_addr: 0x54000000,reserved_size: 0x80000
+[55] mblock_reserve dbg[3]: 1, 0, 1, 1
+[55] mblock[4].start: 0x80000000, sz: 0x40000000, limit: 0x54080000, max_addr: 0x56000000, target: 0, reserved_addr: 0x54000000,reserved_size: 0x80000
+[55] mblock_reserve dbg[4]: 1, 0, 1, 1
+[55] mblock[5].start: 0xc0000000, sz: 0x80000000, limit: 0x54080000, max_addr: 0x56000000, target: 0, reserved_addr: 0x54000000,reserved_size: 0x80000
+[55] mblock_reserve dbg[5]: 1, 0, 1, 1
+[55] mblock[0]: 40000000, 14000000 from mblock
+mblock[1]: 54080000, 1f80000 from mblock
+[55] mblock_reserve: 54000000 - 54080000 from mblock 0
+[55] mblock_reserve [0].start: 0x40000000, sz: 0x14000000
+[55] mblock_reserve [1].start: 0x54080000, sz: 0x1f80000
+[55] mblock_reserve [2].start: 0x56400000, sz: 0x500000
+[55] mblock_reserve [3].start: 0x5e900000, sz: 0x116c0000
+[56] mblock_reserve [4].start: 0x73c00000, sz: 0xc2f0000
+[56] mblock_reserve [5].start: 0x80000000, sz: 0x40000000
+[56] mblock_reserve [6].start: 0xc0000000, sz: 0x80000000
+[56] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[56] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[56] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[56] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[56] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[56] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[56] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[56] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[56] mblock[0].start: 0x40000000, sz: 0x14000000, limit: 0x4c880000, max_addr: 0x0, target: -1, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[56] mblock_reserve dbg[0]: 1, 1, 1, 1
+[56] mblock[1].start: 0x54080000, sz: 0x1f80000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[1]: 1, 0, 1, 1
+[57] mblock[2].start: 0x56400000, sz: 0x500000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[2]: 1, 0, 1, 1
+[57] mblock[3].start: 0x5e900000, sz: 0x116c0000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[3]: 1, 0, 1, 1
+[57] mblock[4].start: 0x73c00000, sz: 0xc2f0000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[4]: 1, 0, 1, 1
+[57] mblock[5].start: 0x80000000, sz: 0x40000000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[5]: 1, 0, 1, 1
+[57] mblock[6].start: 0xc0000000, sz: 0x80000000, limit: 0x4c880000, max_addr: 0x54000000, target: 0, reserved_addr: 0x40080000,reserved_size: 0xc800000
+[57] mblock_reserve dbg[6]: 1, 0, 1, 1
+[58] mblock[0]: 40000000, 80000 from mblock
+mblock[1]: 4c880000, 7780000 from mblock
+[58] mblock_reserve: 40080000 - 4c880000 from mblock 0
+[58] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[58] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[58] mblock_reserve [2].start: 0x54080000, sz: 0x1f80000
+[58] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[58] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[58] mblock_reserve [5].start: 0x73c00000, sz: 0xc2f0000
+[58] mblock_reserve [6].start: 0x80000000, sz: 0x40000000
+[58] mblock_reserve [7].start: 0xc0000000, sz: 0x80000000
+[58] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[58] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[58] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[59] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[59] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[59] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[59] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[59] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[59] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[59] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x56000000, max_addr: 0x0, target: -1, reserved_addr: 0x3f080000,reserved_size: 0x1000000
+[59] mblock_reserve dbg[0]: 1, 0, 1, 1
+[59] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x56000000, max_addr: 0x0, target: -1, reserved_addr: 0x53000000,reserved_size: 0x1000000
+[59] mblock_reserve dbg[1]: 1, 1, 1, 1
+[59] mblock[2].start: 0x54080000, sz: 0x1f80000, limit: 0x56000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[59] mblock_reserve dbg[2]: 1, 1, 1, 1
+[59] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x56000000, max_addr: 0x56000000, target: 2, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[60] mblock_reserve dbg[3]: 1, 0, 1, 1
+[60] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x56000000, max_addr: 0x56000000, target: 2, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[60] mblock_reserve dbg[4]: 1, 0, 1, 1
+[60] mblock[5].start: 0x73c00000, sz: 0xc2f0000, limit: 0x56000000, max_addr: 0x56000000, target: 2, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[60] mblock_reserve dbg[5]: 1, 0, 1, 1
+[60] mblock[6].start: 0x80000000, sz: 0x40000000, limit: 0x56000000, max_addr: 0x56000000, target: 2, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[60] mblock_reserve dbg[6]: 1, 0, 1, 1
+[60] mblock[7].start: 0xc0000000, sz: 0x80000000, limit: 0x56000000, max_addr: 0x56000000, target: 2, reserved_addr: 0x55000000,reserved_size: 0x1000000
+[60] mblock_reserve dbg[7]: 1, 0, 1, 1
+[60] mblock_reserve: 55000000 - 56000000 from mblock 2
+[60] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[60] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[61] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[61] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[61] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[61] mblock_reserve [5].start: 0x73c00000, sz: 0xc2f0000
+[61] mblock_reserve [6].start: 0x80000000, sz: 0x40000000
+[61] mblock_reserve [7].start: 0xc0000000, sz: 0x80000000
+[61] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[61] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[61] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[61] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[61] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[61] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[61] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[61] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[61] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[62] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[69] Kernel(1) zimage_size:0x8893ce,dtb_addr:0x56137773(dtb_size:0x19bab)
+[69] [LK] fdt setup addr:0x54000000 status:1!!!
+[70] real mdtbo index=0
+[70] hw_mdtbo_index: 0, dtbo_offset: 64, dtbo_size: 50187
+[87] [PROFILE] ::: lvl(2) Overlay takes 16 ms
+[87] [PROFILE] ::: lvl(1) early load dtb takes 34 ms
+[87] [GPIO] Found /gpio@10005000at offset 12464
+[87] [GPIO] Found perperty at 0x54003160, len 4592
+[88] [LEDS]LK: mt6370_init_bled
+[91] [LEDS] mt,ext_en_pin val = 0
+[91] [LEDS] mt,chan_en val = 10
+[91] [LEDS] mt,map_linear = 1
+[91] [LEDS] mt,bl_ovp_level = 3
+[91] [LEDS] mt,bl_ocp_level = 2
+[91] [LEDS] mt,use_pwm = 1
+[91] [LEDS] mt,pwm_fsample = 2
+[91] [LEDS] mt,pwm_deglitch = 1
+[91] [LEDS] mt,bled_ramptime = 3
+[91] [LEDS] mt,bled_flash_ramp = 1
+[91] [LEDS] mt,max_bled_brightness = 1300
+[92] mt6370_i2c_write_byte: I2CW[0xA1] = 0xED
+[92] mt6370_i2c_write_byte: I2CW[0xA2] = 0xB4
+[92] mt6370_i2c_write_byte: I2CW[0xA3] = 0x30
+[92] mt6370_i2c_write_byte: I2CW[0xA4] = 0x06
+[92] mt6370_i2c_write_byte: I2CW[0xA5] = 0xA1
+[92] mt6370_i2c_write_byte: I2CW[0xA6] = 0x00
+[92] mt6370_i2c_write_byte: I2CW[0xA7] = 0x08
+[92] mt6370_i2c_write_byte: I2CW[0xA0] = 0x6A
+[92] [LEDS]LK: leds_init: mt65xx_backlight_off 
+[92] [LEDS]LK: mt65xx_backlight_off 
+[95] [LEDS]LK:led[0] offset is 105728,mode is 0,data is 1 .
+[98] [LEDS]LK:led[1] offset is 105868,mode is 0,data is 1 .
+[101] [LEDS]LK:led[2] offset is 106008,mode is 0,data is 1 .
+[104] [LEDS]LK:led[3] offset is 106148,mode is 0,data is 1 .
+[107] [LEDS]LK:led[4] offset is 106300,mode is 0,data is 1 .
+[110] [LEDS]LK:led[5] offset is 106452,mode is 0,data is 1 .
+[113] [LEDS]LK:The backlight hw mode is BLS.
+[113] [LEDS]LK:led[6] offset is 106604,mode is 5,data is 1442956745 .
+[113] [LEDS]LK: lcd-backlight level is 0 
+[113] [LK_DDP/INFO]ddp_enable_module_clock: pwm0 
+[114] [LK_DDP/INFO]error:enable module clock unknow module 35 
+[114] [DISP][PWM] disp_pwm_ulposc_power_on : unlock ulposc control reg, ULPOSC_CON_LOCK	  0x3
+[114] [DISP][PWM] disp_pwm_ulposc_power_on : before OSC_REG_SET 0x1, ULPOSC_CON	  0x0
+[114] [DISP][PWM] disp_pwm_ulposc_power_on : after OSC_REG_SET 0x1, ULPOSC_CON	  0x1
+[114] [DISP][PWM] disp_pwm_ulposc_power_on : before OSC_REG_SET 0x5, ULPOSC_CON	  0x1
+[114] [DISP][PWM] disp_pwm_ulposc_power_on : after OSC_REG_SET 0x5, ULPOSC_CON	  0x5
+[114] [DISP][PWM] get_cali_val 0x2b 0x4a21
+
+[114] [DISP][PWM] final cali_val: 0x4a21
+
+[114] [DISP][PWM] set reg[0x100000b8] = 0x00000003
+[114] [DISP][PWM] set reg[0x100000b4] = 0x00000000
+[114] [DISP][PWM] disp_pwm_init : CLK_CFG_7 0x1000000 => 0x1000000
+[114] [DISP][PWM] disp_pwm_init : PWM config data (0,0)
+[114] [DISP][PWM] set reg[0x10000004] = 0x08000000
+[114] [DISP][PWM] set reg[0x1100e018] = 0x00000000
+[115] [DISP][PWM] set reg[0x1100e01c] = 0x000003ff
+[115] [DISP][PWM] disp_pwm_set_backlight(id = 0x1, level_1024 = 0)
+[115] [DISP][PWM] set reg[0x1100e00c] = 0x00000000
+[115] [DISP][PWM] set reg[0x1100e01c] = 0x000003ff
+[115] [DISP][PWM] set reg[0x1100e000] = 0x00000000
+[115] [DISP][PWM] set reg[0x1100e00c] = 0x00000001
+[115] [DISP][PWM] set reg[0x1100e00c] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e000] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e004] = 0x00000001
+[115] [DISP][PWM] reg[0x1100e008] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e00c] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e010] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e014] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e018] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e01c] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e020] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e024] = 0x00000000
+[115] [DISP][PWM] reg[0x1100e028] = 0x00000000
+[116] [LK_ENV]ENV of area 0 initialize sucess
+[116] [LK_ENV]ENV SIG of area 1 is wrong
+[116] [LK_ENV]env area: 0
+[117] [LK_ENV]env:
+[117] [LK_ENV]off-mode-charge=1
+[117] [LK_ENV]unlock_erase=pass
+[117] [LK_ENV]env area: 1
+[117] [LK_ENV]no valid env
+[117] [DISP]func|disp_lcm_probe
+agold_get_driver: [lk] current_lcm_drv_name=auto_detect
+agold_get_driver: [lk] current_cam_drv_name1=auto_detect, current_cam_drv_name2 = auto_detect
+agold_get_driver: [lk] camera_version[0]=DEFAULT, camera_version[1] = DEFAULT
+agold_get_driver: [lk] factory_item_list = 0000000000000000000000000000000
+[117] [DISPCHECK]******** dump lcm driver information ********
+[117] [DISPCHECK][LCM], name: auo_h245qbn02
+[117] [DISPCHECK][LCM] resolution: 240 x 432
+[117] [DISPCHECK][LCM] physical size: 30 x 54
+[117] [DISPCHECK][LCM] physical size: 30 x 54
+[117] [DISPCHECK][LCM] lcm_if:0, cmd_if:0
+[117] [DISPCHECK][LCM] interface: unknown
+[117] [DISPCHECK][LCM] Type: DSI
+[117] [DISPCHECK][LCM] DSI Mode: CMD_MODE
+[117] [DISPCHECK][LCM] LANE_NUM: 1,data_format:(0,0,0,0)
+[117] [DISPCHECK][LCM] vact: 50, vbp: 30, vfp: 36, vact_line: 432, hact: 64, hbp: 80, hfp: 80, hblank: 0, hactive: 240
+[118] [DISPCHECK][LCM] pll_select: 0, pll_div1: 0, pll_div2: 0, fbk_div: 0,fbk_sel: 0, rg_bir: 0
+[118] [DISPCHECK][LCM] rg_bic: 0, rg_bp: 0,	PLL_CLOCK: 65, dsi_clock: 0, ssc_range: 0,	ssc_disable: 1, compatibility_for_nvk: 0, cont_clock: 0
+[118] [DISPCHECK][LCM] lcm_ext_te_enable: 0, noncont_clock: 0, noncont_clock_period: 0
+[118] [DISP]lcm handle is null, after probe:0x0x560a5364
+[118] [DISP]^^ DISP_GetFBRamSize: 1376256 bytes
+[118] [DISP]^^ DAL_GetLayerSize: 211456 bytes
+[118] [DISP]^^ DISP_GetVRamSize: 1638400 bytes
+[118] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x80000000, max_addr: 0x0, target: -1, reserved_addr: 0x3fef0000,reserved_size: 0x190000
+[118] mblock_reserve dbg[0]: 1, 0, 1, 1
+[118] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x80000000, max_addr: 0x0, target: -1, reserved_addr: 0x53e70000,reserved_size: 0x190000
+[118] mblock_reserve dbg[1]: 1, 1, 1, 1
+[118] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0x80000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x54e70000,reserved_size: 0x190000
+[118] mblock_reserve dbg[2]: 1, 1, 1, 1
+[119] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x80000000, max_addr: 0x55000000, target: 2, reserved_addr: 0x56770000,reserved_size: 0x190000
+[119] mblock_reserve dbg[3]: 1, 1, 1, 1
+[119] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x80000000, max_addr: 0x56900000, target: 3, reserved_addr: 0x6fe30000,reserved_size: 0x190000
+[119] mblock_reserve dbg[4]: 1, 1, 1, 1
+[119] mblock[5].start: 0x73c00000, sz: 0xc2f0000, limit: 0x80000000, max_addr: 0x6ffc0000, target: 4, reserved_addr: 0x7fd60000,reserved_size: 0x190000
+[119] mblock_reserve dbg[5]: 1, 1, 1, 1
+[119] mblock[6].start: 0x80000000, sz: 0x40000000, limit: 0x80000000, max_addr: 0x7fef0000, target: 5, reserved_addr: 0x7fe70000,reserved_size: 0x190000
+[119] mblock_reserve dbg[6]: 1, 0, 1, 1
+[119] mblock[7].start: 0xc0000000, sz: 0x80000000, limit: 0x80000000, max_addr: 0x7fef0000, target: 5, reserved_addr: 0x7fe70000,reserved_size: 0x190000
+[119] mblock_reserve dbg[7]: 1, 0, 1, 1
+[119] mblock_reserve: 7fd60000 - 7fef0000 from mblock 5
+[120] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[120] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[120] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[120] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[120] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[120] mblock_reserve [5].start: 0x73c00000, sz: 0xc160000
+[120] mblock_reserve [6].start: 0x80000000, sz: 0x40000000
+[120] mblock_reserve [7].start: 0xc0000000, sz: 0x80000000
+[120] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[120] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[120] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[120] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[120] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[120] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[121] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[121] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[121] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[121] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[121] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[121] FB base = 0x7fd60000, FB size = 0x190000 (1638400)
+[121] fb_va: 0x7fd60000, fb_pa: 0x7fd60000, fb_pa_k: 0x7fd60000
+[121] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x80000000, max_addr: 0x0, target: -1, reserved_addr: 0x3fc80000,reserved_size: 0x400000
+[121] mblock_reserve dbg[0]: 1, 0, 1, 1
+[121] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x80000000, max_addr: 0x0, target: -1, reserved_addr: 0x53c00000,reserved_size: 0x400000
+[121] mblock_reserve dbg[1]: 1, 1, 1, 1
+[121] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0x80000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x54c00000,reserved_size: 0x400000
+[122] mblock_reserve dbg[2]: 1, 1, 1, 1
+[122] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x80000000, max_addr: 0x55000000, target: 2, reserved_addr: 0x56500000,reserved_size: 0x400000
+[122] mblock_reserve dbg[3]: 1, 1, 1, 1
+[122] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x80000000, max_addr: 0x56900000, target: 3, reserved_addr: 0x6fbc0000,reserved_size: 0x400000
+[122] mblock_reserve dbg[4]: 1, 1, 1, 1
+[122] mblock[5].start: 0x73c00000, sz: 0xc160000, limit: 0x80000000, max_addr: 0x6ffc0000, target: 4, reserved_addr: 0x7f960000,reserved_size: 0x400000
+[122] mblock_reserve dbg[5]: 1, 1, 1, 1
+[122] mblock[6].start: 0x80000000, sz: 0x40000000, limit: 0x80000000, max_addr: 0x7fd60000, target: 5, reserved_addr: 0x7fc00000,reserved_size: 0x400000
+[122] mblock_reserve dbg[6]: 1, 0, 1, 1
+[122] mblock[7].start: 0xc0000000, sz: 0x80000000, limit: 0x80000000, max_addr: 0x7fd60000, target: 5, reserved_addr: 0x7fc00000,reserved_size: 0x400000
+[122] mblock_reserve dbg[7]: 1, 0, 1, 1
+[122] mblock_reserve: 7f960000 - 7fd60000 from mblock 5
+[123] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[123] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[123] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[123] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[123] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[123] mblock_reserve [5].start: 0x73c00000, sz: 0xbd60000
+[123] mblock_reserve [6].start: 0x80000000, sz: 0x40000000
+[123] mblock_reserve [7].start: 0xc0000000, sz: 0x80000000
+[123] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[123] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[123] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[123] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[123] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[123] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[124] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[124] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[124] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[124] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[124] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[124] mblock_reserve-R[11].start: 0x7f960000, sz: 0x400000 map:0 name:logo_db_addr_pa
+[124] [DISP]func|primary_display_init
+[124] [LK_DDP/ddp_manager]ddp manager init
+[124] [DISPCHECK]disp_lcm_probe SUCCESS
+[124] [DISP]func|disp_lcm_get_params
+[124] [DISP]func|_build_path_direct_link
+[124] [LK_DDP/ddp_manager]scenario primary_disp acquire mutex 0 , left mutex 0xe!
+[124] [LK_DDP/ddp_manager]assign default irqs table index 0
+[124] [LK_DDP/ddp_manager]create handle 0x0x560a4a68 on scenario primary_disp
+[124] [DISPCHECK]dpmgr create path SUCCESS(0x0x560a4a68)
+[124] [LK_DDP/ddp_manager]set dst module on scenario primary_disp, module dsi0 
+[125] [LK_DDP/ddp_path]ddp_set_dst_module, scenario=primary_disp, dst_module=dsi0 
+[125] [LK_DDP/ddp_path]dsi0  is already on path
+[125] [DISPCHECK]dpmgr set dst module FINISHED(dsi0 )
+[125] [LK_DDP/ddp_manager]path set lcm drv handle 0x0x560a4a68
+[125] [LK_DDP/ddp_manager]dsi0  set lcm utils
+[125] [DISPCHECK]primary display is DIRECT LINK MODE
+[125] [DISPCHECK]primary display BUILD cmdq trigger loop finished
+[125] [DISPCHECK]primary display START cmdq trigger loop finished
+[125] [DISP]func|disp_lcm_is_video_mode
+[125] [LK_DDP/ddp_manager]set scenario primary_disp mode Cmd Mode
+[125] [LK_DDP/ddp_manager]path init on scenario primary_disp
+[125] [LK_DDP/ddp_path]ddp path top clock on
+[125] [LK_DDP/INFO]ddp_enable_module_clock: smi_common
+[125] [LK_DDP/INFO]ddp_enable_module_clock: smi_larb0
+[125] [LK_DDP/INFO]ddp_enable_module_clock: smi_larb1
+[125] [LK_DDP/ddp_path]ddp CG0:ffffffe0 CG1:3ffff
+[125] [LK_DDP/ddp_path]module ovl0  added to mutex 0
+[125] [LK_DDP/ddp_path]module ovl0_2l  added to mutex 0
+[126] [LK_DDP/ddp_path]module rdma0  added to mutex 0
+[126] [LK_DDP/ddp_path]module color0  added to mutex 0
+[126] [LK_DDP/ddp_path]module ccorr0  added to mutex 0
+[126] [LK_DDP/ddp_path]module aal0  added to mutex 0
+[126] [LK_DDP/ddp_path]module gamma0  added to mutex 0
+[126] [LK_DDP/ddp_path]module dither0  added to mutex 0
+[126] [LK_DDP/ddp_path]module pwm0  added to mutex 0
+[126] [LK_DDP/ddp_path]module dsi0  added to mutex 0
+[126] [LK_DDP/ddp_path]mutex 0 value=0xfe601, sof=single, eof=single
+[126] [LK_DDP/ddp_path]path connect on scenario primary_disp
+[126] [LK_DDP/ddp_path]connect_path: ovl0  to dsi0 
+[126] [LK_DDP/ddp_path]connect mout ovl0  to ovl0_2l   bits 0x10
+[126] [LK_DDP/ddp_path]connect mout ovl0_2l  to rdma0   bits 0x1
+[126] [LK_DDP/ddp_path]connect mout dither0  to dsi0   bits 0x1
+[126] [LK_DDP/ddp_path]connect out_s rdma0  to color0 , value=1
+[126] [LK_DDP/ddp_path]connect in_s ovl0_2l  to rdma0 , value=1
+[126] [LK_DDP/ddp_path]connect in_s color0  to ccorr0 , value=0
+[126] [LK_DDP/ddp_path]connect in_s dither0  to dsi0 , value=0
+[127] [LK_DDP/INFO]ddp_enable_module_clock: ovl0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: ovl0_2l 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: rdma0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: color0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: ccorr0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: aal0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: gamma0 
+[127] [LK_DDP/INFO]ddp_enable_module_clock: dither0 
+[127] [DISP]func|ddp_dsi_init
+[127] [LK_DDP/INFO]ddp_enable_module_clock: dsi0 
+[127] [DISPCHECK]dsi0 init finished
+[127] [LK_DDP/ddp_manager]path config ovl 0, rdma 0, wdma 0, dst 1 on handle 0x0x560a4a68 scenario primary_disp 
+[127] [LK_DDP/MISC]config color dirty = 1
+[127] [LK_DDP/MISC]bypass color
+[127] [LK_DDP/MISC]config ccorr dirty = 1
+[127] [LK_DDP/MISC]bypass ccorr
+[127] [LK_DDP/MISC]config aal dirty = 1
+[127] [LK_DDP/MISC]bypass aal
+[127] [LK_DDP/MISC]config gamma dirty = 1
+[127] [LK_DDP/MISC]bypass gamma
+[127] config dither dirty = 1
+[127] disp_dither_bypass(bypass = 1)[128] [DISP]func|ddp_dsi_config
+[128] [DISPCHECK][DDPDSI] DSI Mode: CMD_MODE
+[128] [DISPCHECK][DDPDSI] LANE_NUM: 1,data_format:(0,0,0,0)
+[128] [DISPCHECK][DDPDSI] vact: 50, vbp: 30, vfp: 36, vact_line: 432, hact: 64, hbp: 80, hfp: 80, hblank: 0
+[128] [DISPCHECK][DDPDSI] pll_select: 0, pll_div1: 0, pll_div2: 0, fbk_div: 0,fbk_sel: 0, rg_bir: 0
+[128] [DISPCHECK][DDPDSI] rg_bic: 0, rg_bp: 0, PLL_CLOCK: 65, dsi_clock: 0, ssc_range: 0,	ssc_disable: 1, compatibility_for_nvk: 0, cont_clock: 0
+[128] [DISPCHECK][DDPDSI] lcm_ext_te_enable: 0, noncont_clock: 0, noncont_clock_period: 0
+[128] [DISP]func|DSI_PHY_clk_setting
+[132] [DISP]func|DSI_PS_Control
+[132] [DISPCHECK][DISP] - LK - DSI_PHY_TIMCONFIG, pll=65, Cycle Time = 62(ns), Unit Interval = 8(ns). , lane# = 1
+[132] DISP/[DISP] - LK - DSI_PHY_TIMCONFIG, HS_TRAIL = 1, HS_ZERO = 3, HS_PRPR = 1, LPX = 1, TA_GET = 5, TA_SURE = 1, TA_GO = 4, CLK_TRAIL = 2, CLK_ZERO = 6, CLK_HS_PRPR = 1 
+[132] DISP/CLK_HS_POST=8,CLK_HS_EXIT=2,CLK_TRAIL=2
+[133] DSI_PHY_TIMCONFIG, 0x01030101,0x02050104,0x02060100,0x00020801
+[133] [DISP]func|disp_lcm_init
+[133] [DISPCHECK]lcm init 
+[133] [LK/LCM]lcm_init
+[243] [DISP]func|DSI_set_cmdq
+[243] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[243] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00023902
+[243] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000553a
+[243] [DISP]func|DSI_set_cmdq
+[243] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[243] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[243] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[243] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[244] [DISP]func|DSI_set_cmdq
+[244] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[244] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[244] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[244] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[244] [DISP]func|DSI_set_cmdq
+[244] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[244] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00110500
+[404] [DISP]func|DSI_set_cmdq
+[404] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[404] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00042902
+[404] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x008a3af0
+[404] [DISP]func|DSI_set_cmdq
+[404] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[404] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00042902
+[404] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x008a3af1
+[404] [DISP]func|DSI_set_cmdq
+[404] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[404] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00290500
+[415] [DISP]func|DSI_set_cmdq
+[415] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[415] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c0500
+[425] [DISP]func|DSI_dcs_read_lcm_reg_v2
+[425] [DISPCHECK]Last DSI Read Why not clear irq???
+[425] [DISPCHECK]DSI_CMDQ_SIZE  : 1
+[425] [DISPCHECK]DSI_CMDQ_DATA0 : 0x002c0500
+[425] [DISPCHECK]DSI_RX_DATA0   : 0x00000000
+[425] [DISPCHECK]DSI_RX_DATA1   : 0x00000000
+[425] [DISPCHECK]DSI_RX_DATA2   : 0x00000000
+[425] [DISPCHECK]DSI_RX_DATA3   : 0x00000000
+[425] DISP/ Start polling DSI read ready!!!
+[425] DISP/ End polling DSI read ready!!!
+[425] [DISPCHECK]DSI read begin i = 1 --------------------
+[425] [DISPCHECK]DSI_RX_STA     : 0x00000440
+[425] [DISPCHECK]DSI_CMDQ_SIZE  : 2
+[425] [DISPCHECK]DSI_CMDQ_DATA0 : 0x00013700
+[425] [DISPCHECK]DSI_CMDQ_DATA1 : 0x000a0604
+[425] [DISPCHECK]DSI_RX_DATA0   : 0x1e009c21
+[425] [DISPCHECK]DSI_RX_DATA1   : 0x00000000
+[425] [DISPCHECK]DSI_RX_DATA2   : 0x00000000
+[426] [DISPCHECK]DSI_RX_DATA3   : 0x00000000
+[426] [DISPCHECK]DSI read end ----------------------------
+[426] [DISPCHECK]DSI read packet_type is 0x21
+[426] [DISP]read from lcm 0x0A: 156
+[426] [DISP]lcm is connected,retry:6
+[426] [DISP]func|disp_lcm_is_video_mode
+[426] [LK_DDP/ddp_manager]enable event on scenario primary_disp, event 7, irtbit 0x200004
+[426] [LK_DDP/ddp_manager]enable event on scenario primary_disp, event 1, irtbit 0x70004
+[426] [DISP]func|primary_display_config_input
+[427] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[427] [DISP]func|ddp_dsi_is_busy
+[427] [LK_DDP/ddp_manager]path config ovl 1, rdma 0, wdma 0, dst 0 on handle 0x0x560a4a68 scenario primary_disp 
+[427] [LK_DDP/OVL]module 0, layer=3, en=1, src=0, fmt=16785410, addr=0x7fdd0000, x=0, y=0, pitch=960, dst(0, 0, 240, 432),keyEn=0, key=0, aen=1, alpha=255
+[427] [LK_DDP/OVL]ovl0, layer=3, source=memory, off(x=0, y=0), dst(0, 0, 240, 432),pitch=960,fmt=eBGRA8888, addr=7fdd0000, keyEn=0, key=0, aen=1, alpha=255 
+[427] [LK_DDP/MISC]config color dirty = 0
+[427] [LK_DDP/MISC]config ccorr dirty = 0
+[427] [LK_DDP/MISC]config aal dirty = 0
+[427] [LK_DDP/MISC]config gamma dirty = 0
+[427] config dither dirty = 0
+[427] disp_dither_bypass(bypass = 1)[427] [DISP]func|ddp_dsi_config
+[427] [DISP]func|primary_display_config_input
+[427] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[427] [DISP]func|ddp_dsi_is_busy
+[427] [LK_DDP/ddp_manager]path config ovl 1, rdma 0, wdma 0, dst 0 on handle 0x0x560a4a68 scenario primary_disp 
+[428] [LK_DDP/OVL]module 0, layer=0, en=1, src=0, fmt=16785410, addr=0x7fd60000, x=0, y=0, pitch=1024, dst(0, 0, 240, 432),keyEn=0, key=0, aen=1, alpha=255
+[428] [LK_DDP/OVL]ovl0, layer=0, source=memory, off(x=0, y=0), dst(0, 0, 240, 432),pitch=1024,fmt=eBGRA8888, addr=7fd60000, keyEn=0, key=0, aen=1, alpha=255 
+[428] [LK_DDP/OVL]module 0, layer=3, en=1, src=0, fmt=16785410, addr=0x7fdd0000, x=0, y=0, pitch=960, dst(0, 0, 240, 432),keyEn=0, key=0, aen=1, alpha=255
+[428] [LK_DDP/OVL]ovl0, layer=3, source=memory, off(x=0, y=0), dst(0, 0, 240, 432),pitch=960,fmt=eBGRA8888, addr=7fdd0000, keyEn=0, key=0, aen=1, alpha=255 
+[428] [LK_DDP/MISC]config color dirty = 0
+[428] [LK_DDP/MISC]config ccorr dirty = 0
+[428] [LK_DDP/MISC]config aal dirty = 0
+[428] [LK_DDP/MISC]config gamma dirty = 0
+[428] config dither dirty = 0
+[428] disp_dither_bypass(bypass = 1)[428] [DISP]func|ddp_dsi_config
+[428] [DISP]mt_disp_init() done
+[428] s_mt65xx_gd.gdfIndex=3SMART RESET: FALSE
+kedump mini start
+kedump: current time: [2010/1/1 0:21:54]
+kedump: ddr reserve mode disabled
+kedump: ddr reserve mode failed
+[429] Do not support atf-ramdump-memory, atf_ramdump_addr=0x0!
+[431] ATF: LAST BUFF
+[431] atf_log_buf_addr:0x6ffd4000, atf_log_buf_size:131072, atf_crash_flag addr:0x6ffc0040, atf_log_type:0x41544641
+[431] plat_atf_log_get:0x5603e325, plat_atf_crash_get:0x0
+RAM_CONSOLE. set reboot reason info failed: off_linux:0x0, off_llk:0x0, off_pl:0x40, reinit flag:1
+[431] mrdump_write_log: Enter
+[431] mrdump_write_log: offset 53002240 size 20971520
+kedump: lkdump debug init ok
+kedump: boot_reason(4)
+RAM_CONSOLE. start: 0x11d000, size: 0x800
+RAM_CONSOLE. lk last status: 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 
+RAM_CONSOLE. wdt_status 0x800, fiq_step 0x0, exp_type 0x0
+RAM_CONSOLE. set reboot reason info done
+kedump: last is full pmic reset!
+kedump: partiton 5[2188000 - 1100000]
+kedump: found content in expdb
+kedump: read KEDUMP_CRC from offset 0xe1a00 size 0x8
+kedump: read SYS_PSTORE_RAW from offset 0x1a00 size 0xe0000
+kedump: crc = 0xa3b73711
+kedump: read SYS_RAMCONSOLE_RAW from offset 0x1200 size 0x800
+kedump: crc = 0xa4415c89
+RAM_CONSOLE. wdt_status 0x5, fiq_step 0x0, exp_type 0x0
+RAM_CONSOLE. set reboot reason info done
+[453] [META] Check meta info from pre-loader: 0, 504c504c, 0
+[453] [LK_ENV]get_env reboot_meta_flag from area 0
+[453] detecting pmic just reset
+[453] [LK_BOOT] Load 'para' partition to 0x560dd780 (6144 bytes in 0 ms)
+[455] kpd_sw_pwrkey = 116, kpd_hw_pwrkey = 8, kpd_sw_rstkey = 102, kpd_hw_rstkey = 17
+[455] kpd_use_extend_type = 0, kpd_hw_recovery_key = 9, kpd_hw_factory_key = 1
+[455] MT65XX_FACTORY_KEY 0x1
+[455] MT65XX_BOOT_MENU_KEY 0x9
+[455] MT65XX_RECOVERY_KEY 0x9
+[455] eng build
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[455] mtk detect key function key = 1
+[455] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[456] mtk detect key function key = 9
+[456] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[457] mtk detect key function key = 1
+[457] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[458] mtk detect key function key = 9
+[458] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[459] mtk detect key function key = 1
+[459] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[460] mtk detect key function key = 9
+[460] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[461] mtk detect key function key = 1
+[461] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[462] mtk detect key function key = 9
+[462] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[463] mtk detect key function key = 9
+[463] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[464] mtk detect key function key = 1
+[464] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[465] mtk detect key function key = 9
+[465] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[466] mtk detect key function key = 1
+[466] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[467] mtk detect key function key = 9
+[467] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[468] mtk detect key function key = 1
+[468] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[469] mtk detect key function key = 9
+[469] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[470] mtk detect key function key = 1
+[470] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[471] mtk detect key function key = 1
+[471] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[472] mtk detect key function key = 9
+[472] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[473] mtk detect key function key = 1
+[473] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[474] mtk detect key function key = 9
+[474] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[475] mtk detect key function key = 1
+[475] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[476] mtk detect key function key = 9
+[476] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[477] mtk detect key function key = 1
+[477] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[478] mtk detect key function key = 9
+[478] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[479] mtk detect key function key = 1
+[479] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[480] mtk detect key function key = 1
+[480] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[481] mtk detect key function key = 9
+[481] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[482] mtk detect key function key = 1
+[482] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[483] mtk detect key function key = 9
+[483] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[484] mtk detect key function key = 1
+[484] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[485] mtk detect key function key = 9
+[485] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[486] mtk detect key function key = 1
+[486] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[487] mtk detect key function key = 9
+[487] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[488] mtk detect key function key = 9
+[488] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[489] mtk detect key function key = 1
+[489] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[490] mtk detect key function key = 9
+[490] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[491] mtk detect key function key = 1
+[491] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[492] mtk detect key function key = 9
+[492] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[493] mtk detect key function key = 1
+[493] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[494] mtk detect key function key = 9
+[494] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[495] mtk detect key function key = 1
+[495] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[496] mtk detect key function key = 1
+[496] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[497] mtk detect key function key = 9
+[497] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[498] mtk detect key function key = 1
+[498] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[499] mtk detect key function key = 9
+[499] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[500] mtk detect key function key = 1
+[500] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[501] mtk detect key function key = 9
+[501] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[502] mtk detect key function key = 1
+[502] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[503] mtk detect key function key = 9
+[503] mtk detect key function key = 1
+[504] mtk detect key function key = 9
+[504] [WDT] WDT get boot reason is 4 from pre-loader
+[504] [is_force_boot] Bypass Kernel Power off charging mode and enter Normal Boot
+[504] [kernel_power_off_charging_detection] Turn off HW Led
+[504] < Kernel Enter Normal Boot > 
+[504] [LK_ENV]get_env usb2jtag from area 0
+[504] [USB2JTAG] current setting is 0.
+[504] mt_get_logo_db_addr_pa: 0x7f960000
+[504] 
+=========================================
+[504] [LK_BOOT] logo magic number : 0x58881688
+[504] [LK_BOOT] logo name         : logo
+[505] [LK_BOOT] logo size         : 125488
+[505] =========================================
+[507] [DISP]func|primary_display_trigger
+[507] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[507] [DISP]func|ddp_dsi_is_busy
+[507] [DISPCHECK]trigger mode: DIRECT_LINK
+[507] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[507] [DISP]func|DSI_set_cmdq
+[507] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[507] [DISP]func|DSI_set_cmdq
+[507] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[507] [DISP]func|DSI_set_cmdq
+[507] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[507] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[508] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[508] [DISP]func|ddp_dsi_start
+[508] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[508] [LK_DDP/ddp_path]mutex 0 enable
+[508] [DISP]func|DSI_set_cmdq
+[508] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[508] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[508] [SD0] EXT_CSD_ERASE_GRP_DEF is Off, wp_size = 8192KB
+[SD0] csd.write_prot_grpsz = 15, csd.erase_sctsz = 1024
+m_rom_info_ver = 2
+[510] [SD0] EXT_CSD_ERASE_GRP_DEF is Off, wp_size = 8192KB
+[SD0] csd.write_prot_grpsz = 15, csd.erase_sctsz = 1024
+[510] [SEC_POLICY] sboot_state = 0x0
+[510] [SEC_POLICY] lock_state = 0x3
+[511] [SEC_POLICY] reached the end, use default policy
+[511] [SEC_POLICY] sboot_state = 0x0
+[511] [SEC_POLICY] lock_state = 0x3
+[514] [pmic_get_auxadc_value] reg_val = 0x65ca, adc_result = 4294
+[514] [lk logo: mt_disp_show_boot_logo 131]
+[514] [lk logo: init_fb_screen 59]
+[514] mt_get_logo_db_addr: 0x7f960000
+[514] [lk logo: init_fb_screen 77]MTK_LCM_PHYSICAL_ROTATION = 0
+[514] [lk logo: sync_anim_version 42]
+[514] [lk logo: init_fb_screen 98]pinfo[0]=0x0000002a, pinfo[1]=0x0001ea30, pinfo[2]=176
+[514] [lk logo: init_fb_screen 100]define ANIMATION_NEW:show new animation with capacity num
+[514] [lk logo: init_fb_screen 101]CAPACITY_LEFT =172, CAPACITY_TOP =330 
+[514] [lk logo: init_fb_screen 102]LCM_HEIGHT=307, LCM_WIDTH=546 
+[514] mt_get_tempfb_addr: 0x7fe40000 ,fb_addr 0x7fd60000
+[514] [show_animation_common: check_logo_index_valid 71]logonum =42, index =0
+[514] show_animation_common, in_addr=0x7f9600b0,  logolen=5844
+[514] [decompress_logo decompress_logo 48]in=0x7f9600b0, out=0x7fe40000, inlen=5844, logolen=458752
+[517] [decompress_logo decompress_logo 97]have=414720
+[517] [show_animation_common: fill_animation_logo 124]bits = 32
+[517] [show_logo_common: fill_rect_with_content 427]
+[517] [show_logo_common: fill_rect_with_content_by_32bit_argb8888 128]
+[517] [show_logo_common]dst_addr= 0xff000000, color_addr= 0xff000000, i= 0, j=0
+[517] [show_logo_common]dst_addr= 0xff000000, color_addr= 0xff000000, i= 0, j=239
+[525] [show_logo_common]dst_addr= 0xff000000, color_addr= 0xff000000, i= 431, j=0
+[525] [show_logo_common]dst_addr= 0xff000000, color_addr= 0xff000000, i= 431, j=239
+[525] [DISP]func|primary_display_trigger
+[525] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[525] [DISP]func|ddp_dsi_is_busy
+[525] [DISPCHECK]trigger mode: DIRECT_LINK
+[525] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[525] [DISP]func|DSI_set_cmdq
+[526] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[526] [DISP]func|DSI_set_cmdq
+[526] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[526] [DISP]func|DSI_set_cmdq
+[526] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[526] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[526] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[526] [DISP]func|ddp_dsi_start
+[526] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[526] [LK_DDP/ddp_path]mutex 0 enable
+[526] [DISP]func|DSI_set_cmdq
+[526] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[527] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[527] [LEDS]LK: mt65xx_backlight_on:level =  255
+[527] [LEDS]LK: lcd-backlight level is 255 
+[527] [DISP][PWM] disp_pwm_set_backlight(id = 0x1, level_1024 = 1023)
+[527] [DISP][PWM] set reg[0x1100e00c] = 0x00000000
+[527] [DISP][PWM] set reg[0x1100e01c] = 0x03ff03ff
+[527] [DISP][PWM] set reg[0x1100e000] = 0x00000001
+[527] [DISP][PWM] disp_pwm_set_enabled: PWN_EN = 0x1
+[527] [DISP][PWM] set reg[0x1100e00c] = 0x00000001
+[527] [DISP][PWM] set reg[0x1100e00c] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e000] = 0x00000001
+[527] [DISP][PWM] reg[0x1100e004] = 0x00000001
+[527] [DISP][PWM] reg[0x1100e008] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e00c] = 0x000001b8
+[527] [DISP][PWM] reg[0x1100e010] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e014] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e018] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e01c] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e020] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e024] = 0x00000000
+[527] [DISP][PWM] reg[0x1100e028] = 0x00000000
+[528] [DISP]func|primary_display_trigger
+[528] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[528] [DISP]func|ddp_dsi_is_busy
+[528] [LK_DDP/ddp_manager]dsi0  is busy
+[528] [DISP]func|disp_lcm_is_video_mode
+[528] [LK_DDP/RDMA] RDMA0 polling interrupt ret =999 
+[528] [DISPCHECK]trigger mode: DIRECT_LINK
+[528] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[528] [DISP]func|DSI_set_cmdq
+[528] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[540] [DISP]func|DSI_set_cmdq
+[540] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[540] [DISP]func|DSI_set_cmdq
+[540] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[540] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[541] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[541] [DISP]func|ddp_dsi_start
+[541] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[541] [LK_DDP/ddp_path]mutex 0 enable
+[541] [DISP]func|DSI_set_cmdq
+[541] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[541] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[541] backlight enabled before battery init
+[541] [dcm_set_default]type:0xB87, init_dcm_type=0xB87
+[541] [ARMCORE_DCM 0x1] current state:1 (0)
+[541] [MCUSYS_DCM 0x2] current state:1 (0)
+[541] [INFRA_DCM 0x4] current state:1 (0)
+[541] [STALL_DCM 0x80] current state:1 (0)
+[541] [BIG_CORE_DCM 0x100] current state:1 (0)
+[541] [GIC_SYNC_DCM 0x200] current state:1 (0)
+[541] [RGU_CORE_DCM 0x800] current state:1 (0)
+[541] 
+******** dcm dump register *********
+[541] MP0_CPUCFG_MP0_RGU_DCM_CONFIG (0x0c530088): 0x00000001
+[541] MP1_CPUCFG_MP1_RGU_DCM_CONFIG (0x0c530288): 0x00000001
+[542] L2C_SRAM_CTRL                 (0x0c530648): 0x000c0081
+[542] CCI_CLK_CTRL                  (0x0c530660): 0x00000117
+[542] BUS_FABRIC_DCM_CTRL           (0x0c530668): 0x00cd1ff3
+[542] MCU_MISC_DCM_CTRL             (0x0c53066c): 0x00000003
+[542] CCI_ADB400_DCM_CONFIG         (0x0c530740): 0x00000067
+[542] SYNC_DCM_CONFIG               (0x0c530744): 0x00010201
+[542] SYNC_DCM_CLUSTER_CONFIG       (0x0c53074c): 0x063f8f8f
+[542] MP_GIC_RGU_SYNC_DCM           (0x0c530758): 0x00000003
+[542] MP0_PLL_DIVIDER_CFG           (0x0c5307a0): 0x03110aff
+[542] MP1_PLL_DIVIDER_CFG           (0x0c5307a4): 0x03110aff
+[542] BUS_PLL_DIVIDER_CFG           (0x0c5307c0): 0x03150aff
+[542] MCSIA_DCM_EN                  (0x0c530b60): 0xffff0000
+[542] INFRA_BUS_DCM_CTRL            (0x10001070): 0x40ff0603
+[542] PERI_BUS_DCM_CTRL             (0x10001074): 0x747f83e3
+[542] MEM_DCM_CTRL                  (0x10001078): 0x09af07c0
+[542] P2P_RX_CLK_ON                 (0x100010a0): 0x00000000
+[542] EMI_CONM                      (0x10219060): 0x000005ff
+[543] EMI_CONN                      (0x10219068): 0x00000000
+[543] CHN0_EMI_CHN_EMI_CONB         (0x1022d008): 0x00ff2048
+[543] CHN1_EMI_CHN_EMI_CONB         (0x10235008): 0x00ff2048
+[543] DRAMC_CH0_TOP1_DRAMC_PD_CTRL  (0x1022a038): 0xc0000107
+[543] DRAMC_CH0_TOP1_CLKAR          (0x1022a03c): 0x02040000
+[543] DRAMC_CH1_TOP1_DRAMC_PD_CTRL  (0x10232038): 0xc0000107
+[543] DRAMC_CH1_TOP1_CLKAR          (0x1023203c): 0x02040000
+[543] DRAMC_CH0_TOP0_MISC_CG_CTRL0  (0x10228284): 0x00000110
+[543] DRAMC_CH0_TOP0_MISC_CG_CTRL2  (0x1022828c): 0x806003be
+[543] DRAMC_CH0_TOP0_MISC_CTRL3     (0x102282a8): 0x11351135
+[543] DRAMC_CH0_TOP0_SHU1_B0_DQ8    (0x10228c20): 0x00207fff
+[543] DRAMC_CH0_TOP0_SHU1_B1_DQ8    (0x10228ca0): 0x00207fff
+[543] DRAMC_CH0_TOP0_SHU1_CA_CMD8   (0x10228d20): 0x00007fff
+[543] DRAMC_CH0_TOP0_SHU2_B0_DQ8    (0x10229120): 0x00207fff
+[543] DRAMC_CH0_TOP0_SHU2_B1_DQ8    (0x102291a0): 0x00207fff
+[543] DRAMC_CH0_TOP0_SHU2_CA_CMD8   (0x10229220): 0x00007fff
+[544] DRAMC_CH0_TOP0_SHU3_B0_DQ8    (0x10229620): 0x00207fff
+[544] DRAMC_CH0_TOP0_SHU3_B1_DQ8    (0x102296a0): 0x00207fff
+[544] DRAMC_CH0_TOP0_SHU3_CA_CMD8   (0x10229720): 0x00007fff
+[544] DRAMC_CH0_TOP0_SHU4_B0_DQ8    (0x10229b20): 0x00000000
+[544] DRAMC_CH0_TOP0_SHU4_B1_DQ8    (0x10229ba0): 0x00000000
+[544] DRAMC_CH0_TOP0_SHU4_CA_CMD8   (0x10229c20): 0x00000000
+[544] DRAMC_CH1_TOP0_MISC_CG_CTRL0  (0x10230284): 0x00000110
+[544] DRAMC_CH1_TOP0_MISC_CG_CTRL2  (0x1023028c): 0x806003be
+[544] DRAMC_CH1_TOP0_MISC_CTRL3     (0x102302a8): 0x11351135
+[544] DRAMC_CH1_TOP0_SHU1_B0_DQ8    (0x10230c20): 0x00207fff
+[544] DRAMC_CH1_TOP0_SHU1_B1_DQ8    (0x10230ca0): 0x00207fff
+[544] DRAMC_CH1_TOP0_SHU1_CA_CMD8   (0x10230d20): 0x00007fff
+[544] DRAMC_CH1_TOP0_SHU2_B0_DQ8    (0x10231120): 0x00207fff
+[544] DRAMC_CH1_TOP0_SHU2_B1_DQ8    (0x102311a0): 0x00207fff
+[544] DRAMC_CH1_TOP0_SHU2_CA_CMD8   (0x10231220): 0x00007fff
+[544] DRAMC_CH1_TOP0_SHU3_B0_DQ8    (0x10231620): 0x00207fff
+[545] DRAMC_CH1_TOP0_SHU3_B1_DQ8    (0x102316a0): 0x00207fff
+[545] DRAMC_CH1_TOP0_SHU3_CA_CMD8   (0x10231720): 0x00007fff
+[545] DRAMC_CH1_TOP0_SHU4_B0_DQ8    (0x10231b20): 0x00000000
+[545] DRAMC_CH1_TOP0_SHU4_B1_DQ8    (0x10231ba0): 0x00000000
+[545] DRAMC_CH1_TOP0_SHU4_CA_CMD8   (0x10231c20): 0x00000000
+[545] mt6370_i2c_read_byte: I2CR[0x00] = 0xE6
+[545] mt6370_is_hw_exist: E6(0x06)
+[545] mt6370_chg_probe: 1.0.5_MTK
+[545] mt6370_chg_init_setting: starts
+[545] mt6370_enable_wdt: en = 1
+[545] mt6370_i2c_read_byte: I2CR[0x1D] = 0x52
+[545] mt6370_i2c_write_byte: I2CW[0x1D] = 0xD2
+[545] mt6370_select_input_current_limit: select input current limit = 2
+[545] mt6370_i2c_read_byte: I2CR[0x12] = 0x0A
+[546] mt6370_i2c_write_byte: I2CW[0x12] = 0x0A
+[551] mt6370_enable_ilim: enable ilim = 0
+[551] mt6370_i2c_read_byte: I2CR[0x13] = 0x22
+[551] mt6370_i2c_write_byte: I2CW[0x13] = 0x22
+[551] mt6370_enable_jeita: en = 0
+[551] mt6370_i2c_read_byte: I2CR[0x20] = 0x00
+[551] mt6370_i2c_write_byte: I2CW[0x20] = 0x00
+[551] mt_charger_set_ichg: ichg = 2000
+[551] mt6370_i2c_read_byte: I2CR[0x17] = 0x4C
+[551] mt6370_i2c_write_byte: I2CW[0x17] = 0x4C
+[551] mt_charger_set_aicr: aicr = 500
+[551] mt6370_i2c_read_byte: I2CR[0x13] = 0x22
+[552] mt6370_i2c_write_byte: I2CW[0x13] = 0x22
+[552] mt_charger_set_mivr: mivr = 4500
+[552] mt6370_i2c_read_byte: I2CR[0x16] = 0x0D
+[552] mt6370_i2c_write_byte: I2CW[0x16] = 0x0D
+[552] mt6370_set_battery_voreg: bat voreg = 4350
+[552] mt6370_i2c_read_byte: I2CR[0x14] = 0x5A
+[552] mt6370_i2c_write_byte: I2CW[0x14] = 0x5A
+[555] [pmic_get_auxadc_value] reg_val = 0x65ca, adc_result = 4294
+[555] mt6370_i2c_read_byte: I2CR[0x12] = 0x0A
+[555] mt6370_i2c_write_byte: I2CW[0x12] = 0x0A
+[555] mt6370_i2c_read_byte: I2CR[0x4A] = 0x20
+[555] mt6370_i2c_read_byte: I2CR[0x17] = 0x4C
+[555] mt6370_i2c_read_byte: I2CR[0x16] = 0x0D
+[555] mt6370_i2c_read_byte: I2CR[0x13] = 0x22
+[556] mt6370_i2c_read_byte: I2CR[0x19] = 0x3C
+[556] mt6370_i2c_read_byte: I2CR[0x12] = 0x0A
+[556] mt_charger_dump_register: ICHG = 2000mA, AICR = 500mA, MIVR = 4500mV, IEOC = 250mA
+[556] mt_charger_dump_register: CHG_EN = 0, CHG_STATUS = ready
+[614] [fgauge_read_IM_current] : FG_CURRENT = fffc
+[614] [fgauge_read_IM_current] current(discharging) = 9 mA
+[614] [fgauge_read_IM_current] ori current=9
+[614] [fgauge_read_IM_current] final current=9 (ratio=1000)
+[621] [fgauge_read_IM_current] : FG_CURRENT = fffc
+[622] [fgauge_read_IM_current] current(discharging) = 9 mA
+[622] [fgauge_read_IM_current] ori current=9
+[622] [fgauge_read_IM_current] final current=9 (ratio=1000)
+[629] [fgauge_read_IM_current] : FG_CURRENT = fffd
+[629] [fgauge_read_IM_current] current(discharging) = 6 mA
+[629] [fgauge_read_IM_current] ori current=6
+[629] [fgauge_read_IM_current] final current=6 (ratio=1000)
+[636] [fgauge_read_IM_current] : FG_CURRENT = fffd
+[636] [fgauge_read_IM_current] current(discharging) = 6 mA
+[636] [fgauge_read_IM_current] ori current=6
+[636] [fgauge_read_IM_current] final current=6 (ratio=1000)
+[644] [fgauge_read_IM_current] : FG_CURRENT = fffd
+[644] [fgauge_read_IM_current] current(discharging) = 6 mA
+[644] [fgauge_read_IM_current] ori current=6
+[644] [fgauge_read_IM_current] final current=6 (ratio=1000)
+[644] do_ptim_gauge, 42942(42940, 42942, 42942, 42942, 42942), 6(6, 6, 6, 9, 9)
+[644] [check_sw_ocv]0 ptim[42942 6] fg_swocv[42942 -6] boot_vbat:4350 shutdowntime:1 vbat:4294
+[644] mt6370_i2c_read_byte: I2CR[0x12] = 0x0A
+[644] mt6370_i2c_write_byte: I2CW[0x12] = 0x0B
+[644] mt6370_i2c_read_byte: I2CR[0x4A] = 0x60
+[645] mt6370_i2c_read_byte: I2CR[0x17] = 0x4C
+[645] mt6370_i2c_read_byte: I2CR[0x16] = 0x0D
+[645] mt6370_i2c_read_byte: I2CR[0x13] = 0x22
+[645] mt6370_i2c_read_byte: I2CR[0x19] = 0x3C
+[645] mt6370_i2c_read_byte: I2CR[0x12] = 0x0B
+[645] mt_charger_dump_register: ICHG = 2000mA, AICR = 500mA, MIVR = 4500mV, IEOC = 250mA
+[645] mt_charger_dump_register: CHG_EN = 1, CHG_STATUS = progress
+[645] [mt65xx_bat_init] check VBAT=4294 mV with 3450 mV
+[647] [pmic_get_auxadc_value] reg_val = 0x4ab, adc_result = 525
+[647] mt6370_i2c_read_byte: I2CR[0x12] = 0x0B
+[647] mt6370_i2c_write_byte: I2CW[0x12] = 0x0A
+[647] mt6370_i2c_read_byte: I2CR[0x4A] = 0x20
+[647] mt6370_i2c_read_byte: I2CR[0x17] = 0x4C
+[647] mt6370_i2c_read_byte: I2CR[0x16] = 0x0D
+[647] mt6370_i2c_read_byte: I2CR[0x13] = 0x22
+[647] mt6370_i2c_read_byte: I2CR[0x19] = 0x3C
+[648] mt6370_i2c_read_byte: I2CR[0x12] = 0x0A
+[648] mt_charger_dump_register: ICHG = 2000mA, AICR = 500mA, MIVR = 4500mV, IEOC = 250mA
+[648] mt_charger_dump_register: CHG_EN = 0, CHG_STATUS = ready
+[648] mt_charger_enable_power_path: enable = 0
+[648] mt6370_i2c_read_byte: I2CR[0x11] = 0x10
+[648] mt6370_i2c_write_byte: I2CW[0x11] = 0x14
+[705] [fgauge_read_IM_current] : FG_CURRENT = fca5
+[705] [fgauge_read_IM_current] current(discharging) = 2696 mA
+[705] [fgauge_read_IM_current] ori current=2696
+[705] [fgauge_read_IM_current] final current=2696 (ratio=1000)
+[705] [1,Trigger ADC PTIM mode] volt1=42526, curr_1=2696
+[706] [2,enable dummy load][714] [fgauge_read_IM_current] : FG_CURRENT = fbd3
+[714] [fgauge_read_IM_current] current(discharging) = 3357 mA
+[714] [fgauge_read_IM_current] ori current=3357
+[714] [fgauge_read_IM_current] final current=3357 (ratio=1000)
+[714] [3,Trigger ADC PTIM mode again]0717 volt2=42388, curr_2=3357
+[714] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[714] [5,Calculate Rac] volt_1=42526,volt_2=42388,curr_1=2696,curr_2=3357,rac_cal=0,ret=-1,retry_count=0
+[714] [6,Calculate Rac *] 42526,42388,2696,3357,0,-1,0
+[722] [fgauge_read_IM_current] : FG_CURRENT = fbdf
+[722] [fgauge_read_IM_current] current(discharging) = 3319 mA
+[722] [fgauge_read_IM_current] ori current=3319
+[722] [fgauge_read_IM_current] final current=3319 (ratio=1000)
+[722] [1,Trigger ADC PTIM mode] volt1=42512, curr_1=3319
+[722] [2,enable dummy load][730] [fgauge_read_IM_current] : FG_CURRENT = fb7c
+[730] [fgauge_read_IM_current] current(discharging) = 3630 mA
+[731] [fgauge_read_IM_current] ori current=3630
+[731] [fgauge_read_IM_current] final current=3630 (ratio=1000)
+[731] [3,Trigger ADC PTIM mode again]0717 volt2=42377, curr_2=3630
+[731] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[731] [5,Calculate Rac] volt_1=42512,volt_2=42377,curr_1=3319,curr_2=3630,rac_cal=0,ret=-1,retry_count=1
+[731] [6,Calculate Rac *] 42512,42377,3319,3630,0,-1,1
+[738] [fgauge_read_IM_current] : FG_CURRENT = fc5d
+[738] [fgauge_read_IM_current] current(discharging) = 2923 mA
+[738] [fgauge_read_IM_current] ori current=2923
+[738] [fgauge_read_IM_current] final current=2923 (ratio=1000)
+[738] [1,Trigger ADC PTIM mode] volt1=42500, curr_1=2923
+[739] [2,enable dummy load][747] [fgauge_read_IM_current] : FG_CURRENT = fbbb
+[747] [fgauge_read_IM_current] current(discharging) = 3432 mA
+[747] [fgauge_read_IM_current] ori current=3432
+[747] [fgauge_read_IM_current] final current=3432 (ratio=1000)
+[747] [3,Trigger ADC PTIM mode again]0717 volt2=42367, curr_2=3432
+[747] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[747] [5,Calculate Rac] volt_1=42500,volt_2=42367,curr_1=2923,curr_2=3432,rac_cal=0,ret=-1,retry_count=2
+[748] [6,Calculate Rac *] 42500,42367,2923,3432,0,-1,2
+[755] [fgauge_read_IM_current] : FG_CURRENT = fbf5
+[755] [fgauge_read_IM_current] current(discharging) = 3250 mA
+[755] [fgauge_read_IM_current] ori current=3250
+[755] [fgauge_read_IM_current] final current=3250 (ratio=1000)
+[755] [1,Trigger ADC PTIM mode] volt1=42497, curr_1=3250
+[755] [2,enable dummy load][763] [fgauge_read_IM_current] : FG_CURRENT = fb74
+[763] [fgauge_read_IM_current] current(discharging) = 3655 mA
+[764] [fgauge_read_IM_current] ori current=3655
+[764] [fgauge_read_IM_current] final current=3655 (ratio=1000)
+[764] [3,Trigger ADC PTIM mode again]0717 volt2=42365, curr_2=3655
+[764] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[764] [5,Calculate Rac] volt_1=42497,volt_2=42365,curr_1=3250,curr_2=3655,rac_cal=0,ret=-1,retry_count=0
+[764] [6,Calculate Rac *] 42497,42365,3250,3655,0,-1,0
+[771] [fgauge_read_IM_current] : FG_CURRENT = fc70
+[771] [fgauge_read_IM_current] current(discharging) = 2863 mA
+[771] [fgauge_read_IM_current] ori current=2863
+[771] [fgauge_read_IM_current] final current=2863 (ratio=1000)
+[771] [1,Trigger ADC PTIM mode] volt1=42489, curr_1=2863
+[772] [2,enable dummy load][780] [fgauge_read_IM_current] : FG_CURRENT = fbab
+[780] [fgauge_read_IM_current] current(discharging) = 3482 mA
+[780] [fgauge_read_IM_current] ori current=3482
+[780] [fgauge_read_IM_current] final current=3482 (ratio=1000)
+[780] [3,Trigger ADC PTIM mode again]0717 volt2=42357, curr_2=3482
+[780] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[780] [5,Calculate Rac] volt_1=42489,volt_2=42357,curr_1=2863,curr_2=3482,rac_cal=0,ret=-1,retry_count=1
+[781] [6,Calculate Rac *] 42489,42357,2863,3482,0,-1,1
+[788] [fgauge_read_IM_current] : FG_CURRENT = fc0d
+[788] [fgauge_read_IM_current] current(discharging) = 3174 mA
+[788] [fgauge_read_IM_current] ori current=3174
+[788] [fgauge_read_IM_current] final current=3174 (ratio=1000)
+[788] [1,Trigger ADC PTIM mode] volt1=42485, curr_1=3174
+[788] [2,enable dummy load][796] [fgauge_read_IM_current] : FG_CURRENT = fb71
+[796] [fgauge_read_IM_current] current(discharging) = 3665 mA
+[797] [fgauge_read_IM_current] ori current=3665
+[797] [fgauge_read_IM_current] final current=3665 (ratio=1000)
+[797] [3,Trigger ADC PTIM mode again]0717 volt2=42357, curr_2=3665
+[797] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[797] [5,Calculate Rac] volt_1=42485,volt_2=42357,curr_1=3174,curr_2=3665,rac_cal=0,ret=-1,retry_count=2
+[797] [6,Calculate Rac *] 42485,42357,3174,3665,0,-1,2
+[804] [fgauge_read_IM_current] : FG_CURRENT = fc81
+[804] [fgauge_read_IM_current] current(discharging) = 2810 mA
+[804] [fgauge_read_IM_current] ori current=2810
+[804] [fgauge_read_IM_current] final current=2810 (ratio=1000)
+[805] [1,Trigger ADC PTIM mode] volt1=42482, curr_1=2810
+[805] [2,enable dummy load][813] [fgauge_read_IM_current] : FG_CURRENT = fb97
+[813] [fgauge_read_IM_current] current(discharging) = 3545 mA
+[813] [fgauge_read_IM_current] ori current=3545
+[813] [fgauge_read_IM_current] final current=3545 (ratio=1000)
+[813] [3,Trigger ADC PTIM mode again]0717 volt2=42353, curr_2=3545
+[813] [5,Calculate Rac] volt_1=42482,volt_2=42353,curr_1=2810,curr_2=3545,rac_cal=175,ret=175,retry_count=0
+[813] [6,Calculate Rac *] 42482,42353,2810,3545,175,175,0
+[821] [fgauge_read_IM_current] : FG_CURRENT = fc22
+[821] [fgauge_read_IM_current] current(discharging) = 3108 mA
+[821] [fgauge_read_IM_current] ori current=3108
+[821] [fgauge_read_IM_current] final current=3108 (ratio=1000)
+[821] [1,Trigger ADC PTIM mode] volt1=42482, curr_1=3108
+[821] [2,enable dummy load][829] [fgauge_read_IM_current] : FG_CURRENT = fb66
+[829] [fgauge_read_IM_current] current(discharging) = 3699 mA
+[830] [fgauge_read_IM_current] ori current=3699
+[830] [fgauge_read_IM_current] final current=3699 (ratio=1000)
+[830] [3,Trigger ADC PTIM mode again]0717 volt2=42348, curr_2=3699
+[830] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[830] [5,Calculate Rac] volt_1=42482,volt_2=42348,curr_1=3108,curr_2=3699,rac_cal=0,ret=-1,retry_count=0
+[830] [6,Calculate Rac *] 42482,42348,3108,3699,0,-1,0
+[837] [fgauge_read_IM_current] : FG_CURRENT = fc90
+[837] [fgauge_read_IM_current] current(discharging) = 2762 mA
+[837] [fgauge_read_IM_current] ori current=2762
+[837] [fgauge_read_IM_current] final current=2762 (ratio=1000)
+[837] [1,Trigger ADC PTIM mode] volt1=42475, curr_1=2762
+[838] [2,enable dummy load][847] [fgauge_read_IM_current] : FG_CURRENT = fb66
+[847] [fgauge_read_IM_current] current(discharging) = 3699 mA
+[847] [fgauge_read_IM_current] ori current=3699
+[847] [fgauge_read_IM_current] final current=3699 (ratio=1000)
+[847] [3,Trigger ADC PTIM mode again]0717 volt2=42350, curr_2=3699
+[847] [5,Calculate Rac] volt_1=42475,volt_2=42350,curr_1=2762,curr_2=3699,rac_cal=133,ret=133,retry_count=1
+[847] [6,Calculate Rac *] 42475,42350,2762,3699,133,133,1
+[853] [fgauge_read_IM_current] : FG_CURRENT = fbc9
+[853] [fgauge_read_IM_current] current(discharging) = 3388 mA
+[853] [fgauge_read_IM_current] ori current=3388
+[853] [fgauge_read_IM_current] final current=3388 (ratio=1000)
+[853] [1,Trigger ADC PTIM mode] volt1=42477, curr_1=3388
+[853] [2,enable dummy load][861] [fgauge_read_IM_current] : FG_CURRENT = fb7a
+[861] [fgauge_read_IM_current] current(discharging) = 3636 mA
+[861] [fgauge_read_IM_current] ori current=3636
+[862] [fgauge_read_IM_current] final current=3636 (ratio=1000)
+[862] [3,Trigger ADC PTIM mode again]0717 volt2=42345, curr_2=3636
+[862] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[862] [5,Calculate Rac] volt_1=42477,volt_2=42345,curr_1=3388,curr_2=3636,rac_cal=0,ret=-1,retry_count=0
+[862] [6,Calculate Rac *] 42477,42345,3388,3636,0,-1,0
+[869] [fgauge_read_IM_current] : FG_CURRENT = fc51
+[869] [fgauge_read_IM_current] current(discharging) = 2960 mA
+[869] [fgauge_read_IM_current] ori current=2960
+[869] [fgauge_read_IM_current] final current=2960 (ratio=1000)
+[869] [1,Trigger ADC PTIM mode] volt1=42480, curr_1=2960
+[869] [2,enable dummy load][878] [fgauge_read_IM_current] : FG_CURRENT = fbc3
+[878] [fgauge_read_IM_current] current(discharging) = 3407 mA
+[878] [fgauge_read_IM_current] ori current=3407
+[878] [fgauge_read_IM_current] final current=3407 (ratio=1000)
+[878] [3,Trigger ADC PTIM mode again]0717 volt2=42345, curr_2=3407
+[878] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[878] [5,Calculate Rac] volt_1=42480,volt_2=42345,curr_1=2960,curr_2=3407,rac_cal=0,ret=-1,retry_count=1
+[878] [6,Calculate Rac *] 42480,42345,2960,3407,0,-1,1
+[886] [fgauge_read_IM_current] : FG_CURRENT = fbea
+[886] [fgauge_read_IM_current] current(discharging) = 3284 mA
+[886] [fgauge_read_IM_current] ori current=3284
+[886] [fgauge_read_IM_current] final current=3284 (ratio=1000)
+[886] [1,Trigger ADC PTIM mode] volt1=42477, curr_1=3284
+[886] [2,enable dummy load][894] [fgauge_read_IM_current] : FG_CURRENT = fb72
+[894] [fgauge_read_IM_current] current(discharging) = 3661 mA
+[894] [fgauge_read_IM_current] ori current=3661
+[895] [fgauge_read_IM_current] final current=3661 (ratio=1000)
+[895] [3,Trigger ADC PTIM mode again]0717 volt2=42345, curr_2=3661
+[895] [4,Calculate Rac] bypass due to (curr_x-curr_y) < 40mA
+[895] [5,Calculate Rac] volt_1=42477,volt_2=42345,curr_1=3284,curr_2=3661,rac_cal=0,ret=-1,retry_count=2
+[895] [6,Calculate Rac *] 42477,42345,3284,3661,0,-1,2
+[895] [dlpt_R] -1,-1,175,133,-1 [133:175:2]154
+[895] mt_charger_enable_power_path: enable = 1
+[895] mt6370_i2c_read_byte: I2CR[0x11] = 0x14
+[895] mt6370_i2c_write_byte: I2CW[0x11] = 0x10
+[898] [pmic_get_auxadc_value] reg_val = 0x64a4, adc_result = 4245
+[898] [check_bat_protect_status]: check VBAT=4245 mV with 3450 mV, start charging... 
+[898] [check_bat_protect_status]: check VBAT=4245 mV with 3450 mV, stop charging... 
+[898] mt6370_enable_wdt: en = 0
+[898] mt6370_i2c_read_byte: I2CR[0x1D] = 0xD2
+[898] mt6370_i2c_write_byte: I2CW[0x1D] = 0x52
+[898] [LEDS]LK: mt65xx_backlight_on:level =  255
+[899] [DISP]func|primary_display_trigger
+[899] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[899] [DISP]func|ddp_dsi_is_busy
+[899] [DISPCHECK]trigger mode: DIRECT_LINK
+[899] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[899] [DISP]func|DSI_set_cmdq
+[899] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[899] [DISP]func|DSI_set_cmdq
+[899] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[899] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[899] [DISP]func|DSI_set_cmdq
+[900] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[900] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[900] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[900] [DISP]func|ddp_dsi_start
+[900] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[900] [LK_DDP/ddp_path]mutex 0 enable
+[900] [DISP]func|DSI_set_cmdq
+[900] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[900] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[900] initializing target
+[900] calling apps_init()
+[900] [LK_ENV]get_env MTK_DEVICE_ID from area 0
+[900] Set serial # from efuse. error: 1
+[901] [LK_BOOT] Load 'proinfo' partition to 0x560c94b4 (19 bytes in 1 ms)
+[901] [LK_BOOT] read proinfo: ATOMHZ0000033674[901] part page addr is 0x18a00000
+[901] 
+============================================================
+[901] [LK_BOOT] Android Partition Name                : boot
+[902] [LK_BOOT] Android Boot IMG Hdr - Kernel Size    : 0x008893CE
+[902] [LK_BOOT] Android Boot IMG Hdr - Kernel Address : 0x40080000
+[902] [LK_BOOT] Android Boot IMG Hdr - Rootfs Size    : 0x000516AC
+[902] [LK_BOOT] Android Boot IMG Hdr - Rootfs Address : 0x55000000
+[902] [LK_BOOT] Android Boot IMG Hdr - Tags Address   : 0x54000000
+[902] [LK_BOOT] Android Boot IMG Hdr - Page Size      : 0x00000800
+[902] [LK_BOOT] Android Boot IMG Hdr - Command Line   : bootopt=64S3,32N2,64N2 buildvariant=user veritykeyid=id:7e4333f9bba00adfe0ede979e28ed1920492b40f
+[902] 
+============================================================
+[902] [SEC_POLICY] sboot_state = 0x0
+[903] [SEC_POLICY] lock_state = 0x3
+[903] boot state: green
+[903] [LK_BOOT] KERNEL partition magic not match
+[1017] [LK_BOOT] ROOTFS partition magic not match
+[1018] boot state: orange
+[1018] [DISP]func|primary_display_trigger
+[1018] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[1018] [DISP]func|ddp_dsi_is_busy
+[1018] [DISPCHECK]trigger mode: DIRECT_LINK
+[1018] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[1018] [DISP]func|DSI_set_cmdq
+[1018] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1018] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1018] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[1018] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[1018] [DISP]func|DSI_set_cmdq
+[1019] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1019] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1019] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[1019] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[1019] [DISP]func|DSI_set_cmdq
+[1019] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1019] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1019] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[1019] [DISP]func|ddp_dsi_start
+[1019] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[1019] [LK_DDP/ddp_path]mutex 0 enable
+[1019] [DISP]func|DSI_set_cmdq
+[1019] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1019] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1019] [DISP]func|primary_display_trigger
+[1020] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[1020] [DISP]func|ddp_dsi_is_busy
+[1020] [LK_DDP/ddp_manager]dsi0  is busy
+[1020] [DISP]func|disp_lcm_is_video_mode
+[1020] [LK_DDP/RDMA] RDMA0 polling interrupt ret =999 
+[1020] [DISPCHECK]trigger mode: DIRECT_LINK
+[1020] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[1020] [DISP]func|DSI_set_cmdq
+[1020] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[1033] [DISP]func|DSI_set_cmdq
+[1033] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[1033] [DISP]func|DSI_set_cmdq
+[1033] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1033] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1033] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[1033] [DISP]func|ddp_dsi_start
+[1033] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[1034] [LK_DDP/ddp_path]mutex 0 enable
+[1034] [DISP]func|DSI_set_cmdq
+[1034] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1034] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1034] [DISP]func|primary_display_trigger
+[1034] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[1034] [DISP]func|ddp_dsi_is_busy
+[1034] [LK_DDP/ddp_manager]dsi0  is busy
+[1034] [DISP]func|disp_lcm_is_video_mode
+[1034] [LK_DDP/RDMA] RDMA0 polling interrupt ret =999 
+[1034] [DISPCHECK]trigger mode: DIRECT_LINK
+[1034] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[1034] [DISP]func|DSI_set_cmdq
+[1034] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1047] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1047] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[1047] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[1047] [DISP]func|DSI_set_cmdq
+[1047] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1047] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1047] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[1048] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[1048] [DISP]func|DSI_set_cmdq
+[1048] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1048] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1048] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[1048] [DISP]func|ddp_dsi_start
+[1048] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[1048] [LK_DDP/ddp_path]mutex 0 enable
+[1048] [DISP]func|DSI_set_cmdq
+[1048] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1048] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1048] [DISP]func|primary_display_trigger
+[1048] [LK_DDP/ddp_manager]path check busy on scenario primary_disp
+[1048] [DISP]func|ddp_dsi_is_busy
+[1048] [LK_DDP/ddp_manager]dsi0  is busy
+[1048] [DISP]func|disp_lcm_is_video_mode
+[1049] [LK_DDP/RDMA] RDMA0 polling interrupt ret =999 
+[1049] [DISPCHECK]trigger mode: DIRECT_LINK
+[1049] [DISPCHECK](x=0,y=0),(w=240,h=432)
+[1049] [DISP]func|DSI_set_cmdq
+[1049] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1061] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0000002a
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000ef
+[1062] [DISP]func|DSI_set_cmdq
+[1062] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x00053902
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0004 : 0x0100002b
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0008 : 0x000000af
+[1062] [DISP]func|DSI_set_cmdq
+[1062] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[1062] [LK_DDP/ddp_manager]path start on scenario primary_disp
+[1062] [DISP]func|ddp_dsi_start
+[1062] [LK_DDP/ddp_manager]dpmgr_path_trigger on scenario primary_disp
+[1062] [LK_DDP/ddp_path]mutex 0 enable
+[1062] [DISP]func|DSI_set_cmdq
+[1062] [DISPCHECK]DSI_set_cmdq, module=dsi0 , cmdq=0x0x0
+[1062] [DISP] - kernel - DSI_set_cmdq. DSI_CMDQ+0000 : 0x002c3909
+[6064] [LK] check_ota_result = 0
+[6064] [LK] ota-fail
+[6064] [PROFILE] ::: lvl(1) load boot image takes 5163 ms
+[6064] get atoi(b_buf) = 0
+[6064] get flag = 10785445
+[6064] get atoi(b_buf) = 0
+[6064] get flag = 10785445
+[6064] [Part_WP]WP(preloader->preloader): Region(1), start_sect(0x0), nr_blk(0x200), type(1)
+[6064] [SD0] EXT_CSD_ERASE_GRP_DEF is Off, wp_size = 8192KB
+[SD0] csd.write_prot_grpsz = 15, csd.erase_sctsz = 1024
+[6065] [Part_WP]WP(sec1->sec1): Region(8), start_sect(0x68000), nr_blk(0x1000), type(1)
+[6065] [mmc_set_write_protect] wp blk count (0x1000) is not wp_size (0x4000) aligned
+[6065] [Part_WP]WP(md1img->tee2): Region(8), start_sect(0x6a800), nr_blk(0x7d800), type(1)
+[6065] [mmc_set_write_protect] wp start addr (0x6a800) is not wp_size (0x4000) aligned
+[6065] [set_write_protect]: Lock md1img->tee2 failed:4
+[6065] write protect fail! 
+[6065] write protect Done! 
+[6065] sending root of trust info...
+[6066] Wake up iothread.
+[6073] Met bootstrap2.
+[6073] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x78000000, max_addr: 0x0, target: -1, reserved_addr: 0x40070000,reserved_size: 0x10000
+[6073] mblock_reserve dbg[0]: 1, 1, 1, 1
+[6073] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x78000000, max_addr: 0x40080000, target: 0, reserved_addr: 0x53ff0000,reserved_size: 0x10000
+[6073] mblock_reserve dbg[1]: 1, 1, 1, 1
+[6073] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0x78000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x54ff0000,reserved_size: 0x10000
+[6074] mblock_reserve dbg[2]: 1, 1, 1, 1
+[6074] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x78000000, max_addr: 0x55000000, target: 2, reserved_addr: 0x568f0000,reserved_size: 0x10000
+[6074] mblock_reserve dbg[3]: 1, 1, 1, 1
+[6074] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x78000000, max_addr: 0x56900000, target: 3, reserved_addr: 0x6ffb0000,reserved_size: 0x10000
+[6074] mblock_reserve dbg[4]: 1, 1, 1, 1
+[6074] mblock[5].start: 0x73c00000, sz: 0xbd60000, limit: 0x78000000, max_addr: 0x6ffc0000, target: 4, reserved_addr: 0x77ff0000,reserved_size: 0x10000
+[6074] mblock_reserve dbg[5]: 1, 1, 1, 1
+[6074] mblock[6].start: 0x80000000, sz: 0x40000000, limit: 0x78000000, max_addr: 0x7f960000, target: 5, reserved_addr: 0x77ff0000,reserved_size: 0x10000
+[6074] mblock_reserve dbg[6]: 1, 0, 1, 1
+[6074] mblock[7].start: 0xc0000000, sz: 0x80000000, limit: 0x78000000, max_addr: 0x7f960000, target: 5, reserved_addr: 0x77ff0000,reserved_size: 0x10000
+[6075] mblock_reserve dbg[7]: 1, 0, 1, 1
+[6075] mblock[5]: 73c00000, 43f0000 from mblock
+mblock[6]: 78000000, 7960000 from mblock
+[6075] mblock_reserve: 77ff0000 - 78000000 from mblock 5
+[6075] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[6075] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[6075] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[6075] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[6075] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[6075] mblock_reserve [5].start: 0x73c00000, sz: 0x43f0000
+[6075] mblock_reserve [6].start: 0x78000000, sz: 0x7960000
+[6075] mblock_reserve [7].start: 0x80000000, sz: 0x40000000
+[6075] mblock_reserve [8].start: 0xc0000000, sz: 0x80000000
+[6075] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[6075] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[6075] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[6076] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[6076] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[6076] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[6076] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[6076] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[6076] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[6076] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[6076] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[6076] mblock_reserve-R[11].start: 0x7f960000, sz: 0x400000 map:0 name:logo_db_addr_pa
+[6076] mblock_reserve-R[12].start: 0x77ff0000, sz: 0x10000 map:0 name:SPM-reserved
+[6076] [spmfw] addr=0x77ff0000 size=0x10000
+[6076] [SEC_POLICY] reached the end, use default policy
+[6077] [SEC_POLICY] sboot_state = 0x0
+[6077] [SEC_POLICY] lock_state = 0x3
+[6077] 
+=========================================
+[6077] [LK_BOOT] spmfw magic number : 0x58881688
+[6077] [LK_BOOT] spmfw name         : spmfw
+[6078] [LK_BOOT] spmfw size         : 48067
+[6078] =========================================
+[6078] [spmfw] image size = 48067
+[6078] [SBC] img vfy disabled
+[6078] [spmfw] before smc call
+[6082] [spmfw] after smc call
+[6082] [PROFILE] ::: lvl(2) load spm takes 9 ms
+[6082] free_in_kernel = 1
+[6082] Enter load_modem_image v2.0
+[6082] ccci_request_mem: ret:10000000, smem_limit:90000000, align:2000000
+[6082] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x30000000,reserved_size: 0x10000000
+[6082] mblock_reserve dbg[0]: 1, 0, 1, 1
+[6082] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x44000000,reserved_size: 0x10000000
+[6082] mblock_reserve dbg[1]: 1, 0, 1, 1
+[6083] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x44000000,reserved_size: 0x10000000
+[6083] mblock_reserve dbg[2]: 1, 0, 1, 1
+[6083] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x46000000,reserved_size: 0x10000000
+[6083] mblock_reserve dbg[3]: 1, 0, 1, 1
+[6083] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x5e000000,reserved_size: 0x10000000
+[6083] mblock_reserve dbg[4]: 1, 0, 1, 1
+[6083] mblock[5].start: 0x73c00000, sz: 0x43f0000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x66000000,reserved_size: 0x10000000
+[6083] mblock_reserve dbg[5]: 1, 0, 1, 1
+[6083] mblock[6].start: 0x78000000, sz: 0x7960000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x6e000000,reserved_size: 0x10000000
+[6083] mblock_reserve dbg[6]: 1, 0, 1, 1
+[6083] mblock[7].start: 0x80000000, sz: 0x40000000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x80000000,reserved_size: 0x10000000
+[6084] mblock_reserve dbg[7]: 1, 1, 1, 1
+[6084] mblock[8].start: 0xc0000000, sz: 0x80000000, limit: 0x90000000, max_addr: 0xc0000000, target: 7, reserved_addr: 0x80000000,reserved_size: 0x10000000
+[6084] mblock_reserve dbg[8]: 1, 0, 1, 1
+[6084] mblock_reserve: 80000000 - 90000000 from mblock 7
+[6084] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[6084] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[6084] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[6084] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[6084] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[6084] mblock_reserve [5].start: 0x73c00000, sz: 0x43f0000
+[6084] mblock_reserve [6].start: 0x78000000, sz: 0x7960000
+[6084] mblock_reserve [7].start: 0x90000000, sz: 0x30000000
+[6084] mblock_reserve [8].start: 0xc0000000, sz: 0x80000000
+[6084] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[6085] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[6085] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[6085] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[6085] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[6085] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[6085] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[6085] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[6085] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[6085] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[6085] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[6085] mblock_reserve-R[11].start: 0x7f960000, sz: 0x400000 map:0 name:logo_db_addr_pa
+[6086] mblock_reserve-R[12].start: 0x77ff0000, sz: 0x10000 map:0 name:SPM-reserved
+[6086] mblock_reserve-R[13].start: 0x80000000, sz: 0x10000000 map:0 name:ccci
+[6086] request size: 0x10000000, get start address: 0x80000000
+[6089] /radio_md_cfg disable at dts
+[6089] Using defalut RAT all in one
+[6089] cust_tel_mode_idx val:-1
+[6089] [LK_ENV]get_env opt_ps1_rat from area 1
+[6089] [LK_ENV]get_env opt_md1_support from area 1
+[6089] [LK_ENV]get_env opt_md3_support from area 1
+[6089] [LK_ENV]get_env opt_c2k_lte_mode from area 1
+[6089] [LK_ENV]get_env opt_lte_support from area 1
+[6089] [LK_ENV]get_env opt_c2k_support from area 1
+[6089] Radio cap final:C/Lf/Lt/W/T/G[0x3f]
+[6089]       ----- dts:[0x0]
+[6090]       ----- prj:C/Lf/Lt/W/T/G[0x3f]
+[6090]       --dynamic:[0x0]
+[6090] [LK_ENV]get_env msim_config from area 0
+[6090] -- MD1 --
+[6090] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x30000000,reserved_size: 0x10000000
+[6090] mblock_reserve dbg[0]: 1, 0, 1, 1
+[6090] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x44000000,reserved_size: 0x10000000
+[6090] mblock_reserve dbg[1]: 1, 0, 1, 1
+[6090] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x44000000,reserved_size: 0x10000000
+[6090] mblock_reserve dbg[2]: 1, 0, 1, 1
+[6090] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x46000000,reserved_size: 0x10000000
+[6090] mblock_reserve dbg[3]: 1, 0, 1, 1
+[6090] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x5e000000,reserved_size: 0x10000000
+[6091] mblock_reserve dbg[4]: 1, 0, 1, 1
+[6091] mblock[5].start: 0x73c00000, sz: 0x43f0000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x66000000,reserved_size: 0x10000000
+[6091] mblock_reserve dbg[5]: 1, 0, 1, 1
+[6091] mblock[6].start: 0x78000000, sz: 0x7960000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0x6e000000,reserved_size: 0x10000000
+[6091] mblock_reserve dbg[6]: 1, 0, 1, 1
+[6091] mblock[7].start: 0x90000000, sz: 0x30000000, limit: 0xc0000000, max_addr: 0x0, target: -1, reserved_addr: 0xb0000000,reserved_size: 0x10000000
+[6091] mblock_reserve dbg[7]: 1, 1, 1, 1
+[6091] mblock[8].start: 0xc0000000, sz: 0x80000000, limit: 0xc0000000, max_addr: 0xc0000000, target: 7, reserved_addr: 0xb0000000,reserved_size: 0x10000000
+[6091] mblock_reserve dbg[8]: 1, 0, 1, 1
+[6091] mblock_reserve: b0000000 - c0000000 from mblock 7
+[6091] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[6092] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[6092] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[6092] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[6092] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[6092] mblock_reserve [5].start: 0x73c00000, sz: 0x43f0000
+[6092] mblock_reserve [6].start: 0x78000000, sz: 0x7960000
+[6092] mblock_reserve [7].start: 0x90000000, sz: 0x20000000
+[6092] mblock_reserve [8].start: 0xc0000000, sz: 0x80000000
+[6092] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[6092] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[6092] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[6092] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[6092] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[6092] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[6093] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[6093] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[6093] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[6093] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[6093] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[6093] mblock_reserve-R[11].start: 0x7f960000, sz: 0x400000 map:0 name:logo_db_addr_pa
+[6093] mblock_reserve-R[12].start: 0x77ff0000, sz: 0x10000 map:0 name:SPM-reserved
+[6093] mblock_reserve-R[13].start: 0x80000000, sz: 0x10000000 map:0 name:ccci
+[6093] mblock_reserve-R[14].start: 0xb0000000, sz: 0x10000000 map:1 name:ccci
+[6093] request size: 0x10000000, get start address: 0xb0000000
+[6094] ptr hdr verify:partition[md1img], image_name[md1rom]
+[6094] policy_entry_idx = 12 
+[6094] [SEC_POLICY] sboot_state = 0x0
+[6094] [SEC_POLICY] lock_state = 0x3
+[6094] img_auth_required = 0 
+[6366] image verify:partition[md1img], image_name[md1rom], addr[0xb0000000], size[0x14ff0b0]
+[6366] padding_with_additional_num:3 with mpu_num:5
+[6366] retrieve_blk_num: 4
+[6366] == Get retrieve 0x3bb0000~0xe7fffff =======
+[6366] [0xb3090000~0xbf7fffff] ==>
+[6366] [0xb3090000-Reserved-0xb3baffff|0xb3bb0000-Retrieve-00xbe7fffff|0xbe800000-Reserved-0xbf7fffff]
+[6366]   0xac50000B retrieved by AP
+[6366] == Get retrieve 0x15a0000~0x17fffff =======
+[6366] [0xb1500000~0xb17fffff] ==>
+[6367] [0xb1500000-Reserved-0xb159ffff|0xb15a0000-Retrieve-0xb17fffff]
+[6367]   0x260000B retrieved by AP
+[6367] == Get retrieve 0x3b50000~0x3b5ffff =======
+[6367] [0xb3090000~0xb3baffff] ==>
+[6367] [0xb3090000-Reserved-0xb3b4ffff|0xb3b50000-Retrieve-00xb3b5ffff|0xb3b60000-Reserved-0xb3baffff]
+[6367]   0x10000B retrieved by AP
+[6367] == Get retrieve 0x3b70000~0x3b7ffff =======
+[6367] [0xb3b60000~0xb3baffff] ==>
+[6367] [0xb3b60000-Reserved-0xb3b6ffff|0xb3b70000-Retrieve-00xb3b7ffff|0xb3b80000-Reserved-0xb3baffff]
+[6367]   0x10000B retrieved by AP
+[6367] ---> Map 0x00000000 to 0xb0000000 for MD1
+[6367] BANK0_MAP0 value:0xB300B1
+[6367] BANK0_MAP1 value:0xB700B5
+[6367] BANK0_MAP2 value:0xBB00B9
+[6367] BANK0_MAP3 value:0xBF00BD
+[6368] invalid magic(0):(58881688)ref
+[6369] ptr hdr verify:partition[md1dsp], image_name[md1dsp]
+[6369] policy_entry_idx = 13 
+[6369] [SEC_POLICY] sboot_state = 0x0
+[6369] [SEC_POLICY] lock_state = 0x3
+[6369] img_auth_required = 0 
+[6449] image verify:partition[md1dsp], image_name[md1dsp], addr[0xbe800000], size[0x630120]
+[6473] md memory require:0xf800000, reserved:0x10000000
+[6473]   0x800000B retrieved by AP
+[6473] [LK_ENV]get_env apmd1_smem from area 0
+[6474] [LK_ENV]get_env md1md3_smem from area 0
+[6474] [LK_ENV]get_env apmd3_smem from area 0
+[6474] [LK_ENV]get_env md1_phy_cap_gear from area 0
+[6474] env[apmd1_smem]0.
+[6474] env[md1md3_smem]0.
+[6474] env[apmd3_smem]0.
+[6474] env[md1_phy_cap_gear]0.
+[6474] mblock[0].start: 0x40000000, sz: 0x80000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x3e000000,reserved_size: 0x1600000
+[6474] mblock_reserve dbg[0]: 1, 0, 1, 1
+[6474] mblock[1].start: 0x4c880000, sz: 0x7780000, limit: 0x90000000, max_addr: 0x0, target: -1, reserved_addr: 0x52000000,reserved_size: 0x1600000
+[6474] mblock_reserve dbg[1]: 1, 1, 1, 1
+[6474] mblock[2].start: 0x54080000, sz: 0xf80000, limit: 0x90000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x52000000,reserved_size: 0x1600000
+[6474] mblock_reserve dbg[2]: 1, 0, 1, 1
+[6474] mblock[3].start: 0x56400000, sz: 0x500000, limit: 0x90000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x54000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[3]: 1, 0, 1, 1
+[6475] mblock[4].start: 0x5e900000, sz: 0x116c0000, limit: 0x90000000, max_addr: 0x54000000, target: 1, reserved_addr: 0x6e000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[4]: 1, 1, 1, 1
+[6475] mblock[5].start: 0x73c00000, sz: 0x43f0000, limit: 0x90000000, max_addr: 0x6ffc0000, target: 4, reserved_addr: 0x76000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[5]: 1, 1, 1, 1
+[6475] mblock[6].start: 0x78000000, sz: 0x7960000, limit: 0x90000000, max_addr: 0x77ff0000, target: 5, reserved_addr: 0x7e000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[6]: 1, 1, 1, 1
+[6475] mblock[7].start: 0x90000000, sz: 0x20000000, limit: 0x90000000, max_addr: 0x7f960000, target: 6, reserved_addr: 0x8e000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[7]: 1, 0, 1, 1
+[6475] mblock[8].start: 0xc0000000, sz: 0x80000000, limit: 0x90000000, max_addr: 0x7f960000, target: 6, reserved_addr: 0x8e000000,reserved_size: 0x1600000
+[6475] mblock_reserve dbg[8]: 1, 0, 1, 1
+[6476] mblock[6]: 78000000, 6000000 from mblock
+mblock[7]: 7f600000, 360000 from mblock
+[6476] mblock_reserve: 7e000000 - 7f600000 from mblock 6
+[6476] mblock_reserve [0].start: 0x40000000, sz: 0x80000
+[6476] mblock_reserve [1].start: 0x4c880000, sz: 0x7780000
+[6476] mblock_reserve [2].start: 0x54080000, sz: 0xf80000
+[6476] mblock_reserve [3].start: 0x56400000, sz: 0x500000
+[6476] mblock_reserve [4].start: 0x5e900000, sz: 0x116c0000
+[6476] mblock_reserve [5].start: 0x73c00000, sz: 0x43f0000
+[6476] mblock_reserve [6].start: 0x78000000, sz: 0x6000000
+[6476] mblock_reserve [7].start: 0x7f600000, sz: 0x360000
+[6476] mblock_reserve [8].start: 0x90000000, sz: 0x20000000
+[6476] mblock_reserve [9].start: 0xc0000000, sz: 0x80000000
+[6476] mblock_reserve-R[0].start: 0x7ffc0000, sz: 0x40000 map:1 name:log_store
+[6476] mblock_reserve-R[1].start: 0x7ff00000, sz: 0xc0000 map:0 name:SSPM-reserved
+[6476] mblock_reserve-R[2].start: 0x7fef0000, sz: 0x10000 map:0 name:SPM-reserved
+[6477] mblock_reserve-R[3].start: 0x70000000, sz: 0x3c00000 map:0 name:teei-reserved
+[6477] mblock_reserve-R[4].start: 0x6ffc0000, sz: 0x40000 map:0 name:atf-log-reserved
+[6477] mblock_reserve-R[5].start: 0x56000000, sz: 0x400000 map:0 name:lk_addr_mb
+[6477] mblock_reserve-R[6].start: 0x56900000, sz: 0x8000000 map:0 name:scratch_addr_mb
+[6477] mblock_reserve-R[7].start: 0x54000000, sz: 0x80000 map:1 name:dtb_kernel_addr_mb
+[6477] mblock_reserve-R[8].start: 0x40080000, sz: 0xc800000 map:0 name:kernel_addr_mb
+[6477] mblock_reserve-R[9].start: 0x55000000, sz: 0x1000000 map:0 name:ramdisk_addr_mb
+[6477] mblock_reserve-R[10].start: 0x7fd60000, sz: 0x190000 map:0 name:framebuffer
+[6477] mblock_reserve-R[11].start: 0x7f960000, sz: 0x400000 map:0 name:logo_db_addr_pa
+[6477] mblock_reserve-R[12].start: 0x77ff0000, sz: 0x10000 map:0 name:SPM-reserved
+[6477] mblock_reserve-R[13].start: 0x80000000, sz: 0x10000000 map:0 name:ccci
+[6477] mblock_reserve-R[14].start: 0xb0000000, sz: 0x10000000 map:1 name:ccci
+[6478] mblock_reserve-R[15].start: 0x7e000000, sz: 0x1600000 map:0 name:ccci
+[6478] request size: 0x01600000, get start address: 0x7e000000
+[6478] ccb_info.ccb_data_buffer_addr: 7e000000
+[6478] ccb_info.ccb_data_buffer_size: 1600000
+[6478] md1 phy capture size: 0
+[6478] smem_info.base_addr: 80000000
+[6478] smem_info.ap_md1_smem_offset: 0
+[6478] smem_info.ap_md1_smem_size: 100000
+[6478] smem_info.ap_md3_smem_offset: 0
+[6478] smem_info.ap_md3_smem_size: 0
+[6478] smem_info.md1_md3_smem_offset: 0
+[6478] smem_info.md1_md3_smem_size: 0
+[6478] smem_info.total_smem_size: 100000
+[6478] ap md1 share mem MPU need configure
+[6478] LK emi_mpu_set_protection start:b0000000 end=b14fffff region=10 [6478] apc1=b6db6d [6478] apc0=8096db64 [6478] 
+[6478] Set MPU:S:0xb0000000 E:0xb14fffff A:<10>[0~15]4-4-5-5-5-5-5-4-5-5-5-5-5-5-5-5(U)
+[6478] LK emi_mpu_set_protection start:b1500000 end=b159ffff region=12 [6478] apc1=b6db6d [6479] apc0=16db64 [6479] 
+[6479] Set MPU:S:0xb1500000 E:0xb159ffff A:<12>[0~15]4-4-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6479] LK emi_mpu_set_protection start:b1800000 end=b308ffff region=11 [6479] apc1=b6db6d [6479] apc0=8096db44 [6479] 
+[6479] Set MPU:S:0xb1800000 E:0xb308ffff A:<11>[0~15]4-0-5-5-5-5-5-4-5-5-5-5-5-5-5-5(U)
+[6479] LK emi_mpu_set_protection start:b3090000 end=b3b4ffff region=9 [6479] apc1=b6db6d [6479] apc0=8016db44 [6479] 
+[6479] Set MPU:S:0xb3090000 E:0xb3b4ffff A:<9>[0~15]4-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6479] LK emi_mpu_set_protection start:be800000 end=bf7fffff region=15 [6479] apc1=b6db6d [6479] apc0=8016db44 [6479] 
+[6479] Set MPU:S:0xbe800000 E:0xbf7fffff A:<15>[0~15]4-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6479] LK emi_mpu_set_protection start:b3b60000 end=b3b6ffff region=16 [6479] apc1=b6db6d [6479] apc0=8016db44 [6479] 
+[6479] Set MPU:S:0xb3b60000 E:0xb3b6ffff A:<16>[0~15]4-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6480] LK emi_mpu_set_protection start:b3b80000 end=b3baffff region=17 [6480] apc1=b6db6d [6480] apc0=8016db44 [6480] 
+[6480] Set MPU:S:0xb3b80000 E:0xb3baffff A:<17>[0~15]4-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6480] LK emi_mpu_set_protection start:b0000000 end=bfffffff region=20 [6480] apc1=b6db6d [6480] apc0=80ba8b60 [6480] 
+[6480] Set MPU:S:0xb0000000 E:0xbfffffff A:<20>[0~15]0-4-5-5-0-5-6-5-5-5-5-5-5-5-5-5(U)
+[6480] LK emi_mpu_set_protection start:be800000 end=beefffff region=13 [6480] apc1=b6db6d [6480] apc0=8096db64 [6480] 
+[6480] Set MPU:S:0xbe800000 E:0xbeefffff A:<13>[0~15]4-4-5-5-5-5-5-4-5-5-5-5-5-5-5-5(U)
+[6480] LK emi_mpu_set_protection start:bef00000 end=bf7bffff region=14 [6480] apc1=b6db6d [6480] apc0=8016db44 [6480] 
+[6480] Set MPU:S:0xbef00000 E:0xbf7bffff A:<14>[0~15]4-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6480] LK emi_mpu_set_protection start:80000000 end=800fffff region=22 [6480] apc1=b6db6d [6481] apc0=16db40 [6481] 
+[6481] Set MPU:S:0x80000000 E:0x800fffff A:<22>[0~15]0-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6481] LK emi_mpu_set_protection start:7e000000 end=7f5fffff region=21 [6481] apc1=b6db6d [6481] apc0=16db40 [6481] 
+[6481] Set MPU:S:0x7e000000 E:0x7f5fffff A:<21>[0~15]0-0-5-5-5-5-5-0-5-5-5-5-5-5-5-5(U)
+[6481] ---> Map 0x40000000 to 0x80000000 for MD1
+[6481] BANK4_MAP0 value:0x81
+[6481] BANK4_MAP0 value:0x830081
+[6481] BANK4_MAP1 value:0x85
+[6481] BANK4_MAP1 value:0x870085
+[6481] BANK4_MAP2 value:0x89
+[6481] BANK4_MAP2 value:0x8B0089
+[6481] BANK4_MAP3 value:0x8D
+[6481] BANK4_MAP3 value:0x8F008D
+[6481] BANK4_MAP3 value:0x7F008D
+[6481] before hw remap lock: MD1[0]
+[6481] before hw remap lock: MD1[1]
+[6481] re-size share memory form 10000000 to 100000
+[6481] mblock_resize  start: 80000000, size: 10000000 addr = 80000000 oldsize = 10000000
+[6481] mblock_resize putback mblock 80100000 size: ff00000
+[6481] mblock_resize-debug[0].start: 0x40000000, sz: 0x80000
+[6482] mblock_resize-debug[1].start: 0x4c880000, sz: 0x7780000
+[6482] mblock_resize-debug[2].start: 0x54080000, sz: 0xf80000
+[6482] mblock_resize-debug[3].start: 0x56400000, sz: 0x500000
+[6482] mblock_resize-debug[4].start: 0x5e900000, sz: 0x116c0000
+[6482] mblock_resize-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6482] mblock_resize-debug[6].start: 0x78000000, sz: 0x6000000
+[6482] mblock_resize-debug[7].start: 0x7f600000, sz: 0x360000
+[6482] mblock_resize-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6482] mblock_resize-debug[9].start: 0xc0000000, sz: 0x80000000
+[6482] mblock_resize-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6482] mblock_resize-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6482] mblock_resize-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6482] mblock_resize-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6482] mblock_resize-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6483] mblock_resize-debug-R[5].start: 0x56000000, sz: 0x400000 map: 0 name: lk_addr_mb
+[6483] mblock_resize-debug-R[6].start: 0x56900000, sz: 0x8000000 map: 0 name: scratch_addr_mb
+[6483] mblock_resize-debug-R[7].start: 0x54000000, sz: 0x80000 map: 1 name: dtb_kernel_addr_mb
+[6483] mblock_resize-debug-R[8].start: 0x40080000, sz: 0xc800000 map: 0 name: kernel_addr_mb
+[6483] mblock_resize-debug-R[9].start: 0x55000000, sz: 0x1000000 map: 0 name: ramdisk_addr_mb
+[6483] mblock_resize-debug-R[10].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6483] mblock_resize-debug-R[11].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6483] mblock_resize-debug-R[12].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6483] mblock_resize-debug-R[13].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6483] mblock_resize-debug-R[14].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6483] mblock_resize-debug-R[15].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6484] lk info.lk_info_base_addr: 0x80000000
+[6484] lk info.lk_info_size:      0xbe0
+[6484] lk info.lk_info_tag_num:   0x1a
+[6484] [PROFILE] ------- load_modem_image init cost 402 ms ----
+[6484] [MD1 Baseband version] MOLY.LR12A.R2.MP.V95.6(22)
+[6484] [MD3 Baseband version] MOLY.LR12A.R2.MP.V95.6(-1)
+[6484] [ccci-off]src clk ena = 0x1006300
+[6484] [ccci-off] later power down not needed or not ready!
+[6484] [PROFILE] ::: lvl(2) load modem image takes 402 ms
+[6484] Wake up bootstrap2.
+[6576] [PROFILE] ::: lvl(1) decompress_kernel takes 510 ms
+[6576] Wait for iothread...
+[6576] Met iothread.
+[6576] [LK] segment = 0x11
+[6577] model=MT6763V/B
+[6577]  mem_start=0x40000000 mem_sz=0x100000000
+[6577]  mem_reg_property[16].start_hi = 0x00000000
+[6577]  mem_reg_property[16].start_lo = 0x00000040
+[6577]  mem_reg_property[16].size_hi  = 0x01000000
+[6577]  mem_reg_property[16].size_lo  = 0x00000000
+[6581] j:0, mblock[0].rank: 0, size: 0x80000
+[6581] j:0, mblock[1].rank: 0, size: 0x7780000
+[6581] j:0, mblock[2].rank: 0, size: 0xf80000
+[6581] j:0, mblock[3].rank: 0, size: 0x500000
+[6581] j:0, mblock[4].rank: 0, size: 0x116c0000
+[6583]  rsv mem rsv_mem_reg_property[0].start_hi = 0x00000000
+[6583]  rsv mem rsv_mem_reg_property[0].start_lo = 0x0000905E
+[6583]  rsv mem rsv_mem_reg_property[0].size_hi = 0x00000000
+[6583]  rsv mem rsv_mem_reg_property[0].size_lo = 0x00006C11
+[6584] j:1, mblock[0].rank: 0, size: 0x80000
+[6584] j:1, mblock[1].rank: 0, size: 0x7780000
+[6584] j:1, mblock[2].rank: 0, size: 0xf80000
+[6584] j:1, mblock[3].rank: 0, size: 0x500000
+[6584] j:1, mblock[4].rank: 0, size: 0x116c0000
+[6584] j:1, mblock[5].rank: 0, size: 0x43f0000
+[6584] j:1, mblock[6].rank: 0, size: 0x6000000
+[6584] j:1, mblock[7].rank: 0, size: 0x360000
+[6584] j:1, mblock[8].rank: 0, size: 0x2ff00000
+[6584] j:1, mblock[9].rank: 1, size: 0x80000000
+[6586]  rsv mem rsv_mem_reg_property[1].start_hi = 0x00000000
+[6586]  rsv mem rsv_mem_reg_property[1].start_lo = 0x000000C0
+[6586]  rsv mem rsv_mem_reg_property[1].size_hi = 0x00000000
+[6586]  rsv mem rsv_mem_reg_property[1].size_lo = 0x00000080
+[6591] PASS memory DTS node
+[6591] SSPM: set reserved mem status=okay
+[6591] [atf] ATF does not support ram dump
+[6598] memory_lowpwer_fixup: newstart: 140000000, size: 0xffc00000 => 0x7fc00000)
+[6600] Storage type :1
+[6601] target_atag_imix_r:154
+[6603] fg_swocv_v buf [42942], [0x560c8bb8:0x560c8bbd:5]
+[6604] fg_swocv_i buf [-6], [0x560c8bb8:0x560c8bba:2]
+[6605] shutdown_time buf [1], [0x560c8bb8:0x560c8bb9:1]
+[6606] boot_voltage buf [4350], [0x560c8bb8:0x560c8bbc:4]
+[6607] boot_voltage buf [0], [0x560c8bb8:0x560c8bb9:1]
+[6608] Not Support VCORE DVFS
+[6608] SSSS:0x0
+[6608] SSSS:0x0
+[6608] SSSS:0x0
+[6608] SSSS:0x80000000
+[6608] SSSS:0x7600
+[6608] SSSS:0x690
+[6608] SSSS:0x0
+[6608] SSSS:0x11
+[6609] [DISP]func|disp_lcm_get_name
+[6609] [DISP]DSI polling interrupt ret =9999 
+[6612] [DISP]DSI polling interrupt ret =9968 
+[6629] [DISP]DSI polling interrupt ret =9837 
+[6645] [DISP]DSI polling interrupt ret =9838 
+[6645] mt_disp_get_lcd_time, fps=6094
+[6645] videolfb - fb_base    = 0x7fd60000
+[6645] videolfb - islcmfound = 1
+[6645] videolfb - fps        = 6094
+[6645] videolfb - vram       = 1638400
+[6646] videolfb - lcmname    = auo_h245qbn02
+target_atag_agold_hw: [lk][lcm:auo_h245qbn02][camera:auto_detect,auto_detect]
+[6649] [ccci] create modem arguments info DT OK
+[6651] Create PTP DT OK
+start dump lk masp atag 
+dump sw sbc:0x0, sw sdl:0x0 , hw sbc: 0
+dump lock_state, 0x0
+[6652] create masp atag OK
+[6652] tee_reserved_mem not supported
+[6652] [LK] non_secure_sram (0x11b000, 0x5000)
+[6653] [PROFILE] ::: lvl(0) 1st logo takes 541 ms
+[6653] [PROFILE] ::: lvl(0) boot_time takes 6653 ms
+[6653] rc_wdt_status = 5, rc_exp_type = 0
+[6653] [ccci]get_md_view_smem: ap_addr = 0x80100000, 0x40100000
+[6654] [LK_ENV]get_env usb2jtag from area 0
+[6655] [USB2JTAG] current setting is 0.
+[6655] [LK_ENV]get_env hibboot from area 0
+[6655] [LK_ENV]get_env resume from area 0
+[6655] target_atag_commandline skip for not used
+[6666] mblock_create mblock start 54000000 size: 80000
+[6666] mblock_candidate_right->size = f80000 				mblock_candidate_left->size = 7780000 
+[6666] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6666] mblock-create-debug[1].start: 0x4c880000, sz: 0x7800000
+[6667] mblock-create-debug[2].start: 0x54080000, sz: 0xf80000
+[6667] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6667] mblock-create-debug[4].start: 0x5e900000, sz: 0x116c0000
+[6667] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6667] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6667] mblock-create-debug[7].start: 0x7f600000, sz: 0x360000
+[6667] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6667] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6667] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6667] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6667] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6667] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6667] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6668] mblock-create-debug-R[5].start: 0x56000000, sz: 0x400000 map: 0 name: lk_addr_mb
+[6668] mblock-create-debug-R[6].start: 0x56900000, sz: 0x8000000 map: 0 name: scratch_addr_mb
+[6668] mblock-create-debug-R[7].start: 0x40080000, sz: 0xc800000 map: 0 name: kernel_addr_mb
+[6668] mblock-create-debug-R[8].start: 0x55000000, sz: 0x1000000 map: 0 name: ramdisk_addr_mb
+[6668] mblock-create-debug-R[9].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6668] mblock-create-debug-R[10].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6668] mblock-create-debug-R[11].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6668] mblock-create-debug-R[12].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6668] mblock-create-debug-R[13].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6668] mblock-create-debug-R[14].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6668] mblock_create mblock start 40080000 size: c800000
+[6668] mblock_candidate_right->size = 7800000 				mblock_candidate_left->size = 80000 
+[6669] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6669] mblock-create-debug[1].start: 0x40080000, sz: 0x14000000
+[6669] mblock-create-debug[2].start: 0x54080000, sz: 0xf80000
+[6669] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6669] mblock-create-debug[4].start: 0x5e900000, sz: 0x116c0000
+[6669] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6669] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6669] mblock-create-debug[7].start: 0x7f600000, sz: 0x360000
+[6669] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6669] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6669] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6669] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6669] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6669] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6670] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6670] mblock-create-debug-R[5].start: 0x56000000, sz: 0x400000 map: 0 name: lk_addr_mb
+[6670] mblock-create-debug-R[6].start: 0x56900000, sz: 0x8000000 map: 0 name: scratch_addr_mb
+[6670] mblock-create-debug-R[7].start: 0x55000000, sz: 0x1000000 map: 0 name: ramdisk_addr_mb
+[6670] mblock-create-debug-R[8].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6670] mblock-create-debug-R[9].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6670] mblock-create-debug-R[10].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6670] mblock-create-debug-R[11].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6670] mblock-create-debug-R[12].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6670] mblock-create-debug-R[13].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6670] mblock_create mblock start 55000000 size: 1000000
+[6671] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6671] mblock-create-debug[1].start: 0x40080000, sz: 0x14000000
+[6671] mblock-create-debug[2].start: 0x54080000, sz: 0x1f80000
+[6671] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6671] mblock-create-debug[4].start: 0x5e900000, sz: 0x116c0000
+[6671] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6671] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6671] mblock-create-debug[7].start: 0x7f600000, sz: 0x360000
+[6671] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6671] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6671] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6671] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6671] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6671] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6671] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6672] mblock-create-debug-R[5].start: 0x56000000, sz: 0x400000 map: 0 name: lk_addr_mb
+[6672] mblock-create-debug-R[6].start: 0x56900000, sz: 0x8000000 map: 0 name: scratch_addr_mb
+[6672] mblock-create-debug-R[7].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6672] mblock-create-debug-R[8].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6672] mblock-create-debug-R[9].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6672] mblock-create-debug-R[10].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6672] mblock-create-debug-R[11].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6672] mblock-create-debug-R[12].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6672] mblock_create mblock start 56000000 size: 400000
+[6672] mblock_candidate_right->size = 500000 				mblock_candidate_left->size = 1f80000 
+[6672] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6673] mblock-create-debug[1].start: 0x40080000, sz: 0x14000000
+[6673] mblock-create-debug[2].start: 0x54080000, sz: 0x2380000
+[6673] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6673] mblock-create-debug[4].start: 0x5e900000, sz: 0x116c0000
+[6673] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6673] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6673] mblock-create-debug[7].start: 0x7f600000, sz: 0x360000
+[6673] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6673] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6673] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6673] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6673] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6673] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6673] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6674] mblock-create-debug-R[5].start: 0x56900000, sz: 0x8000000 map: 0 name: scratch_addr_mb
+[6674] mblock-create-debug-R[6].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6674] mblock-create-debug-R[7].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6674] mblock-create-debug-R[8].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6674] mblock-create-debug-R[9].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6674] mblock-create-debug-R[10].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6674] mblock-create-debug-R[11].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6674] mblock_create mblock start 56900000 size: 8000000
+[6674] mblock_candidate_right->size = 116c0000 				mblock_candidate_left->size = 500000 
+[6674] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6674] mblock-create-debug[1].start: 0x40080000, sz: 0x14000000
+[6674] mblock-create-debug[2].start: 0x54080000, sz: 0x2380000
+[6674] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6675] mblock-create-debug[4].start: 0x56900000, sz: 0x196c0000
+[6675] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6675] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6675] mblock-create-debug[7].start: 0x7f600000, sz: 0x360000
+[6675] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6675] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6675] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6675] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6675] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6675] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6675] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6675] mblock-create-debug-R[5].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6675] mblock-create-debug-R[6].start: 0x7f960000, sz: 0x400000 map: 0 name: logo_db_addr_pa
+[6676] mblock-create-debug-R[7].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6676] mblock-create-debug-R[8].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6676] mblock-create-debug-R[9].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6676] mblock-create-debug-R[10].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6676] mblock_create mblock start 7f960000 size: 400000
+[6676] mblock-create-debug[0].start: 0x40000000, sz: 0x80000
+[6676] mblock-create-debug[1].start: 0x40080000, sz: 0x14000000
+[6676] mblock-create-debug[2].start: 0x54080000, sz: 0x2380000
+[6676] mblock-create-debug[3].start: 0x56400000, sz: 0x500000
+[6676] mblock-create-debug[4].start: 0x56900000, sz: 0x196c0000
+[6676] mblock-create-debug[5].start: 0x73c00000, sz: 0x43f0000
+[6676] mblock-create-debug[6].start: 0x78000000, sz: 0x6000000
+[6676] mblock-create-debug[7].start: 0x7f600000, sz: 0x760000
+[6676] mblock-create-debug[8].start: 0x80100000, sz: 0x2ff00000
+[6677] mblock-create-debug[9].start: 0xc0000000, sz: 0x80000000
+[6677] mblock-create-debug-R[0].start: 0x7ffc0000, sz: 0x40000 map: 1 name: log_store
+[6677] mblock-create-debug-R[1].start: 0x7ff00000, sz: 0xc0000 map: 0 name: SSPM-reserved
+[6677] mblock-create-debug-R[2].start: 0x7fef0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6677] mblock-create-debug-R[3].start: 0x70000000, sz: 0x3c00000 map: 0 name: teei-reserved
+[6677] mblock-create-debug-R[4].start: 0x6ffc0000, sz: 0x40000 map: 0 name: atf-log-reserved
+[6677] mblock-create-debug-R[5].start: 0x7fd60000, sz: 0x190000 map: 0 name: framebuffer
+[6677] mblock-create-debug-R[6].start: 0x77ff0000, sz: 0x10000 map: 0 name: SPM-reserved
+[6677] mblock-create-debug-R[7].start: 0x80000000, sz: 0x100000 map: 0 name: ccci
+[6677] mblock-create-debug-R[8].start: 0xb0000000, sz: 0x10000000 map: 1 name: ccci
+[6677] mblock-create-debug-R[9].start: 0x7e000000, sz: 0x1600000 map: 0 name: ccci
+[6677] mblock_sanity_check:PASS
+[6678] DTS node:pstore-reserved-memory@54410000 reserved start: 0x54410000 size: 0xe0000
+[6678] reserved_memory_conflict_check:PASS
+[6678] DTS node:ram_console-reserved-memory@54400000 reserved start: 0x54400000 size: 0x10000
+[6678] reserved_memory_conflict_check:PASS
+[6678] DTS node:minirdump-reserved-memory@544f0000 reserved start: 0x544f0000 size: 0x10000
+[6678] reserved_memory_conflict_check:PASS
+[6678] DTS node:atf-reserved-memory@44610000 reserved start: 0x54600000 size: 0x40000
+[6678] reserved_memory_conflict_check:PASS
+[6679] mblock_reserved_append: add_subnode name=mblock-1-log_store start:0x7ffc0000 size:0x40000
+[6680] mblock-reserved-memory is appended (0x7ffc0000, 0x40000)
+[6680] mblock_reserved_append: add_subnode name=mblock-2-SSPM-reserved start:0x7ff00000 size:0xc0000
+[6682] mblock-reserved-memory is appended (0x7ff00000, 0xc0000)
+[6682] mblock_reserved_append: add_subnode name=mblock-3-SPM-reserved start:0x7fef0000 size:0x10000
+[6684] mblock-reserved-memory is appended (0x7fef0000, 0x10000)
+[6685] mblock_reserved_append: add_subnode name=mblock-4-teei-reserved start:0x70000000 size:0x3c00000
+[6687] mblock-reserved-memory is appended (0x70000000, 0x3c00000)
+[6687] mblock_reserved_append: add_subnode name=mblock-5-atf-log-reserved start:0x6ffc0000 size:0x40000
+[6689] mblock-reserved-memory is appended (0x6ffc0000, 0x40000)
+[6689] mblock_reserved_append: add_subnode name=mblock-6-framebuffer start:0x7fd60000 size:0x190000
+[6691] mblock-reserved-memory is appended (0x7fd60000, 0x190000)
+[6691] mblock_reserved_append: add_subnode name=mblock-7-SPM-reserved start:0x77ff0000 size:0x10000
+[6693] mblock-reserved-memory is appended (0x77ff0000, 0x10000)
+[6694] mblock_reserved_append: add_subnode name=mblock-8-ccci start:0x80000000 size:0x100000
+[6696] mblock-reserved-memory is appended (0x80000000, 0x100000)
+[6696] mblock_reserved_append: add_subnode name=mblock-9-ccci start:0xb0000000 size:0x10000000
+[6697] mblock-reserved-memory is appended (0xb0000000, 0x10000000)
+[6697] mblock_reserved_append: add_subnode name=mblock-10-ccci start:0x7e000000 size:0x1600000
+[6700] mblock-reserved-memory is appended (0x7e000000, 0x1600000)
+[6706] booting linux @ 0x40080000, ramdisk @ 0x55000000 (333484)
+[6706] [LEDS]LK: leds_deinit: LEDS off 
+[6706] [LEDS]LK: red level is 0 
+[6706] [LEDS]LK: green level is 0 
+[6706] [LEDS]LK: blue level is 0 
+[6706] [DEVAPC] sec_post_init
+[6707] [DEVAPC] platform_sec_post_init - SMC call to ATF from LK
+[6712] DRAM Rank :2
+[6712] DRAM Rank[0] Start = 0x40000000, Size = 0x2ffc0000
+[6713] DRAM Rank[1] Start = 0x73c00000, Size = 0xc2f0000
+[6714] mblock_magic:0x99999999 mblock_version:0x2
+[6714] mblock[0].start: 0x40000000, size: 0x80000
+[6715] mblock[1].start: 0x40080000, size: 0x14000000
+[6715] mblock[2].start: 0x54080000, size: 0x2380000
+[6716] mblock[3].start: 0x56400000, size: 0x500000
+[6717] mblock[4].start: 0x56900000, size: 0x196c0000
+[6717] mblock[5].start: 0x73c00000, size: 0x43f0000
+[6718] mblock[6].start: 0x78000000, size: 0x6000000
+[6718] mblock[7].start: 0x7f600000, size: 0x760000
+[6719] mblock[8].start: 0x80100000, size: 0x2ff00000
+[6719] mblock[9].start: 0xc0000000, size: 0x80000000
+[6720] mblock[0].start: 0x7ffc0000, size: 0x40000 map:1 name:log_store
+[6721] mblock[1].start: 0x7ff00000, size: 0xc0000 map:0 name:SSPM-reserved
+[6722] mblock[2].start: 0x7fef0000, size: 0x10000 map:0 name:SPM-reserved
+[6722] mblock[3].start: 0x70000000, size: 0x3c00000 map:0 name:teei-reserved
+[6723] mblock[4].start: 0x6ffc0000, size: 0x40000 map:0 name:atf-log-reserved
+[6724] mblock[5].start: 0x7fd60000, size: 0x190000 map:0 name:framebuffer
+[6725] mblock[6].start: 0x77ff0000, size: 0x10000 map:0 name:SPM-reserved
+[6726] mblock[7].start: 0x80000000, size: 0x100000 map:0 name:ccci
+[6726] mblock[8].start: 0xb0000000, size: 0x10000000 map:1 name:ccci
+[6727] mblock[9].start: 0x7e000000, size: 0x1600000 map:0 name:ccci
+[6729] [cmdline clear] clear str size=37
+[6730] g_cmdline size: 760
+[6731] cmdline: console=tty0 console=ttyMT0,921600n1 vmalloc=496M slub_max_order=0 slub_debug=OFZPU androidboot.hardware=mt6763 maxcpus=8 firmw
+[6732]        : are_class.path=/vendor/firmware loop.max_part=7 has_battery_removed=0 androidboot.verifiedbootstate=orange skip_initramfs rootw
+[6733]        : ait ro init=/init root=PARTUUID=9c1520f3-c2c5-4b89-8242-fe4c61208a9e androidboot.veritymode=enforcing bootopt=64S3,32N2,64N2 bu
+[6735]        : ildvariant=user veritykeyid=id:7e4333f9bba00adfe0ede979e28ed1920492b40f androidboot.atm=disabled androidboot.meta_log_disable=0
+[6736]        :  androidboot.dtbo_idx=0 printk.disable_uart=1 bootprof.pl_t=5060 bootprof.lk_t=6653 bootprof.logo_t=541 boot_reason=4 androidbo
+[6737]        : ot.serialno=xxxxxxxxxxxxxxxx androidboot.bootreason=watchdog gpt=1 usb2jtag_mode=0 mrdump_ddrsv=yes mrdump_cb=0x11e000,0x2000
+[6739] lk boot time = 6653 ms
+[6739] lk boot mode = 0
+[6739] lk boot reason = wdt_by_pass_pwk
+[6740] lk finished --> jump to linux kernel 64Bit
+
+[6741] 
+[LK]jump to K64 0x40080000

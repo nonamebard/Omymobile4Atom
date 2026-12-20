@@ -1,0 +1,193 @@
+
+
+[    0.000000] arch_timer: cp15 timer(s) running at 13.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x2ff89eacb, max_idle_ns: 440795202429 ns
+[    0.000001] sched_clock: 56 bits at 13MHz, resolution 76ns, wraps every 4398046511101ns
+[    0.014664] Console: colour dummy device 80x25
+[    0.026767] printk: console [tty0] enabled
+[    0.040102] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.053440] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.066788] ... MAX_LOCK_DEPTH:          48
+[    0.080138] ... MAX_LOCKDEP_KEYS:        8192
+[    0.093487] ... CLASSHASH_SIZE:          4096
+[    0.106837] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.120187] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.133536] ... CHAINHASH_SIZE:          32768
+[    0.146885]  memory used by lock dependency info: 6877 kB
+[    0.160235]  memory used for stack traces: 4224 kB
+[    0.173585]  per task-struct memory footprint: 2688 bytes
+[    0.187506] Calibrating delay loop (skipped), value calculated using timer frequency.. 26.00 BogoMIPS (lpj=13000)
+[    0.200290] pid_max: default: 32768 minimum: 301
+[    0.215386] LSM: Security Framework initializing
+[    0.228511] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.240360] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.268118] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.282539] rcu: Hierarchical SRCU implementation.
+[    0.285569] rcu: 	Max phase no-delay instances is 400.
+[    0.309416] smp: Bringing up secondary CPUs ...
+[    0.312270] smp: Brought up 1 node, 1 CPU
+[    0.325617] SMP: Total of 1 processors activated.
+[    0.338970] CPU features: detected: 32-bit EL0 Support
+[    0.352318] CPU features: detected: CRC32 instructions
+[    0.366014] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.379019] CPU: All CPU(s) started at EL2
+[    0.392363] alternatives: applying system-wide alternatives
+[    0.415955] devtmpfs: initialized
+[    0.479907] Registered cp15_barrier emulation handler
+[    0.482857] Registered setend emulation handler
+[    0.500862] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.509449] futex hash table entries: 2048 (order: 6, 262144 bytes, linear)
+[    0.528045] pinctrl core: initialized pinctrl subsystem
+===== ATOM MAINLI
+
+U
+
+[    0.542117] regulator-dummy: no parameters, enabled
+[    0.559915] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.576651] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.581513] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.595903] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.608438] audit: initializing netlink subsys (disabled)
+[    0.623105] ramoops: using module parameters
+[    0.634317] audit: type=2000 audit(0.185:1): state=initialized audit_enabled=0 res=1
+[    0.683587] printk: console [ramoops-1] enabled
+[    0.689348] pstore: Registered ramoops as persistent store backend
+[    0.699836] ramoops: using 0xe0000@0x54410000, ecc: 0
+[    0.723195] thermal_sys: Registered thermal governor 'step_wise'
+[    0.723246] thermal_sys: Registered thermal governor 'user_space'
+[    0.727303] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.741201] cpuidle: using governor ladder
+[    0.767544] cpuidle: using governor menu
+[    0.782677] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.794196] ASID allocator initialised with 32768 entries
+[    0.810023] Serial: AMBA PL011 UART driver
+[    0.824612] ramoops: already initialized
+[    0.834091] ramoops: probe of 54410000.pstore failed with error -22
+[    0.951005] clk_mt6763_infracfg_ao_probe: infra mfg debug: 050000f2
+[    1.137874] KASLR disabled on command line
+[    1.321457] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.324530] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.337877] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    1.351222] HugeTLB: 508 KiB vmemmap can be freed for a 32.0 MiB page
+[    1.364575] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.377922] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.391274] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    1.404620] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    1.481753] iommu: Default domain type: Translated 
+[    1.483882] iommu: DMA domain TLB invalidation policy: strict mode 
+[    1.505446] SCSI subsystem initialized
+[    1.512784] libata version 3.00 loaded.
+[    1.526616] usbcore: registered new interface driver usbfs
+[    1.537989] usbcore: registered new interface driver hub
+[    1.551309] usbcore: registered new device driver usb
+[    1.568988] pps_core: LinuxPPS API ver. 1 registered
+[    1.577325] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.590923] PTP clock support registered
+[    1.605229] EDAC MC: Ver: 3.0.0
+[    1.630575] FPGA manager framework
+[    1.646340] vgaarb: loaded
+[    1.651571] clocksource: Switched to clocksource arch_sys_counter
+[    1.681019] VFS: Disk quotas dquot_6.6.0
+[    1.688109] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.940829] NET: Registered PF_INET protocol family
+[    1.951020] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    1.985658] tcp_listen_portaddr_hash hash table entries: 2048 (order: 5, 163840 bytes, linear)
+[    1.990100] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.023002] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.031106] TCP bind hash table entries: 32768 (order: 10, 5242880 bytes, vmalloc hugepage)
+[    2.053020] TCP: Hash tables configured (established 32768 bind 32768)
+[    2.084360] UDP hash table entries: 2048 (order: 6, 393216 bytes, linear)
+[    2.094927] UDP-Lite hash table entries: 2048 (order: 6, 393216 bytes, linear)
+[    2.112050] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.121105] PCI: CLS 0 bytes, default 64
+[    2.132424] Unpacking initramfs...
+[    2.230741] Initialise system trusted keyrings
+[    2.245431] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    2.340987] Freeing initrd memory: 648K
+[    3.047946] Key type asymmetric registered
+[    3.050210] Asymmetric key parser 'x509' registered
+[    3.082469] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    3.085773] io scheduler mq-deadline registered
+[    3.099003] io scheduler kyber registered
+[    3.172454] phy phy-11f40000.phy.0: Looking up phy-supply from device tree
+[    3.175869] phy phy-11f40000.phy.0: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40800 failed
+[    3.211356] phy phy-11f40000.phy.1: Looking up phy-supply from device tree
+[    3.214630] phy phy-11f40000.phy.1: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40900 failed
+[    3.250759] phy phy-11f40000.phy.2: Looking up phy-supply from device tree
+[    3.253882] phy phy-11f40000.phy.2: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40a00 failed
+[    3.288765] phy phy-11f40000.phy.3: Looking up phy-supply from device tree
+[    3.291881] phy phy-11f40000.phy.3: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40b00 failed
+[    3.351070] simple-framebuffer 7fd60000.framebuffer: framebuffer at 0x7fd60000, 0x190000 bytes
+[    3.355207] simple-framebuffer 7fd60000.framebuffer: format=a8r8g8b8, mode=240x432x32, linelength=1024
+[    3.404264] Console: switching to colour frame buffer device 30x27
+[    3.413419] simple-framebuffer 7fd60000.framebuffer: fb0: simplefb registered!
+[    3.562911] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    3.655897] 11002000.serial: ttyS0 at MMIO 0x11002000 (irq = 227, base_baud = 1625000) is a ST16650V2
+[    3.737485] [drm] Initialized vgem 1.0.0 20120112 for vgem on minor 0
+[    3.775937] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    3.952026] loop: module loaded
+[    3.966344] megasas: 07.719.03.00-rc1
+[    3.988793] tun: Universal TUN/TAP device driver, 1.6
+[    3.995272] PPP generic driver version 2.4.2
+[    4.009473] PPP MPPE Compression module registered
+[    4.027038] usbcore: registered new interface driver cdc_acm
+[    4.032327] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    4.047257] usbcore: registered new interface driver uas
+[    4.059926] usbcore: registered new interface driver usb-storage
+[    4.074409] usbcore: registered new device driver onboard-usb-hub
+[    4.091980] usb_phy_generic usb_phy_generic.0.auto: supply vcc not found, using dummy regulator
+[    4.101966] usb_phy_generic usb_phy_generic.0.auto: dummy supplies not allowed for exclusive requests
+[    4.138795] i2c_dev: i2c /dev entries driver
+[    4.156875] mtk-wdt 10007000.watchdog: Watchdog enabled (timeout=31 sec, nowayout=0)
+[    4.171814] sdhci: Secure Digital Host Controller Interface driver
+[    4.176780] sdhci: Copyright(c) Pierre Ossman
+[    4.190961] sdhci-pltfm: SDHCI platform and OF driver helper
+
+
+
+
+[    4.208103] ledtrig-cpu: registered to indicate activity on CPUs
+[    4.228719] usbcore: registered new interface driver usbhid
+[    4.233615] usbhid: USB HID core driver
+[    4.259339] NET: Registered PF_PACKET protocol family
+[    4.265040] 9pnet: Installing 9P2000 support
+[    4.276836] Key type dns_resolver registered
+[    4.294075] Loading compiled-in X.509 certificates
+[    4.305817] pstore: Using crash dump compression: deflate
+[    4.322383] Key type encrypted registered
+[    4.803648] PM: genpd: Not disabling unused power domains
+[    4.812132] clk: Not disabling unused clocks
+[    4.829971] Freeing unused kernel memory: 4224K
+[    4.834436] Run /init as init process
+[    4.847203]   with arguments:
+[    4.860714]     /init
+[    4.873906]     nokaslr
+[    4.887317]   with environment:
+[    4.900601]     HOME=/
+[    4.913952]     TERM=linux
+[    4.927344]     vmalloc=496M
+[    4.940649]     has_battery_removed=1
+[    4.953999]     bootopt=64S3,32N2,64N2
+[    4.967396]     boot_reason=0
+[    4.980699]     usb2jtag_mode=0
+[    4.994048]     mrdump_ddrsv=yes
+[    5.007398]     mrdump_cb=0x11e000,0x2000
+[    5.337204] === Omamobile4Atom DEBUG initramfs starting ===
+[    5.355176] watchdog: feeding /dev/watchdog every 5s (pid=101)
+[    5.385574] fb0: FOUND! Writing bright white bar to top third of /dev/fb0
+[    5.682461] usb_gadget: bound g1 (acm.usb0) to UDC=musb-hdrc.1.auto
+[    5.715168] ttyGS0: FOUND, starting dump loop
+===== END INITIAL DUMP, STARTING HEARTBEAT =====
+ALIVE 372.04 365.88
+ALIVE 374.08 367.88
+ALIVE 376.12 369.87
+ALIVE 378.16 371.87
+ALIVE 380.20 373.86
+ALIVE 382.24 375.86
+ALIVE 384.28 377.85
+ALIVE 386.32 379.85
+ALIVE 388.36 381.84
+ALIVE 390.40 383.84
+ALIVE 392.44 385.83
+ALIVE 394.48 387.83
+ALIVE 396.52 389.82

@@ -1,0 +1,80 @@
+===== ATOM MAINLINE DEBUG DUMP =====
+
+UNAME: Linux (none) 6.1.0-rc5 #12 SMP Sun Dec 20 22:37:00 MSK 2026 aarch64 Linux
+
+CMDLINE: console=tty0 console=ttyMT0,921600n1 vmalloc=496M slub_max_order=0 slub_debug=OFZPU androidboot.hardware=mt6763 maxcpus=8 firmware_class.path=/vendor/firmware loop.max_part=7 has_battery_removed=1 androidboot.verifiedbootstate=orange root=/dev/ram androidboot.veritymode=enforcing bootopt=64S3,32N2,64N2 maxcpus=1 clk_ignore_unused pd_ignore_unused nokaslr loglevel=8 ignore_loglevel earlycon=atomdsi keep_bootcon console=tty0 ramoops.mem_address=0x54410000 ramoops.mem_size=0xe0000 ramoops.console_size=0x40000 ramoops.record_size=0x1000 ramoops.ftrace_size=0x1000 ramoops.pmsg_size=0x10000 ramoops.ecc=0 androidboot.meta_log_disable=0 androidboot.dtbo_idx=0 printk.disable_uart=0 bootprof.pl_t=5399 bootprof.lk_t=7005 bootprof.logo_t=958 boot_reason=0 androidboot.serialno=ATOMHZ0000033674 androidboot.bootreason=reboot gpt=1 usb2jtag_mode=0 mrdump_ddrsv=yes mrdump_cb=0x11e000,0x2000
+
+UPTIME: 5.65 0.63
+
+----- FREE -----
+
+              total        used        free      shared  buff/cache   available
+
+Mem:           3840          38        3783           0          19        3722
+
+Swap:             0           0           0
+
+----- DEVICES -----
+
+crw-------    1 0        0          29,   0 Jan  1 00:00 [1;35m/dev/fb0[m
+
+crw-------    1 0        0         243,   0 Jan  1 00:00 [1;35m/dev/ttyGS0[m
+
+crw-------    1 0        0          10, 130 Jan  1 00:00 [1;35m/dev/watchdog[m
+
+crw-------    1 0        0         247,   0 Jan  1 00:00 [1;35m/dev/watchdog0[m
+
+----- SYS UDC & GRAPHICS -----
+
+/sys/class/graphics/:
+
+total 0
+
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 [1;34m.[m
+
+drwxr-xr-x   68 0        0                0 Jan  1 00:00 [1;34m..[m
+
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 [1;36mfb0[m -> [1;34m../../devices/platform/7fd60000.framebuffer/graphics/fb0[m
+
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 [1;36mfbcon[m -> [1;34m../../devices/virtual/graphics/fbcon[m
+
+
+
+/sys/class/udc/:
+
+total 0
+
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 [1;34m.[m
+
+drwxr-xr-x   68 0        0                0 Jan  1 00:00 [1;34m..[m
+
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 [1;36mmusb-hdrc.1.auto[m -> [1;34m../../devices/platform/soc/11200000.usb/musb-hdrc.1.auto/udc/musb-hdrc.1.auto[m
+
+----- INIT LOG -----
+
+=== Omamobile4Atom DEBUG initramfs starting ===
+
+watchdog: feeding /dev/watchdog every 5s (pid=101)
+
+fb0: FOUND! Writing bright white bar to top third of /dev/fb0
+
+usb_gadget: bound g1 (acm.usb0) to UDC=musb-hdrc.1.auto
+
+ttyGS0: FOUND, starting dump loop
+
+----- DMESG -----
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+
+[    0.000000] Linux version 6.1.0-rc5 (imine@FujiSan) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #12 SMP Sun Dec 20 22:37:00 MSK 2026
+
+[    0.000000] Machine model: MT6763V/B
+
+[    0.000000] printk: debug: ignoring loglevel setting.
+
+[    0.000000] earlycon: atomdsi0 at I/O port 0x0 (options '')
+
+[    0.000000] printk: bootconsole [atomdsi0] enabled
+
+[    0.000000] printk: debug: skip boot console de-registration.
+

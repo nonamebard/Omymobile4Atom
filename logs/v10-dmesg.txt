@@ -1,0 +1,292 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.1.0-rc5 (imine@FujiSan) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #14 SMP Sun Dec 20 23:49:49 MSK 2026
+[    0.000000] Machine model: MT6763V/B
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] earlycon: atomdsi0 at I/O port 0x0 (options '')
+[    0.000000] printk: bootconsole [atomdsi0] enabled
+[    0.000000] printk: debug: skip boot console de-registration.
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] NUMA: No NUMA configuration found
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000013fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x13f7fc200-0x13f7fefff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000013fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000545fffff]
+[    0.000000]   node   0: [mem 0x0000000054600000-0x000000005463ffff]
+[    0.000000]   node   0: [mem 0x0000000054640000-0x000000006ffbffff]
+[    0.000000]   node   0: [mem 0x000000006ffc0000-0x0000000073bfffff]
+[    0.000000]   node   0: [mem 0x0000000073c00000-0x000000007fd5ffff]
+[    0.000000]   node   0: [mem 0x000000007fd60000-0x000000007ffbffff]
+[    0.000000]   node   0: [mem 0x000000007ffc0000-0x000000008fdfffff]
+[    0.000000]   node   0: [mem 0x000000008fe00000-0x000000008fffffff]
+[    0.000000]   node   0: [mem 0x0000000090000000-0x000000009ff7ffff]
+[    0.000000]   node   0: [mem 0x000000009ff80000-0x000000009fffffff]
+[    0.000000]   node   0: [mem 0x00000000a0000000-0x00000000bfdfffff]
+[    0.000000]   node   0: [mem 0x00000000bfe00000-0x00000000bfffffff]
+[    0.000000]   node   0: [mem 0x00000000c0000000-0x000000013fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000013fffffff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fe000000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] percpu: Embedded 492 pages/cpu s1977256 r8192 d29784 u2015232
+[    0.000000] pcpu-alloc: s1977256 r8192 d29784 u2015232 alloc=492*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1032192
+[    0.000000] Policy zone: Normal
+[    0.000000] Kernel command line: console=tty0 console=ttyMT0,921600n1 vmalloc=496M slub_max_order=0 slub_debug=OFZPU androidboot.hardware=mt6763 maxcpus=8 firmware_class.path=/vendor/firmware loop.max_part=7 has_battery_removed=1 androidboot.verifiedbootstate=orange root=/dev/ram androidboot.veritymode=enforcing bootopt=64S3,32N2,64N2 maxcpus=1 clk_ignore_unused pd_ignore_unused nokaslr loglevel=8 ignore_loglevel earlycon=atomdsi keep_bootcon console=tty0 ramoops.mem_address=0x54410000 ramoops.mem_size=0xe0000 ramoops.console_size=0x40000 ramoops.record_size=0x1000 ramoops.ftrace_size=0x1000 ramoops.pmsg_size=0x10000 ramoops.ecc=0 androidboot.meta_log_disable=0 androidboot.dtbo_idx=0 printk.disable_uart=0 bootprof.pl_t=5198 bootprof.lk_t=7002 bootprof.logo_t=959 boot_reason=1 androidboot.serialno=ATOMHZ0000033674 androidboot.bootreason=reboot gpt=1 usb2jtag_mode=0 mrdump_ddrsv=yes mrdump_cb=0x11e000,0x2000
+[    0.000000] Unknown kernel command line parameters "nokaslr vmalloc=496M has_battery_removed=1 bootopt=64S3,32N2,64N2 boot_reason=1 usb2jtag_mode=0 mrdump_ddrsv=yes mrdump_cb=0x11e000,0x2000", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] stackdepot hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fa000000-0x00000000fe000000] (64MB)
+[    0.000000] Memory: 3894776K/4194304K available (9280K kernel code, 2304K rwdata, 4036K rodata, 4224K init, 11777K bss, 266760K reserved, 32768K cma-reserved)
+[    0.000000] **********************************************************
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **                                                      **
+[    0.000000] ** This system shows unhashed kernel memory addresses   **
+[    0.000000] ** via the console, logs, and other interfaces. This    **
+[    0.000000] ** might reduce the security of your system.            **
+[    0.000000] **                                                      **
+[    0.000000] ** If you see this message and you are not debugging    **
+[    0.000000] ** the kernel, report this immediately to your system   **
+[    0.000000] ** administrator!                                       **
+[    0.000000] **                                                      **
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **********************************************************
+[    0.000000] SLUB: HWalign=64, Order=0-0, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] Running RCU self tests
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU lockdep checking is enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 640 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000000c100000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 13.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x2ff89eacb, max_idle_ns: 440795202429 ns
+[    0.000001] sched_clock: 56 bits at 13MHz, resolution 76ns, wraps every 4398046511101ns
+[    0.014691] Console: colour dummy device 80x25
+[    0.026766] printk: console [tty0] enabled
+[    0.040101] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.053440] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.066788] ... MAX_LOCK_DEPTH:          48
+[    0.080137] ... MAX_LOCKDEP_KEYS:        8192
+[    0.093487] ... CLASSHASH_SIZE:          4096
+[    0.106837] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.120186] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.133536] ... CHAINHASH_SIZE:          32768
+[    0.146885]  memory used by lock dependency info: 6877 kB
+[    0.160235]  memory used for stack traces: 4224 kB
+[    0.173585]  per task-struct memory footprint: 2688 bytes
+[    0.187501] Calibrating delay loop (skipped), value calculated using timer frequency.. 26.00 BogoMIPS (lpj=13000)
+[    0.200291] pid_max: default: 32768 minimum: 301
+[    0.215355] LSM: Security Framework initializing
+[    0.228480] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.240360] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.267926] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.282206] rcu: Hierarchical SRCU implementation.
+[    0.285294] rcu: 	Max phase no-delay instances is 400.
+[    0.309111] smp: Bringing up secondary CPUs ...
+[    0.311994] smp: Brought up 1 node, 1 CPU
+[    0.325339] SMP: Total of 1 processors activated.
+[    0.338693] CPU features: detected: 32-bit EL0 Support
+[    0.352040] CPU features: detected: CRC32 instructions
+[    0.365730] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.378741] CPU: All CPU(s) started at EL2
+[    0.392086] alternatives: applying system-wide alternatives
+[    0.415617] devtmpfs: initialized
+[    0.496638] Registered cp15_barrier emulation handler
+[    0.499577] Registered setend emulation handler
+[    0.517612] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.526175] futex hash table entries: 2048 (order: 6, 262144 bytes, linear)
+[    0.545092] pinctrl core: initialized pinctrl subsystem
+[    0.558764] regulator-dummy: no parameters, enabled
+[    0.576579] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.593254] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.598082] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.612464] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.625029] audit: initializing netlink subsys (disabled)
+[    0.639709] ramoops: using module parameters
+[    0.650903] audit: type=2000 audit(0.200:1): state=initialized audit_enabled=0 res=1
+[    0.699687] printk: console [ramoops-1] enabled
+[    0.705432] pstore: Registered ramoops as persistent store backend
+[    0.715861] ramoops: using 0xe0000@0x54410000, ecc: 0
+[    0.739104] thermal_sys: Registered thermal governor 'step_wise'
+[    0.739155] thermal_sys: Registered thermal governor 'user_space'
+[    0.743202] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.757056] cpuidle: using governor ladder
+[    0.783440] cpuidle: using governor menu
+[    0.798469] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.810093] ASID allocator initialised with 32768 entries
+[    0.825974] Serial: AMBA PL011 UART driver
+[    0.840507] ramoops: already initialized
+[    0.849989] ramoops: probe of 54410000.pstore failed with error -22
+[    0.971711] clk_mt6763_infracfg_ao_probe: infra mfg debug: 050000f2
+[    1.195721] KASLR disabled on command line
+[    1.382105] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.385234] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.398583] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    1.411929] HugeTLB: 508 KiB vmemmap can be freed for a 32.0 MiB page
+[    1.425281] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.438627] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.451980] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    1.465326] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    1.542955] vemc_3v3: 3300 mV, enabled
+[    1.547434] reg-fixed-voltage regulator-vemc: vemc_3v3 supplying 3300000uV
+[    1.560257] vio18_1v8: 1800 mV, enabled
+[    1.573926] reg-fixed-voltage regulator-vio18: vio18_1v8 supplying 1800000uV
+[    1.596784] ctp_vcc: 2800 mV, enabled
+[    1.601168] reg-fixed-voltage regulator-ctp-vcc: ctp_vcc supplying 2800000uV
+[    1.613927] iommu: Default domain type: Translated 
+[    1.625531] iommu: DMA domain TLB invalidation policy: strict mode 
+[    1.647117] SCSI subsystem initialized
+[    1.654358] libata version 3.00 loaded.
+[    1.668274] usbcore: registered new interface driver usbfs
+[    1.679771] usbcore: registered new interface driver hub
+[    1.692884] usbcore: registered new device driver usb
+[    1.710705] pps_core: LinuxPPS API ver. 1 registered
+[    1.718977] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.732668] PTP clock support registered
+[    1.747034] EDAC MC: Ver: 3.0.0
+[    1.772427] FPGA manager framework
+[    1.788082] vgaarb: loaded
+[    1.793405] clocksource: Switched to clocksource arch_sys_counter
+[    1.822705] VFS: Disk quotas dquot_6.6.0
+[    1.829930] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    2.081656] NET: Registered PF_INET protocol family
+[    2.091928] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    2.126476] tcp_listen_portaddr_hash hash table entries: 2048 (order: 5, 163840 bytes, linear)
+[    2.130917] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.163819] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.171972] TCP bind hash table entries: 32768 (order: 10, 5242880 bytes, vmalloc hugepage)
+[    2.193637] TCP: Hash tables configured (established 32768 bind 32768)
+[    2.225298] UDP hash table entries: 2048 (order: 6, 393216 bytes, linear)
+[    2.235833] UDP-Lite hash table entries: 2048 (order: 6, 393216 bytes, linear)
+[    2.252937] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.261894] PCI: CLS 0 bytes, default 64
+[    2.273207] Unpacking initramfs...
+[    2.371629] Initialise system trusted keyrings
+[    2.386214] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    2.510666] Freeing initrd memory: 648K
+[    3.196737] Key type asymmetric registered
+[    3.198990] Asymmetric key parser 'x509' registered
+[    3.230434] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    3.233635] io scheduler mq-deadline registered
+[    3.246878] io scheduler kyber registered
+[    3.321739] phy phy-11f40000.phy.0: Looking up phy-supply from device tree
+[    3.324884] phy phy-11f40000.phy.0: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40800 failed
+[    3.359203] phy phy-11f40000.phy.1: Looking up phy-supply from device tree
+[    3.362465] phy phy-11f40000.phy.1: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40900 failed
+[    3.398609] phy phy-11f40000.phy.2: Looking up phy-supply from device tree
+[    3.401727] phy phy-11f40000.phy.2: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40a00 failed
+[    3.437693] phy phy-11f40000.phy.3: Looking up phy-supply from device tree
+[    3.440808] phy phy-11f40000.phy.3: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40b00 failed
+[    3.501476] simple-framebuffer 7fd60000.framebuffer: framebuffer at 0x7fd60000, 0x190000 bytes
+[    3.505528] simple-framebuffer 7fd60000.framebuffer: format=a8r8g8b8, mode=240x432x32, linelength=1024
+[    3.554992] Console: switching to colour frame buffer device 30x27
+[    3.563233] simple-framebuffer 7fd60000.framebuffer: fb0: simplefb registered!
+[    3.715988] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    3.812518] 11002000.serial: ttyS0 at MMIO 0x11002000 (irq = 227, base_baud = 1625000) is a ST16650V2
+[    3.895720] [drm] Initialized vgem 1.0.0 20120112 for vgem on minor 0
+[    3.938903] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    4.109152] loop: module loaded
+[    4.123501] megasas: 07.719.03.00-rc1
+[    4.147497] tun: Universal TUN/TAP device driver, 1.6
+[    4.153951] PPP generic driver version 2.4.2
+[    4.168692] PPP MPPE Compression module registered
+[    4.186188] usbcore: registered new interface driver cdc_acm
+[    4.191159] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    4.206166] usbcore: registered new interface driver uas
+[    4.218713] usbcore: registered new interface driver usb-storage
+[    4.233517] usbcore: registered new device driver onboard-usb-hub
+[    4.250648] usb_phy_generic usb_phy_generic.0.auto: supply vcc not found, using dummy regulator
+[    4.261061] usb_phy_generic usb_phy_generic.0.auto: dummy supplies not allowed for exclusive requests
+[    4.300690] input: mt6779-keypad as /devices/platform/soc/10010000.keypad/input/input0
+[    4.316228] i2c_dev: i2c /dev entries driver
+[    4.322619] i2c-mt65xx 11007000.i2c: Looking up vbus-supply from device tree
+[    4.333050] i2c-mt65xx 11007000.i2c: Looking up vbus-supply property in node /soc/i2c@11007000 failed
+[    4.362582] edt_ft5x06 0-0038: Looking up vcc-supply from device tree
+[    4.374170] i2c-mt65xx 11014000.i2c: Looking up vbus-supply from device tree
+[    4.381062] i2c-mt65xx 11014000.i2c: Looking up vbus-supply property in node /soc/i2c@11014000 failed
+[    4.397715] edt_ft5x06 0-0038: Looking up iovcc-supply from device tree
+[    4.419982] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply from device tree
+[    4.425055] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply property in node /soc/i2c@1100f000 failed
+[    4.458853] mtk-wdt 10007000.watchdog: Watchdog enabled (timeout=31 sec, nowayout=0)
+[    4.474602] sdhci: Secure Digital Host Controller Interface driver
+[    4.479563] sdhci: Copyright(c) Pierre Ossman
+[    4.497889] sdhci-pltfm: SDHCI platform and OF driver helper
+[    4.520023] mtk-msdc 11230000.mmc: Looking up vmmc-supply from device tree
+[    4.526199] ledtrig-cpu: registered to indicate activity on CPUs
+[    4.541270] mtk-msdc 11230000.mmc: Looking up vqmmc-supply from device tree
+[    4.575136] usbcore: registered new interface driver usbhid
+[    4.580144] usbhid: USB HID core driver
+[    4.612770] NET: Registered PF_PACKET protocol family
+[    4.618634] 9pnet: Installing 9P2000 support
+[    4.631910] Key type dns_resolver registered
+[    4.648691] Loading compiled-in X.509 certificates
+[    4.659617] pstore: Using crash dump compression: deflate
+[    4.676314] Key type encrypted registered
+[    4.735130] input: generic ft5x06 (79) as /devices/platform/soc/11007000.i2c/i2c-0/0-0038/input/input1
+[    4.810851] mmc0: new HS200 MMC card at address 0001
+[    4.836792] mmcblk0: mmc0:0001 DH6DMB 58.2 GiB 
+[    4.926087]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33
+[    5.104080] mmcblk0boot0: mmc0:0001 DH6DMB 4.00 MiB 
+[    5.180163] mmcblk0boot1: mmc0:0001 DH6DMB 4.00 MiB 
+[    5.246887] mmcblk0rpmb: mmc0:0001 DH6DMB 4.00 MiB, chardev (242:0)
+[    5.450795] PM: genpd: Not disabling unused power domains
+[    5.460170] clk: Not disabling unused clocks
+[    5.476941] Freeing unused kernel memory: 4224K
+[    5.481657] Run /init as init process
+[    5.494408]   with arguments:
+[    5.507688]     /init
+[    5.521038]     nokaslr
+[    5.534439]   with environment:
+[    5.547737]     HOME=/
+[    5.561087]     TERM=linux
+[    5.574436]     vmalloc=496M
+[    5.587786]     has_battery_removed=1
+[    5.601135]     bootopt=64S3,32N2,64N2
+[    5.614485]     boot_reason=1
+[    5.627834]     usb2jtag_mode=0
+[    5.641282]     mrdump_ddrsv=yes
+[    5.654535]     mrdump_cb=0x11e000,0x2000
+[    6.022142] === Atom Mainline v6 Shell initramfs starting ===
+[    6.039726] watchdog: feeding /dev/watchdog every 5s (pid=107)
+[    6.209654] using random self ethernet address
+[    6.213319] using random host ethernet address
+[    6.339509] usb0: HOST MAC 02:00:00:aa:bb:02
+[    6.343119] usb0: MAC 02:00:00:aa:bb:01
+[    6.360943] usb_gadget: bound g1 (acm.usb0 + ecm.usb0) to musb-hdrc.1.auto
+[    6.452154] net: usb0 UP at 172.16.42.1/24
+[    6.466965] net: nc shell listener started on tcp/2323
+[    7.673417] === HW INVENTORY (/tmp/hw-probe.txt) ===
+[    7.791739] CPU/MEM: 1 CPU | 3840M total 3761M free
+[    7.804098] eMMC:  /dev/mmcblk0 /dev/mmcblk0boot0 /dev/mmcblk0boot1 /dev/mmcblk0p1 /dev/mmcblk0p10 /dev/mmcblk0p11 /dev/mmcblk0p12 /dev/mmcblk0p13 /dev/mmcblk0p14 /dev/mmcblk0p15 /dev/mmcblk0p16 /dev/mmcblk0p17 /dev/mmcblk0p18 /dev/mmcblk0p19 /dev/mmcblk0p2 /dev/mmcblk0p20 /dev/mmcblk0p21 /dev/mmcblk0p22 /dev/mmcblk0p23 /dev/mmcblk0p24 /dev/mmcblk0p25 /dev/mmcblk0p26 /dev/mmcblk0p27 /dev/mmcblk0p28 /dev/mmcblk0p29 /dev/mmcblk0p3 /dev/mmcblk0p30 /dev/mmcblk0p31 /dev/mmcblk0p32 /dev/mmcblk0p33 /dev/mmcblk0p4 /dev/mmcblk0p5 /dev/mmcblk0p6 /dev/mmcblk0p7 /dev/mmcblk0p8 /dev/mmcblk0p9 /dev/mmcblk0rpmb 
+[    7.878322] I2C:   /dev/i2c-0 /dev/i2c-1 /dev/i2c-2 
+[    7.888476] INPUT: /dev/input/event0 /dev/input/event1 
+[    7.902098] FB:    /dev/fb0  | PWR: none
+[    7.913320] NET:   lo usb0  (usb0=172.16.42.1/24)
+[    7.928697] SHELL READY ON ttyGS0 + 172.16.42.1/24
+[    7.960263] ttyGS0: READY - spawning interactive root shell

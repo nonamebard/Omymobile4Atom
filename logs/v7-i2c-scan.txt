@@ -1,0 +1,25 @@
+=== I2C_SCAN_START ===
+bus 0 (/dev/i2c-0): 0x2f(0x38)
+bus 1 (/dev/i2c-1): 0x2c(0x00) 0x34(0x00) 0x50(0x00) 0x57(0x00) 0x60(0x00) 0x69(0xbb)
+bus 2 (/dev/i2c-2): 0x34(0x05) 0x4e(0xcf)
+=== I2C_SCAN_END ===
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 .
+drwxr-xr-x    4 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-0 -> ../../../devices/platform/soc/11007000.i2c/i2c-0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-1 -> ../../../devices/platform/soc/11014000.i2c/i2c-1
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-2 -> ../../../devices/platform/soc/1100f000.i2c/i2c-2
+[    0.542155] pinctrl core: initialized pinctrl subsystem
+[    4.276767] i2c_dev: i2c /dev entries driver
+[    4.283217] i2c-mt65xx 11007000.i2c: Looking up vbus-supply from device tree
+[    4.293638] i2c-mt65xx 11007000.i2c: Looking up vbus-supply property in node /soc/i2c@11007000 failed
+[    4.316139] i2c-mt65xx 11014000.i2c: Looking up vbus-supply from device tree
+[    4.321218] i2c-mt65xx 11014000.i2c: Looking up vbus-supply property in node /soc/i2c@11014000 failed
+[    4.342521] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply from device tree
+[    4.347915] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply property in node /soc/i2c@1100f000 failed
+[    4.434183] mt6763-pinctrl 10005000.pin-controller: Invalid pull argument
+[    4.442408] mt6763-pinctrl 10005000.pin-controller: pin_config_group_set op failed for group 123
+[    4.455753] mtk-msdc 11230000.mmc: Error applying setting, reverse things back
+[    7.380869] eMMC:  none
+[    7.391774] I2C:   /dev/i2c-0 /dev/i2c-1 /dev/i2c-2 
+=== DONE_MARKER ===

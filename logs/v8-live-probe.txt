@@ -1,0 +1,118 @@
+Linux (none) 6.1.0-rc5 #13 SMP Sun Dec 20 23:38:25 MSK 2026 aarch64 Linux
+ 00:00:47 up 0 min,  0 users,  load average: 0.08, 0.02, 0.00
+              total        used        free      shared  buff/cache   available
+Mem:           3840          39        3781           0          20        3720
+Swap:             0           0           0
+major minor  #blocks  name
+
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 .
+dr-xr-xr-x   12 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop0 -> ../devices/virtual/block/loop0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop1 -> ../devices/virtual/block/loop1
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop2 -> ../devices/virtual/block/loop2
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop3 -> ../devices/virtual/block/loop3
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop4 -> ../devices/virtual/block/loop4
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop5 -> ../devices/virtual/block/loop5
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop6 -> ../devices/virtual/block/loop6
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 loop7 -> ../devices/virtual/block/loop7
+=== /sys/bus/mmc/devices/* ===
+mmcblk0p*: 
+total 0
+drwxr-xr-x    2 0        0               80 Jan  1 00:00 .
+drwxr-xr-x    6 0        0             3000 Jan  1 00:00 ..
+crw-------    1 0        0          13,  64 Jan  1 00:00 event0
+crw-------    1 0        0          13,  65 Jan  1 00:00 event1
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="mt6779-keypad"
+P: Phys=
+S: Sysfs=/devices/platform/soc/10010000.keypad/input/input0
+U: Uniq=
+H: Handlers=kbd event0 
+B: PROP=0
+B: EV=13
+B: KEY=40000800 c000000000000 0
+B: MSC=10
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="generic ft5x06 (79)"
+P: Phys=
+S: Sysfs=/devices/platform/soc/11007000.i2c/i2c-0/0-0038/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=260800000000003
+
+total 0
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 .
+drwxr-xr-x    4 0        0                0 Jan  1 00:00 ..
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 0-0038 -> ../../../devices/platform/soc/11007000.i2c/i2c-0/0-0038
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-0 -> ../../../devices/platform/soc/11007000.i2c/i2c-0
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-1 -> ../../../devices/platform/soc/11014000.i2c/i2c-1
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 i2c-2 -> ../../../devices/platform/soc/1100f000.i2c/i2c-2
+regulator.0
+regulator.1
+regulator.2
+regulator.3
+total 0
+drwxr-xr-x    4 0        0                0 Jan  1 00:00 .
+drwxr-xr-x    5 0        0                0 Jan  1 00:00 ..
+-r--r--r--    1 0        0             4096 Jan  1 00:00 crc_errors
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 driver -> ../../../../../../bus/i2c/drivers/edt_ft5x06
+-r--r--r--    1 0        0             4096 Jan  1 00:00 fw_version
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 gain
+-r--r--r--    1 0        0             4096 Jan  1 00:00 header_errors
+drwxr-xr-x    3 0        0                0 Jan  1 00:00 input
+-r--r--r--    1 0        0             4096 Jan  1 00:00 modalias
+-r--r--r--    1 0        0             4096 Jan  1 00:00 model
+-r--r--r--    1 0        0             4096 Jan  1 00:00 name
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 of_node -> ../../../../../../firmware/devicetree/base/soc/i2c@11007000/touchscreen@38
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 offset
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 offset_x
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 offset_y
+drwxr-xr-x    2 0        0                0 Jan  1 00:00 power
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 report_rate
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 subsystem -> ../../../../../../bus/i2c
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 supplier:platform:10005000.pin-controller -> ../../../../../virtual/devlink/platform:10005000.pin-controller--i2c:0-0038
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 supplier:platform:regulator-ctp-vcc -> ../../../../../virtual/devlink/platform:regulator-ctp-vcc--i2c:0-0038
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 supplier:platform:regulator-vio18 -> ../../../../../virtual/devlink/platform:regulator-vio18--i2c:0-0038
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 supplier:regulator:regulator.2 -> ../../../../../virtual/devlink/regulator:regulator.2--i2c:0-0038
+lrwxrwxrwx    1 0        0                0 Jan  1 00:00 supplier:regulator:regulator.3 -> ../../../../../virtual/devlink/regulator:regulator.3--i2c:0-0038
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 threshold
+-rw-r--r--    1 0        0             4096 Jan  1 00:00 uevent
+../../../../../../bus/i2c/drivers/edt_ft5x06
+==DMESG==
+[    0.544914] pinctrl core: initialized pinctrl subsystem
+[    0.850047] ramoops: probe of 54410000.pstore failed with error -22
+[    1.589882] ctp_vcc: 2800 mV, enabled
+[    1.594270] reg-fixed-voltage regulator-ctp-vcc: ctp_vcc supplying 2800000uV
+[    3.317242] phy phy-11f40000.phy.0: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40800 failed
+[    3.355734] phy phy-11f40000.phy.1: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40900 failed
+[    3.394066] phy phy-11f40000.phy.2: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40a00 failed
+[    3.433030] phy phy-11f40000.phy.3: Looking up phy-supply property in node /soc/phy@0x11F40000/usb-phy@11F40b00 failed
+[    4.310021] i2c_dev: i2c /dev entries driver
+[    4.316395] i2c-mt65xx 11007000.i2c: Looking up vbus-supply from device tree
+[    4.326848] i2c-mt65xx 11007000.i2c: Looking up vbus-supply property in node /soc/i2c@11007000 failed
+[    4.356254] edt_ft5x06 0-0038: Looking up vcc-supply from device tree
+[    4.368284] i2c-mt65xx 11014000.i2c: Looking up vbus-supply from device tree
+[    4.374816] i2c-mt65xx 11014000.i2c: Looking up vbus-supply property in node /soc/i2c@11014000 failed
+[    4.391318] edt_ft5x06 0-0038: Looking up iovcc-supply from device tree
+[    4.413946] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply from device tree
+[    4.419015] i2c-mt65xx 1100f000.i2c: Looking up vbus-supply property in node /soc/i2c@1100f000 failed
+[    4.510286] mtk-msdc 11230000.mmc: Looking up vmmc-supply from device tree
+[    4.520799] ledtrig-cpu: registered to indicate activity on CPUs
+[    4.531559] mtk-msdc 11230000.mmc: Looking up vqmmc-supply from device tree
+[    4.588151] mt6763-pinctrl 10005000.pin-controller: pin_config_group_set op failed for group 123
+[    4.594831] mtk-msdc 11230000.mmc: Error applying setting, reverse things back
+[    4.659293] mt6763-pinctrl 10005000.pin-controller: pin_config_group_set op failed for group 123
+[    4.666740] mtk-msdc 11230000.mmc: Error applying setting, reverse things back
+[    4.728542] mt6763-pinctrl 10005000.pin-controller: pin_config_group_set op failed for group 123
+[    4.735185] mtk-msdc 11230000.mmc: Error applying setting, reverse things back
+[    4.760596] input: generic ft5x06 (79) as /devices/platform/soc/11007000.i2c/i2c-0/0-0038/input/input1
+[    4.813259] mt6763-pinctrl 10005000.pin-controller: pin_config_group_set op failed for group 123
+[    4.819926] mtk-msdc 11230000.mmc: Error applying setting, reverse things back
+[    7.575363] eMMC:  none
+[    7.585944] I2C:   /dev/i2c-0 /dev/i2c-1 /dev/i2c-2 
+__END__

@@ -1,0 +1,444 @@
+diff --git i/arch/arm64/boot/dts/mediatek/Makefile w/arch/arm64/boot/dts/mediatek/Makefile
+index 1114c9608..93bcbc27a 100644
+--- i/arch/arm64/boot/dts/mediatek/Makefile
++++ w/arch/arm64/boot/dts/mediatek/Makefile
+@@ -3,6 +3,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763v-volla-yggdrasil.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763v-volla-yggdrasil-minimal-dtbo.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763-unihertz-atom.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
+diff --git i/arch/arm64/boot/dts/mediatek/mt6763.dtsi w/arch/arm64/boot/dts/mediatek/mt6763.dtsi
+index 621f51a02..34fc6d4fd 100644
+--- i/arch/arm64/boot/dts/mediatek/mt6763.dtsi
++++ w/arch/arm64/boot/dts/mediatek/mt6763.dtsi
+@@ -259,7 +259,7 @@ watchdog@10007000 {
+ 		};
+ 
+ 		apmixed: clock-controller@1000c000 {
+-			compatible = "mediatek,mt6763-apmixed";
++			compatible = "mediatek,mt6763-apmixedsys";
+ 			reg = <0 0x1000c000 0 0x1000>;
+ 			#clock-cells = <1>;
+ 		};
+@@ -353,5 +353,69 @@ uart1: serial@11003000 {
+ 			clock-names = "baud", "bus";
+ 			status = "disabled";
+ 		};
++
++		keypad: keypad@10010000 {
++			compatible = "mediatek,mt6763-keypad", "mediatek,mt6779-keypad";
++			reg = <0 0x10010000 0 0x1000>;
++			interrupts = <GIC_SPI 176 IRQ_TYPE_EDGE_FALLING>;
++			clocks = <&clk32k>;
++			clock-names = "kpd";
++			status = "disabled";
++		};
++
++		i2c0: i2c@11007000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x11007000 0 0x1000>,
++			      <0 0x11000100 0 0x80>;
++			interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C0_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>;
++			clock-names = "main", "dma";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		i2c1: i2c@11014000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x11014000 0 0x1000>,
++			      <0 0x11000380 0 0x80>;
++			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C1_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_I2C1_ARBITER_CG>;
++			clock-names = "main", "dma", "arb";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		i2c5: i2c@1100f000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x1100f000 0 0x1000>,
++			      <0 0x11000280 0 0x80>;
++			interrupts = <GIC_SPI 87 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C5_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>;
++			clock-names = "main", "dma";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		mmc0: mmc@11230000 {
++			compatible = "mediatek,mt6763-mmc", "mediatek,mt8183-mmc";
++			reg = <0 0x11230000 0 0x1000>,
++			      <0 0x11f50000 0 0x1000>;
++			interrupts = <GIC_SPI 79 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&topckgen CLK_TOP_MUX_MSDC50_0>,
++				 <&infracfg_ao CLK_INFRACFG_AO_MSDC0_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_MSDC0_SCK_CG>;
++			clock-names = "source", "hclk", "source_cg";
++			status = "disabled";
++		};
+ 	};
+ };
+diff --git i/arch/arm64/kernel/head.S w/arch/arm64/kernel/head.S
+index 2196aad7b..e8cf1df1f 100644
+--- i/arch/arm64/kernel/head.S
++++ w/arch/arm64/kernel/head.S
+@@ -86,6 +86,33 @@
+ 	 *  x28        create_idmap()                           callee preserved temp register
+ 	 */
+ SYM_CODE_START(primary_entry)
++	/* Early framebuffer bright-green beacon (0x7fd60000..0x7fef0000) + CMD_MODE trigger */
++	movz	x10, #0x7fd6, lsl #16
++	movz	x11, #0x7fef, lsl #16
++	movz	w12, #0xff00
++	movk	w12, #0xff00, lsl #16
++1:	str	w12, [x10], #4
++	cmp	x10, x11
++	b.lo	1b
++	dsb	sy
++	/* Trigger MT6763 DSI0 CMD_MODE frame transfer: MUTEX0_EN=1, DSI_CMDQ[0]=0x002c3909, DSI_CMDQ_SIZE=1, DSI_START=0->1 */
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x6020
++	mov	w12, #1
++	str	w12, [x10]
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x4000
++	movz	w13, #0x3909
++	movk	w13, #0x002c, lsl #16
++	str	w13, [x10, #0x200]
++	str	w12, [x10, #0x60]
++	dsb	sy
++	str	wzr, [x10, #0x0]
++	dsb	sy
++	str	w12, [x10, #0x0]
++	dsb	sy
++
+ 	bl	preserve_boot_args
+ 	bl	init_kernel_el			// w0=cpu_boot_mode
+ 	mov	x20, x0
+@@ -794,6 +821,32 @@ SYM_FUNC_END(__relocate_kernel)
+ #endif
+ 
+ SYM_FUNC_START_LOCAL(__primary_switch)
++	/* Stage 2: pre-__enable_mmu bright-yellow beacon (0xFFFFFF00) + CMD_MODE trigger */
++	/* Preserves x0 (sctlr_el1 from __cpu_setup) and x20..x28 */
++	movz	x10, #0x7fd6, lsl #16
++	movz	x11, #0x7fef, lsl #16
++	movz	w12, #0xff00
++	movk	w12, #0xffff, lsl #16
++2:	str	w12, [x10], #4
++	cmp	x10, x11
++	b.lo	2b
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x6020
++	mov	w12, #1
++	str	w12, [x10]
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x4000
++	movz	w13, #0x3909
++	movk	w13, #0x002c, lsl #16
++	str	w13, [x10, #0x200]
++	str	w12, [x10, #0x60]
++	dsb	sy
++	str	wzr, [x10, #0x0]
++	dsb	sy
++	str	w12, [x10, #0x0]
++	dsb	sy
+ 	adrp	x1, reserved_pg_dir
+ 	adrp	x2, init_idmap_pg_dir
+ 	bl	__enable_mmu
+diff --git i/certs/extract-cert.c w/certs/extract-cert.c
+index 8c1fb9a70..f0e74919e 100644
+--- i/certs/extract-cert.c
++++ w/certs/extract-cert.c
+@@ -21,7 +21,9 @@
+ #include <openssl/bio.h>
+ #include <openssl/pem.h>
+ #include <openssl/err.h>
++#if OPENSSL_VERSION_NUMBER < 0x30000000L
+ #include <openssl/engine.h>
++#endif
+ 
+ /*
+  * OpenSSL 3.0 deprecates the OpenSSL's ENGINE API.
+@@ -119,6 +121,7 @@ int main(int argc, char **argv)
+ 		fclose(f);
+ 		exit(0);
+ 	} else if (!strncmp(cert_src, "pkcs11:", 7)) {
++#if OPENSSL_VERSION_NUMBER < 0x30000000L
+ 		ENGINE *e;
+ 		struct {
+ 			const char *cert_id;
+@@ -141,6 +144,10 @@ int main(int argc, char **argv)
+ 		ENGINE_ctrl_cmd(e, "LOAD_CERT_CTRL", 0, &parms, NULL, 1);
+ 		ERR(!parms.cert, "Get X.509 from PKCS#11");
+ 		write_cert(parms.cert);
++#else
++		fprintf(stderr, "PKCS#11 not supported with OpenSSL 3.0\n");
++		exit(1);
++#endif
+ 	} else {
+ 		BIO *b;
+ 		X509 *x509;
+diff --git i/drivers/gpu/drm/tiny/simpledrm.c w/drivers/gpu/drm/tiny/simpledrm.c
+index 18489779f..bc94e995a 100644
+--- i/drivers/gpu/drm/tiny/simpledrm.c
++++ w/drivers/gpu/drm/tiny/simpledrm.c
+@@ -25,6 +25,9 @@
+ #include <drm/drm_probe_helper.h>
+ 
+ #define DRIVER_NAME	"simpledrm"
++
++extern void atom_dsi_flush(void);
++extern void atom_dsi_con_handoff(void);
+ #define DRIVER_DESC	"DRM driver for simple-framebuffer platform devices"
+ #define DRIVER_DATE	"20200625"
+ #define DRIVER_MAJOR	1
+@@ -502,6 +505,8 @@ static void simpledrm_primary_plane_helper_atomic_update(struct drm_plane *plane
+ 			    &damage);
+ 	}
+ 
++	atom_dsi_flush();
++
+ 	drm_dev_exit(idx);
+ out_drm_gem_fb_end_cpu_access:
+ 	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+@@ -519,6 +524,7 @@ static void simpledrm_primary_plane_helper_atomic_disable(struct drm_plane *plan
+ 
+ 	/* Clear screen to black if disabled */
+ 	memset_io(sdev->screen_base, 0, sdev->pitch * sdev->mode.vdisplay);
++	atom_dsi_flush();
+ 
+ 	drm_dev_exit(idx);
+ }
+@@ -846,6 +852,7 @@ static int simpledrm_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	atom_dsi_con_handoff();
+ 	drm_fbdev_generic_setup(dev, 0);
+ 
+ 	return 0;
+diff --git i/drivers/pinctrl/mediatek/pinctrl-mt6763.c w/drivers/pinctrl/mediatek/pinctrl-mt6763.c
+index 46ed23bd2..a9f784a52 100644
+--- i/drivers/pinctrl/mediatek/pinctrl-mt6763.c
++++ w/drivers/pinctrl/mediatek/pinctrl-mt6763.c
+@@ -562,46 +562,130 @@ static const struct mtk_pin_field_calc mt6763_pin_pullsel_range[] = {
+ 	MTK_PIN_INFO(151, 0x080, 12, 1, 4),
+ };
+ 
+-static const struct mtk_pin_field_calc mt6763_pin_pupdr1r0_range[] = {
+-	MTK_PIN_INFO(29, 0x0C0, 0, 3, 2),
+-	MTK_PIN_INFO(30, 0x0C0, 4, 3, 2),
+-	MTK_PIN_INFO(31, 0x0C0, 8, 3, 2),
+-	MTK_PIN_INFO(32, 0x0C0, 12, 3, 2),
+-	MTK_PIN_INFO(33, 0x0C0, 16, 3, 2),
+-	MTK_PIN_INFO(34, 0x0C0, 20, 3, 2),
+-	MTK_PIN_INFO(35, 0x0C0, 0, 3, 3),
+-	MTK_PIN_INFO(36, 0x0C0, 4, 3, 3),
+-	MTK_PIN_INFO(37, 0x0C0, 8, 3, 3),
+-	MTK_PIN_INFO(38, 0x0C0, 12, 3, 3),
+-	MTK_PIN_INFO(39, 0x0C0, 16, 3, 3),
+-	MTK_PIN_INFO(40, 0x0C0, 20, 3, 3),
+-	MTK_PIN_INFO(41, 0x0C0, 24, 3, 3),
+-	MTK_PIN_INFO(42, 0x0C0, 28, 3, 3),
+-	MTK_PIN_INFO(91, 0x0C0, 4, 3, 6),
+-	MTK_PIN_INFO(92, 0x0C0, 0, 3, 6),
+-	MTK_PIN_INFO(93, 0x0C0, 8, 3, 6),
+-	MTK_PIN_INFO(94, 0x0C0, 12, 3, 6),
+-	MTK_PIN_INFO(107, 0x0C0, 0, 3, 7),
+-	MTK_PIN_INFO(108, 0x0C0, 4, 3, 7),
+-	MTK_PIN_INFO(109, 0x0C0, 8, 3, 7),
+-	MTK_PIN_INFO(116, 0x0C0, 12, 3, 7),
+-	MTK_PIN_INFO(117, 0x0C0, 16, 3, 7),
+-	MTK_PIN_INFO(118, 0x0C0, 20, 3, 7),
+-	MTK_PIN_INFO(119, 0x0C0, 24, 3, 7),
+-	MTK_PIN_INFO(120, 0x0C0, 28, 3, 7),
+-	MTK_PIN_INFO(121, 0x0D0, 0, 3, 7),
+-	MTK_PIN_INFO(122, 0x0C0, 0, 3, 8),
+-	MTK_PIN_INFO(123, 0x0C0, 4, 3, 8),
+-	MTK_PIN_INFO(124, 0x0C0, 8, 3, 8),
+-	MTK_PIN_INFO(125, 0x0C0, 12, 3, 8),
+-	MTK_PIN_INFO(126, 0x0C0, 16, 3, 8),
+-	MTK_PIN_INFO(127, 0x0C0, 20, 3, 8),
+-	MTK_PIN_INFO(128, 0x0C0, 24, 3, 8),
+-	MTK_PIN_INFO(129, 0x0C0, 28, 3, 8),
+-	MTK_PIN_INFO(130, 0x0D0, 0, 3, 8),
+-	MTK_PIN_INFO(131, 0x0D0, 4, 3, 8),
+-	MTK_PIN_INFO(132, 0x0D0, 8, 3, 8),
+-	MTK_PIN_INFO(133, 0x0D0, 12, 3, 8),
++static const struct mtk_pin_field_calc mt6763_pin_r0_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 0, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 4, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 8, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 12, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 16, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 20, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 0, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 4, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 8, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 12, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 16, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 20, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 24, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 28, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 4, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 0, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 8, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 12, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 0, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 4, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 8, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 12, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 16, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 20, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 24, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 28, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 0, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 0, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 4, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 8, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 12, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 16, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 20, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 24, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 28, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 0, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 4, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 8, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 12, 1, 8),
++};
++
++static const struct mtk_pin_field_calc mt6763_pin_r1_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 1, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 5, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 9, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 13, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 17, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 21, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 1, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 5, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 9, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 13, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 17, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 21, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 25, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 29, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 5, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 1, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 9, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 13, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 1, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 5, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 9, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 13, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 17, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 21, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 25, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 29, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 1, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 1, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 5, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 9, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 13, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 17, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 21, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 25, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 29, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 1, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 5, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 9, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 13, 1, 8),
++};
++
++static const struct mtk_pin_field_calc mt6763_pin_pupd_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 2, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 6, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 10, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 14, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 18, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 22, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 2, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 6, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 10, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 14, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 18, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 22, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 26, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 30, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 6, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 2, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 10, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 14, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 2, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 6, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 10, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 14, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 18, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 22, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 26, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 30, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 2, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 2, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 6, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 10, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 14, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 18, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 22, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 26, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 30, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 2, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 6, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 10, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 14, 1, 8),
+ };
+ 
+ static const struct mtk_pin_field_calc mt6763_pin_mode_range[] = {
+@@ -1384,7 +1468,9 @@ static const struct mtk_pin_reg_calc mt6763_reg_cals[PINCTRL_PIN_REG_MAX] = {
+ 	[PINCTRL_PIN_REG_IES] = MTK_RANGE(mt6763_pin_ies_range),
+ 	[PINCTRL_PIN_REG_PULLEN] = MTK_RANGE(mt6763_pin_pullen_range),
+ 	[PINCTRL_PIN_REG_PULLSEL] = MTK_RANGE(mt6763_pin_pullsel_range),
+-	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt6763_pin_pupdr1r0_range),
++	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt6763_pin_pupd_range),
++	[PINCTRL_PIN_REG_R0] = MTK_RANGE(mt6763_pin_r0_range),
++	[PINCTRL_PIN_REG_R1] = MTK_RANGE(mt6763_pin_r1_range),
+ 	[PINCTRL_PIN_REG_MODE] = MTK_RANGE(mt6763_pin_mode_range),
+ 	[PINCTRL_PIN_REG_DO] = MTK_RANGE(mt6763_pin_do_range),
+ 	[PINCTRL_PIN_REG_DI] = MTK_RANGE(mt6763_pin_di_range),
+@@ -1420,8 +1506,8 @@ static const struct mtk_pin_soc mt6763_data = {
+ 	.bias_get = mtk_pinconf_bias_get_rev1,
+ 	.bias_set_combo = mtk_pinconf_bias_set_combo,
+ 	.bias_get_combo = mtk_pinconf_bias_get_combo,
+-	.drive_set = mtk_pinconf_drive_set_raw,
+-	.drive_get = mtk_pinconf_drive_get_raw,
++	.drive_set = mtk_pinconf_drive_set_rev1,
++	.drive_get = mtk_pinconf_drive_get_rev1,
+ 	.adv_pull_get = mtk_pinconf_adv_pull_get,
+ 	.adv_pull_set = mtk_pinconf_adv_pull_set,
+ };
+diff --git i/drivers/tty/serial/Makefile w/drivers/tty/serial/Makefile
+index 238a9557b..8e50483d5 100644
+--- i/drivers/tty/serial/Makefile
++++ w/drivers/tty/serial/Makefile
+@@ -93,3 +93,4 @@ obj-$(CONFIG_SERIAL_MCTRL_GPIO)	+= serial_mctrl_gpio.o
+ 
+ obj-$(CONFIG_SERIAL_KGDB_NMI) += kgdb_nmi.o
+ obj-$(CONFIG_KGDB_SERIAL_CONSOLE) += kgdboc.o
++obj-y += atom_dsi_con.o
