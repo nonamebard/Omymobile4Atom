@@ -39,3 +39,5 @@ Single-slot device, so Omamobile's "stock stays on slot A" model does not apply.
 this port: **never write `boot`/`system`/`preloader` during bring-up** — work RAM-only
 (`fastboot boot`) for as long as possible. Recovery net = SP Flash Tool (`Firmware Upgrade`)
 + official Unihertz stock ROM.
+
+See [PROGRESS.md](PROGRESS.md) for the latest bring-up status (v17-v20).

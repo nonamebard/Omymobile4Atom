@@ -1,0 +1,2400 @@
+diff --git c/arch/arm64/boot/dts/mediatek/Makefile w/arch/arm64/boot/dts/mediatek/Makefile
+index 1114c9608..93bcbc27a 100644
+--- c/arch/arm64/boot/dts/mediatek/Makefile
++++ w/arch/arm64/boot/dts/mediatek/Makefile
+@@ -3,6 +3,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763v-volla-yggdrasil.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763v-volla-yggdrasil-minimal-dtbo.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt6763-unihertz-atom.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
+diff --git c/arch/arm64/boot/dts/mediatek/mt6763-unihertz-atom.dts w/arch/arm64/boot/dts/mediatek/mt6763-unihertz-atom.dts
+new file mode 100644
+index 000000000..c5917341b
+--- /dev/null
++++ w/arch/arm64/boot/dts/mediatek/mt6763-unihertz-atom.dts
+@@ -0,0 +1,280 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/pinctrl/mediatek,mt6763-pinfunc.h>
++#include <dt-bindings/pinctrl/mt65xx.h>
++#include "mt6763v.dtsi"
++
++/ {
++	model = "Unihertz Atom";
++	compatible = "unihertz,atom", "mediatek,mt6763v", "mediatek,mt6763";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = &framebuffer0;
++		bootargs = "maxcpus=1 clk_ignore_unused console=tty0";
++	};
++
++	/* Required by the stock lk bootloader to merge its DTBO overlay. */
++	gpio@10005000 {
++		linux,phandle = <0xdead>;
++		phandle = <0xdead>;
++	};
++	__symbols__ {
++		gpio = "/gpio@10005000";
++	};
++
++	memory {
++		device_type = "memory";
++		/* Stock DTB placeholder; lk patches /memory dynamically at boot. */
++		reg = <0x0 0x40000000 0x0 0x1e605000>;
++	};
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		pstore@54410000 {
++			compatible = "ramoops";
++			reg = <0x0 0x54410000 0x0 0xe0000>;
++			record-size = <0x1000>;
++			console-size = <0x40000>;
++			ftrace-size = <0x1000>;
++			pmsg-size = <0x10000>;
++		};
++	};
++
++	framebuffer0: framebuffer@7fdd0000 {
++		compatible = "simple-framebuffer";
++		reg = <0x0 0x7fdd0000 0x0 0x66000>;
++		format = "a8r8g8b8";
++		width = <240>;
++		stride = <960>;
++		height = <432>;
++	};
++
++	/*
++	 * Placeholder fixed supplies for eMMC while MT6356 PMIC is not yet
++	 * enabled; lk leaves VEMC (3.3V) and VIO18 (1.8V) powered on at boot.
++	 */
++	vemc_3v3: regulator-vemc {
++		compatible = "regulator-fixed";
++		regulator-name = "vemc_3v3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vio18_1v8: regulator-vio18 {
++		compatible = "regulator-fixed";
++		regulator-name = "vio18_1v8";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	/* Touchscreen power enable (GPIO 79, active high from stock DTBO). */
++	ctp_vcc: regulator-ctp-vcc {
++		compatible = "regulator-fixed";
++		regulator-name = "ctp_vcc";
++		regulator-min-microvolt = <2800000>;
++		regulator-max-microvolt = <2800000>;
++		gpio = <&pio 79 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		startup-delay-us = <10000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&pio {
++	ctp_pins_default: ctp-default {
++		pins-eint {
++			pinmux = <MT6763_GPIO1__FUNC_GPIO1>;
++			input-enable;
++			bias-disable;
++		};
++
++		pins-rst-pwr {
++			pinmux = <MT6763_GPIO10__FUNC_GPIO10>,
++				 <MT6763_GPIO79__FUNC_GPIO79>;
++		};
++	};
++
++	mmc0_pins_default: mmc0-default {
++		pins-cmd-dat {
++			pinmux = <MT6763_GPIO123__FUNC_MSDC0_DAT0>,
++				 <MT6763_GPIO128__FUNC_MSDC0_DAT1>,
++				 <MT6763_GPIO125__FUNC_MSDC0_DAT2>,
++				 <MT6763_GPIO132__FUNC_MSDC0_DAT3>,
++				 <MT6763_GPIO126__FUNC_MSDC0_DAT4>,
++				 <MT6763_GPIO129__FUNC_MSDC0_DAT5>,
++				 <MT6763_GPIO127__FUNC_MSDC0_DAT6>,
++				 <MT6763_GPIO130__FUNC_MSDC0_DAT7>,
++				 <MT6763_GPIO122__FUNC_MSDC0_CMD>;
++			input-enable;
++			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
++		};
++
++		pins-clk {
++			pinmux = <MT6763_GPIO124__FUNC_MSDC0_CLK>;
++			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
++		};
++
++		pins-rst {
++			pinmux = <MT6763_GPIO133__FUNC_MSDC0_RSTB>;
++			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
++		};
++	};
++
++	mmc0_pins_uhs: mmc0-uhs {
++		pins-cmd-dat {
++			pinmux = <MT6763_GPIO123__FUNC_MSDC0_DAT0>,
++				 <MT6763_GPIO128__FUNC_MSDC0_DAT1>,
++				 <MT6763_GPIO125__FUNC_MSDC0_DAT2>,
++				 <MT6763_GPIO132__FUNC_MSDC0_DAT3>,
++				 <MT6763_GPIO126__FUNC_MSDC0_DAT4>,
++				 <MT6763_GPIO129__FUNC_MSDC0_DAT5>,
++				 <MT6763_GPIO127__FUNC_MSDC0_DAT6>,
++				 <MT6763_GPIO130__FUNC_MSDC0_DAT7>,
++				 <MT6763_GPIO122__FUNC_MSDC0_CMD>;
++			input-enable;
++			drive-strength = <MTK_DRIVE_10mA>;
++			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
++		};
++
++		pins-clk {
++			pinmux = <MT6763_GPIO124__FUNC_MSDC0_CLK>;
++			drive-strength = <MTK_DRIVE_10mA>;
++			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
++		};
++
++		pins-ds {
++			pinmux = <MT6763_GPIO131__FUNC_MSDC0_DSL>;
++			drive-strength = <MTK_DRIVE_10mA>;
++			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
++		};
++
++		pins-rst {
++			pinmux = <MT6763_GPIO133__FUNC_MSDC0_RSTB>;
++			drive-strength = <MTK_DRIVE_10mA>;
++			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
++		};
++	};
++};
++
++&mmc0 {
++	status = "okay";
++	pinctrl-names = "default", "state_uhs";
++	pinctrl-0 = <&mmc0_pins_default>;
++	pinctrl-1 = <&mmc0_pins_uhs>;
++	bus-width = <8>;
++	max-frequency = <200000000>;
++	cap-mmc-highspeed;
++	mmc-ddr-1_8v;
++	mmc-hs200-1_8v;
++	cap-mmc-hw-reset;
++	no-sdio;
++	no-sd;
++	vmmc-supply = <&vemc_3v3>;
++	vqmmc-supply = <&vio18_1v8>;
++	assigned-clocks = <&topckgen CLK_TOP_MUX_MSDC50_0>;
++	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_CK>;
++	non-removable;
++};
++
++&i2c0 {
++	status = "okay";
++	clock-frequency = <100000>;
++
++	touchscreen@38 {
++		compatible = "edt,edt-ft5406";
++		reg = <0x38>;
++		interrupt-parent = <&pio>;
++		interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
++		reset-gpios = <&pio 10 GPIO_ACTIVE_LOW>;
++		vcc-supply = <&ctp_vcc>;
++		iovcc-supply = <&vio18_1v8>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&ctp_pins_default>;
++		touchscreen-size-x = <240>;
++		touchscreen-size-y = <432>;
++	};
++};
++
++&i2c1 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++&i2c5 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++&keypad {
++	status = "okay";
++	keypad,num-rows = <2>;
++	keypad,num-columns = <3>;
++	mediatek,debounce-us = <32000>;
++	linux,keymap = <
++		MATRIX_KEY(0x00, 0x01, KEY_VOLUMEDOWN)
++		MATRIX_KEY(0x00, 0x02, KEY_BACK)
++		MATRIX_KEY(0x01, 0x00, KEY_VOLUMEUP)
++		MATRIX_KEY(0x01, 0x02, KEY_MENU)
++	>;
++};
++
++&uart0 {
++	status = "okay";
++};
++
++&usb2 {
++	status = "okay";
++	dr_mode = "peripheral";
++};
++
++&usb2phy {
++	status = "okay";
++};
++
++&gpu {
++	status = "okay";
++};
++
++&dsi0 {
++	status = "okay";
++
++	panel: panel@0 {
++		compatible = "unihertz,atom-r63308";
++		reg = <0>;
++		reset-gpios = <&pio 45 GPIO_ACTIVE_LOW>;
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&dsi_out>;
++			};
++		};
++	};
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++			dsi_out: endpoint {
++				remote-endpoint = <&panel_in>;
++			};
++		};
++	};
++};
+diff --git c/arch/arm64/boot/dts/mediatek/mt6763.dtsi w/arch/arm64/boot/dts/mediatek/mt6763.dtsi
+index 621f51a02..ae4d5b97c 100644
+--- c/arch/arm64/boot/dts/mediatek/mt6763.dtsi
++++ w/arch/arm64/boot/dts/mediatek/mt6763.dtsi
+@@ -7,6 +7,8 @@
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/clock/mediatek,mt6763-clk.h>
+ #include <dt-bindings/phy/phy.h>
++#include <dt-bindings/power/mt6763-power.h>
++#include <dt-bindings/memory/mt8183-larb-port.h>
+ 
+ / {
+ 	compatible = "mediatek,mt6763";
+@@ -258,8 +260,65 @@ watchdog@10007000 {
+ 			reg = <0 0x10007000 0 0x100>;
+ 		};
+ 
++		scpsys: syscon@10006000 {
++			compatible = "mediatek,mt6763-scpsys", "syscon", "simple-mfd";
++			reg = <0 0x10006000 0 0x1000>;
++
++			spm: power-controller {
++				compatible = "mediatek,mt6763-power-controller";
++				#address-cells = <1>;
++				#size-cells = <0>;
++				#power-domain-cells = <1>;
++
++				power-domain@MT6763_POWER_DOMAIN_MFG_ASYNC {
++					reg = <MT6763_POWER_DOMAIN_MFG_ASYNC>;
++					#address-cells = <1>;
++					#size-cells = <0>;
++					#power-domain-cells = <1>;
++
++					power-domain@MT6763_POWER_DOMAIN_MFG {
++						reg = <MT6763_POWER_DOMAIN_MFG>;
++						clocks = <&topckgen CLK_TOP_MUX_MFG>;
++						clock-names = "mfg";
++						#address-cells = <1>;
++						#size-cells = <0>;
++						#power-domain-cells = <1>;
++
++						power-domain@MT6763_POWER_DOMAIN_MFG_CORE0 {
++							reg = <MT6763_POWER_DOMAIN_MFG_CORE0>;
++							#address-cells = <1>;
++							#size-cells = <0>;
++							#power-domain-cells = <1>;
++
++							power-domain@MT6763_POWER_DOMAIN_MFG_CORE1 {
++								reg = <MT6763_POWER_DOMAIN_MFG_CORE1>;
++								clocks = <&mfgcfg CLK_MFGCFG_BG3D>;
++								clock-names = "subsys-bg3d";
++								mediatek,infracfg = <&infracfg_ao>;
++								#power-domain-cells = <0>;
++							};
++						};
++					};
++				};
++
++				power-domain@MT6763_POWER_DOMAIN_DIS {
++					reg = <MT6763_POWER_DOMAIN_DIS>;
++					clocks = <&topckgen CLK_TOP_MUX_MM>;
++					clock-names = "mm";
++					mediatek,infracfg = <&infracfg_ao>;
++					#power-domain-cells = <0>;
++				};
++			};
++		};
++
++		mfgcfg: clock-controller@13000000 {
++			compatible = "mediatek,mt6763-mfgcfg", "syscon";
++			reg = <0 0x13000000 0 0x1000>;
++			#clock-cells = <1>;
++		};
++
+ 		apmixed: clock-controller@1000c000 {
+-			compatible = "mediatek,mt6763-apmixed";
++			compatible = "mediatek,mt6763-apmixedsys";
+ 			reg = <0 0x1000c000 0 0x1000>;
+ 			#clock-cells = <1>;
+ 		};
+@@ -353,5 +412,234 @@ uart1: serial@11003000 {
+ 			clock-names = "baud", "bus";
+ 			status = "disabled";
+ 		};
++
++		keypad: keypad@10010000 {
++			compatible = "mediatek,mt6763-keypad", "mediatek,mt6779-keypad";
++			reg = <0 0x10010000 0 0x1000>;
++			interrupts = <GIC_SPI 176 IRQ_TYPE_EDGE_FALLING>;
++			clocks = <&clk32k>;
++			clock-names = "kpd";
++			status = "disabled";
++		};
++
++		i2c0: i2c@11007000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x11007000 0 0x1000>,
++			      <0 0x11000100 0 0x80>;
++			interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C0_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>;
++			clock-names = "main", "dma";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		i2c1: i2c@11014000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x11014000 0 0x1000>,
++			      <0 0x11000380 0 0x80>;
++			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C1_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_I2C1_ARBITER_CG>;
++			clock-names = "main", "dma", "arb";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		i2c5: i2c@1100f000 {
++			compatible = "mediatek,mt6763-i2c", "mediatek,mt2712-i2c";
++			reg = <0 0x1100f000 0 0x1000>,
++			      <0 0x11000280 0 0x80>;
++			interrupts = <GIC_SPI 87 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&infracfg_ao CLK_INFRACFG_AO_I2C5_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_AP_DMA_CG>;
++			clock-names = "main", "dma";
++			clock-div = <5>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		/*
++		 * Mali-G71 MP2 (Bifrost). reg/interrupts from the stock Atom DT
++		 * (mali@13040000, JOB/MMU/GPU = SPI 260/259/258).
++		 * Left disabled: the MFG / MFG_ASYNC / MFG_CORE0/1 MTCMOS domains
++		 * are off on this port and there is no mt6763 power-domain driver,
++		 * so a panfrost probe would read an unpowered GPU and could hang
++		 * the bus.
++		 */
++		gpu: gpu@13040000 {
++			compatible = "mediatek,mt6763-mali", "arm,mali-bifrost";
++			reg = <0 0x13040000 0 0x4000>;
++			interrupts = <GIC_SPI 260 IRQ_TYPE_LEVEL_LOW>,
++				     <GIC_SPI 259 IRQ_TYPE_LEVEL_LOW>,
++				     <GIC_SPI 258 IRQ_TYPE_LEVEL_LOW>;
++			interrupt-names = "job", "mmu", "gpu";
++			clocks = <&topckgen CLK_TOP_MUX_MFG>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_MFG_CORE1>;
++			status = "disabled";
++		};
++
++		mmc0: mmc@11230000 {
++			compatible = "mediatek,mt6763-mmc", "mediatek,mt8183-mmc";
++			reg = <0 0x11230000 0 0x1000>,
++			      <0 0x11f50000 0 0x1000>;
++			interrupts = <GIC_SPI 79 IRQ_TYPE_LEVEL_LOW>;
++			clocks = <&topckgen CLK_TOP_MUX_MSDC50_0>,
++				 <&infracfg_ao CLK_INFRACFG_AO_MSDC0_CG>,
++				 <&infracfg_ao CLK_INFRACFG_AO_MSDC0_SCK_CG>;
++			clock-names = "source", "hclk", "source_cg";
++			status = "disabled";
++		};
++
++		iommu: iommu@10205000 {
++			compatible = "mediatek,mt6763-m4u";
++			reg = <0 0x10205000 0 0x1000>;
++			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_LOW>;
++			mediatek,larbs = <&larb0>;
++			#iommu-cells = <1>;
++		};
++
++		mipi_tx0: dsi-phy@11e50000 {
++			compatible = "mediatek,mt6763-mipi-tx";
++			reg = <0 0x11e50000 0 0x1000>;
++			clocks = <&clk26m>;
++			#clock-cells = <0>;
++			#phy-cells = <0>;
++			clock-output-names = "mipi_tx0_pll";
++		};
++
++		mmsys: syscon@14000000 {
++			compatible = "mediatek,mt6763-mmsys", "syscon";
++			reg = <0 0x14000000 0 0x1000>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++		};
++
++		ovl0: ovl@14008000 {
++			compatible = "mediatek,mt6763-disp-ovl",
++				     "mediatek,mt8183-disp-ovl";
++			reg = <0 0x14008000 0 0x1000>;
++			interrupts = <GIC_SPI 214 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_OVL0>;
++			iommus = <&iommu M4U_PORT_DISP_OVL0>;
++		};
++
++		ovl_2l0: ovl@14009000 {
++			compatible = "mediatek,mt6763-disp-ovl-2l",
++				     "mediatek,mt8183-disp-ovl-2l";
++			reg = <0 0x14009000 0 0x1000>;
++			interrupts = <GIC_SPI 215 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_OVL0_2L>;
++			iommus = <&iommu M4U_PORT_DISP_2L_OVL0_LARB0>;
++		};
++
++		rdma0: rdma@1400b000 {
++			compatible = "mediatek,mt6763-disp-rdma",
++				     "mediatek,mt8183-disp-rdma";
++			reg = <0 0x1400b000 0 0x1000>;
++			interrupts = <GIC_SPI 217 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_RDMA0>;
++			iommus = <&iommu M4U_PORT_DISP_RDMA0>;
++			mediatek,rdma-fifo-size = <5120>;
++		};
++
++		color0: color@1400e000 {
++			compatible = "mediatek,mt6763-disp-color",
++				     "mediatek,mt8183-disp-color",
++				     "mediatek,mt8173-disp-color";
++			reg = <0 0x1400e000 0 0x1000>;
++			interrupts = <GIC_SPI 220 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_COLOR0>;
++		};
++
++		ccorr0: ccorr@1400f000 {
++			compatible = "mediatek,mt6763-disp-ccorr",
++				     "mediatek,mt8183-disp-ccorr";
++			reg = <0 0x1400f000 0 0x1000>;
++			interrupts = <GIC_SPI 221 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_CCORR0>;
++		};
++
++		aal0: aal@14010000 {
++			compatible = "mediatek,mt6763-disp-aal",
++				     "mediatek,mt8183-disp-aal";
++			reg = <0 0x14010000 0 0x1000>;
++			interrupts = <GIC_SPI 222 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_AAL0>;
++		};
++
++		gamma0: gamma@14011000 {
++			compatible = "mediatek,mt6763-disp-gamma",
++				     "mediatek,mt8183-disp-gamma";
++			reg = <0 0x14011000 0 0x1000>;
++			interrupts = <GIC_SPI 223 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_GAMMA0>;
++		};
++
++		dither0: dither@14012000 {
++			compatible = "mediatek,mt6763-disp-dither",
++				     "mediatek,mt8183-disp-dither";
++			reg = <0 0x14012000 0 0x1000>;
++			interrupts = <GIC_SPI 224 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DISP_DITHER0>;
++		};
++
++		dsi0: dsi@14014000 {
++			compatible = "mediatek,mt6763-dsi";
++			reg = <0 0x14014000 0 0x1000>;
++			interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++			clocks = <&mmsys CLK_MMSYS_DSI0_MM_CK>,
++				 <&mmsys CLK_MMSYS_DSI0_IF_CK>,
++				 <&mipi_tx0>;
++			clock-names = "engine", "digital", "hs";
++			phys = <&mipi_tx0>;
++			phy-names = "dphy";
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		mutex: mutex@14016000 {
++			compatible = "mediatek,mt6763-disp-mutex";
++			reg = <0 0x14016000 0 0x1000>;
++			interrupts = <GIC_SPI 206 IRQ_TYPE_LEVEL_LOW>;
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++		};
++
++		larb0: larb@14017000 {
++			compatible = "mediatek,mt6763-smi-larb";
++			reg = <0 0x14017000 0 0x1000>;
++			mediatek,smi = <&smi_common>;
++			clocks = <&mmsys CLK_MMSYS_SMI_LARB0>,
++				 <&mmsys CLK_MMSYS_SMI_LARB0>;
++			clock-names = "apb", "smi";
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++		};
++
++		smi_common: smi@14019000 {
++			compatible = "mediatek,mt6763-smi-common";
++			reg = <0 0x14019000 0 0x1000>;
++			clocks = <&mmsys CLK_MMSYS_SMI_COMMON>,
++				 <&mmsys CLK_MMSYS_SMI_COMMON>,
++				 <&mmsys CLK_MMSYS_GALS_COMM0>,
++				 <&mmsys CLK_MMSYS_GALS_COMM1>;
++			clock-names = "apb", "smi", "gals0", "gals1";
++			power-domains = <&spm MT6763_POWER_DOMAIN_DIS>;
++		};
+ 	};
+ };
+diff --git c/arch/arm64/kernel/head.S w/arch/arm64/kernel/head.S
+index 2196aad7b..e8cf1df1f 100644
+--- c/arch/arm64/kernel/head.S
++++ w/arch/arm64/kernel/head.S
+@@ -86,6 +86,33 @@
+ 	 *  x28        create_idmap()                           callee preserved temp register
+ 	 */
+ SYM_CODE_START(primary_entry)
++	/* Early framebuffer bright-green beacon (0x7fd60000..0x7fef0000) + CMD_MODE trigger */
++	movz	x10, #0x7fd6, lsl #16
++	movz	x11, #0x7fef, lsl #16
++	movz	w12, #0xff00
++	movk	w12, #0xff00, lsl #16
++1:	str	w12, [x10], #4
++	cmp	x10, x11
++	b.lo	1b
++	dsb	sy
++	/* Trigger MT6763 DSI0 CMD_MODE frame transfer: MUTEX0_EN=1, DSI_CMDQ[0]=0x002c3909, DSI_CMDQ_SIZE=1, DSI_START=0->1 */
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x6020
++	mov	w12, #1
++	str	w12, [x10]
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x4000
++	movz	w13, #0x3909
++	movk	w13, #0x002c, lsl #16
++	str	w13, [x10, #0x200]
++	str	w12, [x10, #0x60]
++	dsb	sy
++	str	wzr, [x10, #0x0]
++	dsb	sy
++	str	w12, [x10, #0x0]
++	dsb	sy
++
+ 	bl	preserve_boot_args
+ 	bl	init_kernel_el			// w0=cpu_boot_mode
+ 	mov	x20, x0
+@@ -794,6 +821,32 @@ SYM_FUNC_END(__relocate_kernel)
+ #endif
+ 
+ SYM_FUNC_START_LOCAL(__primary_switch)
++	/* Stage 2: pre-__enable_mmu bright-yellow beacon (0xFFFFFF00) + CMD_MODE trigger */
++	/* Preserves x0 (sctlr_el1 from __cpu_setup) and x20..x28 */
++	movz	x10, #0x7fd6, lsl #16
++	movz	x11, #0x7fef, lsl #16
++	movz	w12, #0xff00
++	movk	w12, #0xffff, lsl #16
++2:	str	w12, [x10], #4
++	cmp	x10, x11
++	b.lo	2b
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x6020
++	mov	w12, #1
++	str	w12, [x10]
++	dsb	sy
++	movz	x10, #0x1401, lsl #16
++	movk	x10, #0x4000
++	movz	w13, #0x3909
++	movk	w13, #0x002c, lsl #16
++	str	w13, [x10, #0x200]
++	str	w12, [x10, #0x60]
++	dsb	sy
++	str	wzr, [x10, #0x0]
++	dsb	sy
++	str	w12, [x10, #0x0]
++	dsb	sy
+ 	adrp	x1, reserved_pg_dir
+ 	adrp	x2, init_idmap_pg_dir
+ 	bl	__enable_mmu
+diff --git c/certs/extract-cert.c w/certs/extract-cert.c
+index 8c1fb9a70..f0e74919e 100644
+--- c/certs/extract-cert.c
++++ w/certs/extract-cert.c
+@@ -21,7 +21,9 @@
+ #include <openssl/bio.h>
+ #include <openssl/pem.h>
+ #include <openssl/err.h>
++#if OPENSSL_VERSION_NUMBER < 0x30000000L
+ #include <openssl/engine.h>
++#endif
+ 
+ /*
+  * OpenSSL 3.0 deprecates the OpenSSL's ENGINE API.
+@@ -119,6 +121,7 @@ int main(int argc, char **argv)
+ 		fclose(f);
+ 		exit(0);
+ 	} else if (!strncmp(cert_src, "pkcs11:", 7)) {
++#if OPENSSL_VERSION_NUMBER < 0x30000000L
+ 		ENGINE *e;
+ 		struct {
+ 			const char *cert_id;
+@@ -141,6 +144,10 @@ int main(int argc, char **argv)
+ 		ENGINE_ctrl_cmd(e, "LOAD_CERT_CTRL", 0, &parms, NULL, 1);
+ 		ERR(!parms.cert, "Get X.509 from PKCS#11");
+ 		write_cert(parms.cert);
++#else
++		fprintf(stderr, "PKCS#11 not supported with OpenSSL 3.0\n");
++		exit(1);
++#endif
+ 	} else {
+ 		BIO *b;
+ 		X509 *x509;
+diff --git c/drivers/clk/mediatek/Makefile w/drivers/clk/mediatek/Makefile
+index 3b01c741b..584b90eb1 100644
+--- c/drivers/clk/mediatek/Makefile
++++ w/drivers/clk/mediatek/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_COMMON_CLK_MEDIATEK) += clk-mtk.o clk-pll.o clk-gate.o clk-apmixed.o clk-cpumux.o reset.o clk-mux.o
+ 
+-obj-$(CONFIG_COMMON_CLK_MT6763) += clk-mt6763.o
++obj-$(CONFIG_COMMON_CLK_MT6763) += clk-mt6763.o clk-mt6763-mm.o
+ obj-$(CONFIG_COMMON_CLK_MT6765) += clk-mt6765.o
+ obj-$(CONFIG_COMMON_CLK_MT6765_AUDIOSYS) += clk-mt6765-audio.o
+ obj-$(CONFIG_COMMON_CLK_MT6765_CAMSYS) += clk-mt6765-cam.o
+diff --git c/drivers/clk/mediatek/clk-mt6763-mm.c w/drivers/clk/mediatek/clk-mt6763-mm.c
+new file mode 100644
+index 000000000..0f11000ad
+--- /dev/null
++++ w/drivers/clk/mediatek/clk-mt6763-mm.c
+@@ -0,0 +1,99 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <linux/clk-provider.h>
++#include <linux/platform_device.h>
++
++#include "clk-mtk.h"
++#include "clk-gate.h"
++
++#include <dt-bindings/clock/mediatek,mt6763-clk.h>
++
++static const struct mtk_gate_regs mm0_cg_regs = {
++	.set_ofs = 0x104,
++	.clr_ofs = 0x108,
++	.sta_ofs = 0x100,
++};
++
++static const struct mtk_gate_regs mm1_cg_regs = {
++	.set_ofs = 0x114,
++	.clr_ofs = 0x118,
++	.sta_ofs = 0x110,
++};
++
++#define GATE_MM0(_id, _name, _parent, _shift) \
++	GATE_MTK(_id, _name, _parent, &mm0_cg_regs, _shift, \
++		 &mtk_clk_gate_ops_setclr)
++
++#define GATE_MM1(_id, _name, _parent, _shift) \
++	GATE_MTK(_id, _name, _parent, &mm1_cg_regs, _shift, \
++		 &mtk_clk_gate_ops_setclr)
++
++static const struct mtk_gate mm_clks[] = {
++	/* MM0 */
++	GATE_MM0(CLK_MMSYS_SMI_COMMON, "mm_smi_common", "mm_sel", 0),
++	GATE_MM0(CLK_MMSYS_SMI_LARB0, "mm_smi_larb0", "mm_sel", 1),
++	GATE_MM0(CLK_MMSYS_SMI_LARB1, "mm_smi_larb1", "mm_sel", 2),
++	GATE_MM0(CLK_MMSYS_GALS_COMM0, "mm_gals_comm0", "mm_sel", 3),
++	GATE_MM0(CLK_MMSYS_GALS_COMM1, "mm_gals_comm1", "mm_sel", 4),
++	GATE_MM0(CLK_MMSYS_GALS_VENC2MM, "mm_gals_venc2mm", "mm_sel", 5),
++	GATE_MM0(CLK_MMSYS_GALS_VDEC2MM, "mm_gals_vdec2mm", "mm_sel", 6),
++	GATE_MM0(CLK_MMSYS_GALS_IMG2MM, "mm_gals_img2mm", "mm_sel", 7),
++	GATE_MM0(CLK_MMSYS_GALS_CAM2MM, "mm_gals_cam2mm", "mm_sel", 8),
++	GATE_MM0(CLK_MMSYS_GALS_IPU2MM, "mm_gals_ipu2mm", "mm_sel", 9),
++	GATE_MM0(CLK_MMSYS_MDP_DL_TXCK, "mm_mdp_dl_txck", "mm_sel", 10),
++	GATE_MM0(CLK_MMSYS_IPU_DL_TXCK, "mm_ipu_dl_txck", "mm_sel", 11),
++	GATE_MM0(CLK_MMSYS_MDP_RDMA0, "mm_mdp_rdma0", "mm_sel", 12),
++	GATE_MM0(CLK_MMSYS_MDP_RDMA1, "mm_mdp_rdma1", "mm_sel", 13),
++	GATE_MM0(CLK_MMSYS_MDP_RSZ0, "mm_mdp_rsz0", "mm_sel", 14),
++	GATE_MM0(CLK_MMSYS_MDP_RSZ1, "mm_mdp_rsz1", "mm_sel", 15),
++	GATE_MM0(CLK_MMSYS_MDP_TDSHP, "mm_mdp_tdshp", "mm_sel", 16),
++	GATE_MM0(CLK_MMSYS_MDP_WROT0, "mm_mdp_wrot0", "mm_sel", 17),
++	GATE_MM0(CLK_MMSYS_MDP_WDMA, "mm_mdp_wdma", "mm_sel", 18),
++	GATE_MM0(CLK_MMSYS_FAKE_ENG, "mm_fake_eng", "mm_sel", 19),
++	GATE_MM0(CLK_MMSYS_DISP_OVL0, "mm_disp_ovl0", "mm_sel", 20),
++	GATE_MM0(CLK_MMSYS_DISP_OVL0_2L, "mm_disp_ovl0_2l", "mm_sel", 21),
++	GATE_MM0(CLK_MMSYS_DISP_OVL1_2L, "mm_disp_ovl1_2l", "mm_sel", 22),
++	GATE_MM0(CLK_MMSYS_DISP_RDMA0, "mm_disp_rdma0", "mm_sel", 23),
++	GATE_MM0(CLK_MMSYS_DISP_RDMA1, "mm_disp_rdma1", "mm_sel", 24),
++	GATE_MM0(CLK_MMSYS_DISP_WDMA0, "mm_disp_wdma0", "mm_sel", 25),
++	GATE_MM0(CLK_MMSYS_DISP_COLOR0, "mm_disp_color0", "mm_sel", 26),
++	GATE_MM0(CLK_MMSYS_DISP_CCORR0, "mm_disp_ccorr0", "mm_sel", 27),
++	GATE_MM0(CLK_MMSYS_DISP_AAL0, "mm_disp_aal0", "mm_sel", 28),
++	GATE_MM0(CLK_MMSYS_DISP_GAMMA0, "mm_disp_gamma0", "mm_sel", 29),
++	GATE_MM0(CLK_MMSYS_DISP_DITHER0, "mm_disp_dither0", "mm_sel", 30),
++	GATE_MM0(CLK_MMSYS_DISP_SPLIT, "mm_disp_split", "mm_sel", 31),
++	/* MM1 */
++	GATE_MM1(CLK_MMSYS_DSI0_MM_CK, "mm_dsi0_mm", "mm_sel", 0),
++	GATE_MM1(CLK_MMSYS_DSI0_IF_CK, "mm_dsi0_if", "mm_sel", 1),
++	GATE_MM1(CLK_MMSYS_DPI_MM_CK, "mm_dpi_mm", "mm_sel", 2),
++	GATE_MM1(CLK_MMSYS_DPI_IF_CK, "mm_dpi_if", "dpi0_sel", 3),
++	GATE_MM1(CLK_MMSYS_FAKE_ENG2, "mm_fake_eng2", "mm_sel", 4),
++	GATE_MM1(CLK_MMSYS_MDP_DL_RX_CK, "mm_mdp_dl_rx", "mm_sel", 5),
++	GATE_MM1(CLK_MMSYS_IPU_DL_RX_CK, "mm_ipu_dl_rx", "mm_sel", 6),
++	GATE_MM1(CLK_MMSYS_26M, "mm_26m", "f_f26m_ck", 7),
++	GATE_MM1(CLK_MMSYS_MMSYS_R2Y, "mm_mmsys_r2y", "mm_sel", 8),
++	GATE_MM1(CLK_MMSYS_DISP_RSZ, "mm_disp_rsz", "mm_sel", 9),
++};
++
++static int clk_mt6763_mm_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *node = dev->parent->of_node;
++	struct clk_hw_onecell_data *clk_data;
++
++	clk_data = mtk_alloc_clk_data(CLK_MMSYS_CONFIG_NR_CLK);
++	if (!clk_data)
++		return -ENOMEM;
++
++	mtk_clk_register_gates(node, mm_clks, ARRAY_SIZE(mm_clks), clk_data);
++
++	return of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
++}
++
++static struct platform_driver clk_mt6763_mm_drv = {
++	.probe = clk_mt6763_mm_probe,
++	.driver = {
++		.name = "clk-mt6763-mm",
++	},
++};
++
++builtin_platform_driver(clk_mt6763_mm_drv);
+diff --git c/drivers/clk/mediatek/clk-mt6763.c w/drivers/clk/mediatek/clk-mt6763.c
+index 7c7341a08..e11cb4d2b 100644
+--- c/drivers/clk/mediatek/clk-mt6763.c
++++ w/drivers/clk/mediatek/clk-mt6763.c
+@@ -1148,6 +1148,43 @@ static int __init clk_mt6763_infracfg_ao_probe(struct platform_device *pdev)
+ 	return r;
+ }
+ 
++static const struct mtk_gate_regs mfg_cg_regs = {
++	.set_ofs = 0x0004,
++	.clr_ofs = 0x0008,
++	.sta_ofs = 0x0000,
++};
++
++#define GATE_MFG(_id, _name, _parent, _shift) {			\
++		.id = _id,					\
++		.name = _name,					\
++		.parent_name = _parent,				\
++		.regs = &mfg_cg_regs,				\
++		.shift = _shift,				\
++		.ops = &mtk_clk_gate_ops_setclr,		\
++	}
++
++static const struct mtk_gate mfg_clks[] = {
++	GATE_MFG(CLK_MFGCFG_BG3D, "mfg_bg3d", "mfg_sel", 0),
++};
++
++static int __init clk_mt6763_mfg_probe(struct platform_device *pdev)
++{
++	struct clk_hw_onecell_data *clk_data;
++	struct device_node *node = pdev->dev.of_node;
++	int r;
++
++	clk_data = mtk_alloc_clk_data(CLK_MFGCFG_NR_CLK);
++	if (!clk_data)
++		return -ENOMEM;
++
++	r = mtk_clk_register_gates(node, mfg_clks,
++				   ARRAY_SIZE(mfg_clks), clk_data);
++	if (r)
++		return r;
++
++	return of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
++}
++
+ static const struct of_device_id of_match_clk_mt6763[] = {
+ 	{
+ 		.compatible = "mediatek,mt6763-apmixedsys",
+@@ -1158,6 +1195,9 @@ static const struct of_device_id of_match_clk_mt6763[] = {
+ 	}, {
+ 		.compatible = "mediatek,mt6763-infracfg_ao",
+ 		.data = clk_mt6763_infracfg_ao_probe,
++	}, {
++		.compatible = "mediatek,mt6763-mfgcfg",
++		.data = clk_mt6763_mfg_probe,
+ 	}, {
+ 		/* sentinel */
+ 	}
+diff --git c/drivers/gpu/drm/mediatek/mtk_drm_drv.c w/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 91f58db59..ee928f566 100644
+--- c/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ w/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -282,6 +282,18 @@ static const struct mtk_mmsys_match_data mt8173_mmsys_match_data = {
+ 	},
+ };
+ 
++static const struct mtk_mmsys_driver_data mt6763_mmsys_driver_data = {
++	.main_path = mt8183_mtk_ddp_main,
++	.main_len = ARRAY_SIZE(mt8183_mtk_ddp_main),
++};
++
++static const struct mtk_mmsys_match_data mt6763_mmsys_match_data = {
++	.num_drv_data = 1,
++	.drv_data = {
++		&mt6763_mmsys_driver_data,
++	},
++};
++
+ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
+ 	.main_path = mt8183_mtk_ddp_main,
+ 	.main_len = ARRAY_SIZE(mt8183_mtk_ddp_main),
+@@ -657,6 +669,8 @@ static const struct of_device_id mtk_drm_of_ids[] = {
+ 	  .data = &mt8167_mmsys_match_data},
+ 	{ .compatible = "mediatek,mt8173-mmsys",
+ 	  .data = &mt8173_mmsys_match_data},
++	{ .compatible = "mediatek,mt6763-mmsys",
++	  .data = &mt6763_mmsys_match_data},
+ 	{ .compatible = "mediatek,mt8183-mmsys",
+ 	  .data = &mt8183_mmsys_match_data},
+ 	{ .compatible = "mediatek,mt8186-mmsys",
+diff --git c/drivers/gpu/drm/mediatek/mtk_dsi.c w/drivers/gpu/drm/mediatek/mtk_dsi.c
+index 3b7d13028..5371aa02e 100644
+--- c/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ w/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -376,6 +376,9 @@ static void mtk_dsi_ps_control_vact(struct mtk_dsi *dsi)
+ 		break;
+ 	}
+ 
++	if (!(dsi->mode_flags & MIPI_DSI_MODE_VIDEO))
++		ps_bpp_mode |= (MIPI_DCS_WRITE_MEMORY_START << 24);
++
+ 	writel(vm->vactive, dsi->regs + DSI_VACT_NL);
+ 	writel(ps_bpp_mode, dsi->regs + DSI_PSCTRL);
+ 	writel(ps_wc, dsi->regs + DSI_HSTX_CKL_WC);
+@@ -409,6 +412,9 @@ static void mtk_dsi_rxtx_control(struct mtk_dsi *dsi)
+ 	if (!(dsi->mode_flags & MIPI_DSI_MODE_NO_EOT_PACKET))
+ 		tmp_reg |= DIS_EOT;
+ 
++	if (!(dsi->mode_flags & MIPI_DSI_MODE_VIDEO))
++		tmp_reg |= EXT_TE_EN;
++
+ 	writel(tmp_reg, dsi->regs + DSI_TXRX_CTRL);
+ }
+ 
+@@ -441,6 +447,8 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi)
+ 	}
+ 
+ 	tmp_reg += dsi->vm.hactive * dsi_tmp_buf_bpp & DSI_PS_WC;
++	if (!(dsi->mode_flags & MIPI_DSI_MODE_VIDEO))
++		tmp_reg |= (MIPI_DCS_WRITE_MEMORY_START << 24);
+ 	writel(tmp_reg, dsi->regs + DSI_PSCTRL);
+ }
+ 
+@@ -471,6 +479,11 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
+ 		writel(vm->vactive << 16 | vm->hactive,
+ 		       dsi->regs + DSI_SIZE_CON);
+ 
++	if (!(dsi->mode_flags & MIPI_DSI_MODE_VIDEO)) {
++		mtk_dsi_ps_control(dsi);
++		return;
++	}
++
+ 	horizontal_sync_active_byte = (vm->hsync_len * dsi_tmp_buf_bpp - 10);
+ 
+ 	if (dsi->mode_flags & MIPI_DSI_MODE_VIDEO_SYNC_PULSE)
+@@ -1212,6 +1225,8 @@ static const struct of_device_id mtk_dsi_of_match[] = {
+ 	  .data = &mt2701_dsi_driver_data },
+ 	{ .compatible = "mediatek,mt8173-dsi",
+ 	  .data = &mt8173_dsi_driver_data },
++	{ .compatible = "mediatek,mt6763-dsi",
++	  .data = &mt8183_dsi_driver_data },
+ 	{ .compatible = "mediatek,mt8183-dsi",
+ 	  .data = &mt8183_dsi_driver_data },
+ 	{ .compatible = "mediatek,mt8186-dsi",
+diff --git c/drivers/gpu/drm/panel/Kconfig w/drivers/gpu/drm/panel/Kconfig
+index a582ddd58..e7b03a408 100644
+--- c/drivers/gpu/drm/panel/Kconfig
++++ w/drivers/gpu/drm/panel/Kconfig
+@@ -717,4 +717,12 @@ config DRM_PANEL_XINPENG_XPP055C272
+ 	  Say Y here if you want to enable support for the Xinpeng
+ 	  XPP055C272 controller for 720x1280 LCD panels with MIPI/RGB/SPI
+ 	  system interfaces.
++config DRM_PANEL_UNIHERTZ_ATOM_R63308
++	tristate "Unihertz Atom R63308 240x432 MIPI-DSI panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	help
++	  Say Y or M here for the Unihertz Atom 240x432 command-mode MIPI-DSI
++	  panel (R63308_ZMK42).
++
+ endmenu
+diff --git c/drivers/gpu/drm/panel/Makefile w/drivers/gpu/drm/panel/Makefile
+index 34e717382..6203bbc77 100644
+--- c/drivers/gpu/drm/panel/Makefile
++++ w/drivers/gpu/drm/panel/Makefile
+@@ -72,4 +72,5 @@ obj-$(CONFIG_DRM_PANEL_TPO_TPG110) += panel-tpo-tpg110.o
+ obj-$(CONFIG_DRM_PANEL_TRULY_NT35597_WQXGA) += panel-truly-nt35597.o
+ obj-$(CONFIG_DRM_PANEL_VISIONOX_RM69299) += panel-visionox-rm69299.o
+ obj-$(CONFIG_DRM_PANEL_WIDECHIPS_WS2401) += panel-widechips-ws2401.o
++obj-$(CONFIG_DRM_PANEL_UNIHERTZ_ATOM_R63308) += panel-unihertz-atom-r63308.o
+ obj-$(CONFIG_DRM_PANEL_XINPENG_XPP055C272) += panel-xinpeng-xpp055c272.o
+diff --git c/drivers/gpu/drm/panel/panel-unihertz-atom-r63308.c w/drivers/gpu/drm/panel/panel-unihertz-atom-r63308.c
+new file mode 100644
+index 000000000..c9591b8e3
+--- /dev/null
++++ w/drivers/gpu/drm/panel/panel-unihertz-atom-r63308.c
+@@ -0,0 +1,180 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Unihertz Atom 240x432 MIPI-DSI command-mode panel (R63308_ZMK42).
++ * Hardware parameters verified against live MT6763 DSI0 & MIPI_TX0 registers.
++ */
++
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++
++#include <video/mipi_display.h>
++
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++
++struct atom_r63308_panel {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	struct gpio_desc *reset_gpio;
++	bool prepared;
++};
++
++static inline struct atom_r63308_panel *to_atom_panel(struct drm_panel *panel)
++{
++	return container_of(panel, struct atom_r63308_panel, panel);
++}
++
++static int atom_r63308_prepare(struct drm_panel *panel)
++{
++	struct atom_r63308_panel *ctx = to_atom_panel(panel);
++	struct mipi_dsi_device *dsi = ctx->dsi;
++	int ret;
++
++	if (ctx->prepared)
++		return 0;
++
++	if (ctx->reset_gpio) {
++		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++		usleep_range(4000, 6000);
++		gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++		msleep(10);
++	}
++
++	ret = mipi_dsi_dcs_exit_sleep_mode(dsi);
++	if (ret < 0)
++		dev_warn(&dsi->dev, "exit_sleep_mode failed: %d\n", ret);
++	msleep(120);
++
++	ret = mipi_dsi_dcs_set_display_on(dsi);
++	if (ret < 0)
++		dev_warn(&dsi->dev, "set_display_on failed: %d\n", ret);
++	msleep(20);
++
++	ctx->prepared = true;
++	return 0;
++}
++
++static int atom_r63308_unprepare(struct drm_panel *panel)
++{
++	struct atom_r63308_panel *ctx = to_atom_panel(panel);
++	struct mipi_dsi_device *dsi = ctx->dsi;
++
++	if (!ctx->prepared)
++		return 0;
++
++	mipi_dsi_dcs_set_display_off(dsi);
++	msleep(20);
++	mipi_dsi_dcs_enter_sleep_mode(dsi);
++	msleep(120);
++
++	ctx->prepared = false;
++	return 0;
++}
++
++static const struct drm_display_mode atom_r63308_mode = {
++	/* 280 * 444 * 60 = 7459 kHz; 8125 kHz * 16bpp / 1 lane = 130 Mbps (matches live MIPI_TX0 PLL) */
++	.clock = 8125,
++	.hdisplay = 240,
++	.hsync_start = 240 + 20,
++	.hsync_end = 240 + 20 + 10,
++	.htotal = 240 + 20 + 10 + 10,
++	.vdisplay = 432,
++	.vsync_start = 432 + 6,
++	.vsync_end = 432 + 6 + 2,
++	.vtotal = 432 + 6 + 2 + 4,
++	.width_mm = 30,
++	.height_mm = 54,
++};
++
++static int atom_r63308_get_modes(struct drm_panel *panel,
++				 struct drm_connector *connector)
++{
++	struct drm_display_mode *mode;
++
++	mode = drm_mode_duplicate(connector->dev, &atom_r63308_mode);
++	if (!mode)
++		return -ENOMEM;
++
++	drm_mode_set_name(mode);
++	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
++	connector->display_info.width_mm = mode->width_mm;
++	connector->display_info.height_mm = mode->height_mm;
++	drm_mode_probed_add(connector, mode);
++
++	return 1;
++}
++
++static const struct drm_panel_funcs atom_r63308_funcs = {
++	.prepare = atom_r63308_prepare,
++	.unprepare = atom_r63308_unprepare,
++	.get_modes = atom_r63308_get_modes,
++};
++
++static int atom_r63308_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct atom_r63308_panel *ctx;
++	int ret;
++
++	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
++	if (!ctx)
++		return -ENOMEM;
++
++	ctx->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(ctx->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
++				     "Failed to get reset-gpios\n");
++
++	ctx->dsi = dsi;
++	mipi_dsi_set_drvdata(dsi, ctx);
++
++	/* Verified live DSI0 registers: 1-lane CMD_MODE, RGB565, NON_CONTINUOUS, NO_EOT */
++	dsi->lanes = 1;
++	dsi->format = MIPI_DSI_FMT_RGB565;
++	dsi->mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS |
++			  MIPI_DSI_MODE_NO_EOT_PACKET |
++			  MIPI_DSI_MODE_LPM;
++
++	drm_panel_init(&ctx->panel, dev, &atom_r63308_funcs,
++		       DRM_MODE_CONNECTOR_DSI);
++
++	drm_panel_add(&ctx->panel);
++
++	ret = mipi_dsi_attach(dsi);
++	if (ret < 0) {
++		drm_panel_remove(&ctx->panel);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void atom_r63308_remove(struct mipi_dsi_device *dsi)
++{
++	struct atom_r63308_panel *ctx = mipi_dsi_get_drvdata(dsi);
++
++	mipi_dsi_detach(dsi);
++	drm_panel_remove(&ctx->panel);
++}
++
++static const struct of_device_id atom_r63308_of_match[] = {
++	{ .compatible = "unihertz,atom-r63308" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, atom_r63308_of_match);
++
++static struct mipi_dsi_driver atom_r63308_driver = {
++	.probe = atom_r63308_probe,
++	.remove = atom_r63308_remove,
++	.driver = {
++		.name = "panel-unihertz-atom-r63308",
++		.of_match_table = atom_r63308_of_match,
++	},
++};
++module_mipi_dsi_driver(atom_r63308_driver);
++
++MODULE_DESCRIPTION("Unihertz Atom R63308 240x432 MIPI-DSI panel driver");
++MODULE_LICENSE("GPL");
+diff --git c/drivers/gpu/drm/tiny/simpledrm.c w/drivers/gpu/drm/tiny/simpledrm.c
+index 18489779f..0181bab04 100644
+--- c/drivers/gpu/drm/tiny/simpledrm.c
++++ w/drivers/gpu/drm/tiny/simpledrm.c
+@@ -25,6 +25,9 @@
+ #include <drm/drm_probe_helper.h>
+ 
+ #define DRIVER_NAME	"simpledrm"
++
++extern void atom_dsi_flush(void);
++extern void atom_dsi_con_handoff(void);
+ #define DRIVER_DESC	"DRM driver for simple-framebuffer platform devices"
+ #define DRIVER_DATE	"20200625"
+ #define DRIVER_MAJOR	1
+@@ -502,6 +505,9 @@ static void simpledrm_primary_plane_helper_atomic_update(struct drm_plane *plane
+ 			    &damage);
+ 	}
+ 
++	atom_dsi_con_handoff();
++	atom_dsi_flush();
++
+ 	drm_dev_exit(idx);
+ out_drm_gem_fb_end_cpu_access:
+ 	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+@@ -519,6 +525,7 @@ static void simpledrm_primary_plane_helper_atomic_disable(struct drm_plane *plan
+ 
+ 	/* Clear screen to black if disabled */
+ 	memset_io(sdev->screen_base, 0, sdev->pitch * sdev->mode.vdisplay);
++	atom_dsi_flush();
+ 
+ 	drm_dev_exit(idx);
+ }
+@@ -846,7 +853,7 @@ static int simpledrm_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	drm_fbdev_generic_setup(dev, 0);
++	/* Keep atom_dsi_con live until userspace DRM atomic commit takes over */
+ 
+ 	return 0;
+ }
+diff --git c/drivers/i2c/busses/i2c-mt65xx.c w/drivers/i2c/busses/i2c-mt65xx.c
+index fc7bfd981..a917c152e 100644
+--- c/drivers/i2c/busses/i2c-mt65xx.c
++++ w/drivers/i2c/busses/i2c-mt65xx.c
+@@ -200,6 +200,45 @@ static const u16 mt_i2c_regs_v1[] = {
+ 	[OFFSET_SDA_TIMING] = 0x88,
+ };
+ 
++/*
++ * MT6763 uses the v1 register map (IO_CONFIG=0x40, HS=0x48, DCM_EN=0x54,
++ * TRANSFER_LEN_AUX=0x6c, CLOCK_DIV=0x70) plus OFFSET_LTIMING at 0x2c
++ * (verified directly from stock MT6763 kernel.Image).
++ */
++static const u16 mt_i2c_regs_mt6763[] = {
++	[OFFSET_DATA_PORT] = 0x0,
++	[OFFSET_SLAVE_ADDR] = 0x4,
++	[OFFSET_INTR_MASK] = 0x8,
++	[OFFSET_INTR_STAT] = 0xc,
++	[OFFSET_CONTROL] = 0x10,
++	[OFFSET_TRANSFER_LEN] = 0x14,
++	[OFFSET_TRANSAC_LEN] = 0x18,
++	[OFFSET_DELAY_LEN] = 0x1c,
++	[OFFSET_TIMING] = 0x20,
++	[OFFSET_START] = 0x24,
++	[OFFSET_EXT_CONF] = 0x28,
++	[OFFSET_LTIMING] = 0x2c,
++	[OFFSET_FIFO_STAT] = 0x30,
++	[OFFSET_FIFO_THRESH] = 0x34,
++	[OFFSET_FIFO_ADDR_CLR] = 0x38,
++	[OFFSET_IO_CONFIG] = 0x40,
++	[OFFSET_RSV_DEBUG] = 0x44,
++	[OFFSET_HS] = 0x48,
++	[OFFSET_SOFTRESET] = 0x50,
++	[OFFSET_DCM_EN] = 0x54,
++	[OFFSET_PATH_DIR] = 0x60,
++	[OFFSET_DEBUGSTAT] = 0x64,
++	[OFFSET_DEBUGCTRL] = 0x68,
++	[OFFSET_TRANSFER_LEN_AUX] = 0x6c,
++	[OFFSET_CLOCK_DIV] = 0x70,
++	[OFFSET_SCL_HIGH_LOW_RATIO] = 0x74,
++	[OFFSET_HS_SCL_HIGH_LOW_RATIO] = 0x78,
++	[OFFSET_SCL_MIS_COMP_POINT] = 0x7C,
++	[OFFSET_STA_STO_AC_TIMING] = 0x80,
++	[OFFSET_HS_STA_STO_AC_TIMING] = 0x84,
++	[OFFSET_SDA_TIMING] = 0x88,
++};
++
+ static const u16 mt_i2c_regs_v2[] = {
+ 	[OFFSET_DATA_PORT] = 0x0,
+ 	[OFFSET_SLAVE_ADDR] = 0x4,
+@@ -376,6 +415,19 @@ static const struct mtk_i2c_compatible mt2712_compat = {
+ 	.max_dma_support = 33,
+ };
+ 
++static const struct mtk_i2c_compatible mt6763_compat = {
++	.regs = mt_i2c_regs_mt6763,
++	.pmic_i2c = 0,
++	.dcm = 1,
++	.auto_restart = 1,
++	.aux_len_reg = 1,
++	.timing_adjust = 0,
++	.dma_sync = 1,
++	.ltiming_adjust = 1,
++	.apdma_sync = 0,
++	.max_dma_support = 33,
++};
++
+ static const struct mtk_i2c_compatible mt6577_compat = {
+ 	.quirks = &mt6577_i2c_quirks,
+ 	.regs = mt_i2c_regs_v1,
+@@ -499,6 +551,7 @@ static const struct mtk_i2c_compatible mt8192_compat = {
+ };
+ 
+ static const struct of_device_id mtk_i2c_of_match[] = {
++	{ .compatible = "mediatek,mt6763-i2c", .data = &mt6763_compat },
+ 	{ .compatible = "mediatek,mt2712-i2c", .data = &mt2712_compat },
+ 	{ .compatible = "mediatek,mt6577-i2c", .data = &mt6577_compat },
+ 	{ .compatible = "mediatek,mt6589-i2c", .data = &mt6589_compat },
+@@ -567,6 +620,12 @@ static void mtk_i2c_init_hw(struct mtk_i2c *i2c)
+ 	if (i2c->dev_comp->ltiming_adjust)
+ 		mtk_i2c_writew(i2c, i2c->ltiming_reg, OFFSET_LTIMING);
+ 
++	if (!i2c->dev_comp->timing_adjust && i2c->dev_comp->ltiming_adjust) {
++		u16 clk_div = (i2c->clk_src_div - 1) & 0xff;
++
++		mtk_i2c_writew(i2c, clk_div | (clk_div << 8), OFFSET_CLOCK_DIV);
++	}
++
+ 	if (i2c->speed_hz <= I2C_MAX_STANDARD_MODE_FREQ)
+ 		ext_conf_val = I2C_ST_START_CON;
+ 	else
+diff --git c/drivers/input/touchscreen/edt-ft5x06.c w/drivers/input/touchscreen/edt-ft5x06.c
+index 9ac137861..bce9d2f21 100644
+--- c/drivers/input/touchscreen/edt-ft5x06.c
++++ w/drivers/input/touchscreen/edt-ft5x06.c
+@@ -203,6 +203,8 @@ static irqreturn_t edt_ft5x06_ts_isr(int irq, void *dev_id)
+ 	int i, type, x, y, id;
+ 	int offset, tplen, datalen, crclen;
+ 	int error;
++	int td_status = -1;
++	bool report_points = true;
+ 
+ 	switch (tsdata->version) {
+ 	case EDT_M06:
+@@ -253,7 +255,19 @@ static irqreturn_t edt_ft5x06_ts_isr(int irq, void *dev_id)
+ 			goto out;
+ 	}
+ 
+-	for (i = 0; i < tsdata->max_support_points; i++) {
++	/*
++	 * Generic FT: rdbuf[2] is TD_STATUS, the number of active touch
++	 * points. When it is 0 (or implausible) there are no active
++	 * touches, so do not report any point and let
++	 * input_mt_sync_frame() release every slot below.
++	 */
++	if (tsdata->version == GENERIC_FT) {
++		td_status = rdbuf[2] & 0x0f;
++		if (td_status == 0 || td_status > tsdata->max_support_points)
++			report_points = false;
++	}
++
++	for (i = 0; report_points && i < tsdata->max_support_points; i++) {
+ 		u8 *buf = &rdbuf[i * tplen + offset];
+ 
+ 		type = buf[0] >> 6;
+@@ -273,6 +287,26 @@ static irqreturn_t edt_ft5x06_ts_isr(int irq, void *dev_id)
+ 
+ 		id = (buf[2] >> 4) & 0x0f;
+ 
++		/*
++		 * Generic FT: drop bogus points (invalid slot id or
++		 * out-of-range / all-ones 0xfff coordinates, as seen on
++		 * the Unihertz Atom ft5x06). Unreported slots are
++		 * released by input_mt_sync_frame() because
++		 * INPUT_MT_DROP_UNUSED is set.
++		 */
++		if (tsdata->version == GENERIC_FT) {
++			if (id >= tsdata->max_support_points)
++				continue;
++			if (type == TOUCH_EVENT_DOWN ||
++			    type == TOUCH_EVENT_ON) {
++				if (x >= 0xfff || y >= 0xfff)
++					continue;
++				if (x > tsdata->prop.max_x ||
++				    y > tsdata->prop.max_y)
++					continue;
++			}
++		}
++
+ 		input_mt_slot(tsdata->input, id);
+ 		if (input_mt_report_slot_state(tsdata->input, MT_TOOL_FINGER,
+ 					       type != TOUCH_EVENT_UP))
+@@ -280,7 +314,7 @@ static irqreturn_t edt_ft5x06_ts_isr(int irq, void *dev_id)
+ 					       x, y, true);
+ 	}
+ 
+-	input_mt_report_pointer_emulation(tsdata->input, true);
++	input_mt_sync_frame(tsdata->input);
+ 	input_sync(tsdata->input);
+ 
+ out:
+@@ -1306,7 +1340,7 @@ static int edt_ft5x06_ts_probe(struct i2c_client *client,
+ 	touchscreen_parse_properties(input, true, &tsdata->prop);
+ 
+ 	error = input_mt_init_slots(input, tsdata->max_support_points,
+-				INPUT_MT_DIRECT);
++				INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
+ 	if (error) {
+ 		dev_err(&client->dev, "Unable to init MT slots.\n");
+ 		return error;
+diff --git c/drivers/iommu/mtk_iommu.c w/drivers/iommu/mtk_iommu.c
+index 2ab2ecfe0..ae299a13f 100644
+--- c/drivers/iommu/mtk_iommu.c
++++ w/drivers/iommu/mtk_iommu.c
+@@ -1522,6 +1522,7 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
+ 	{ .compatible = "mediatek,mt6795-m4u", .data = &mt6795_data},
+ 	{ .compatible = "mediatek,mt8167-m4u", .data = &mt8167_data},
+ 	{ .compatible = "mediatek,mt8173-m4u", .data = &mt8173_data},
++	{ .compatible = "mediatek,mt6763-m4u", .data = &mt8183_data},
+ 	{ .compatible = "mediatek,mt8183-m4u", .data = &mt8183_data},
+ 	{ .compatible = "mediatek,mt8186-iommu-mm",    .data = &mt8186_data_mm}, /* mm: m4u */
+ 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
+diff --git c/drivers/memory/mtk-smi.c w/drivers/memory/mtk-smi.c
+index 5a9754442..8640edb81 100644
+--- c/drivers/memory/mtk-smi.c
++++ w/drivers/memory/mtk-smi.c
+@@ -443,6 +443,7 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
+ 	{.compatible = "mediatek,mt6795-smi-larb", .data = &mtk_smi_larb_mt8173},
+ 	{.compatible = "mediatek,mt8167-smi-larb", .data = &mtk_smi_larb_mt8167},
+ 	{.compatible = "mediatek,mt8173-smi-larb", .data = &mtk_smi_larb_mt8173},
++	{.compatible = "mediatek,mt6763-smi-larb", .data = &mtk_smi_larb_mt8183},
+ 	{.compatible = "mediatek,mt8183-smi-larb", .data = &mtk_smi_larb_mt8183},
+ 	{.compatible = "mediatek,mt8186-smi-larb", .data = &mtk_smi_larb_mt8186},
+ 	{.compatible = "mediatek,mt8188-smi-larb", .data = &mtk_smi_larb_mt8188},
+@@ -720,6 +721,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
+ 	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
+ 	{.compatible = "mediatek,mt8167-smi-common", .data = &mtk_smi_common_gen2},
+ 	{.compatible = "mediatek,mt8173-smi-common", .data = &mtk_smi_common_gen2},
++	{.compatible = "mediatek,mt6763-smi-common", .data = &mtk_smi_common_mt8183},
+ 	{.compatible = "mediatek,mt8183-smi-common", .data = &mtk_smi_common_mt8183},
+ 	{.compatible = "mediatek,mt8186-smi-common", .data = &mtk_smi_common_mt8186},
+ 	{.compatible = "mediatek,mt8188-smi-common-vdo", .data = &mtk_smi_common_mt8188_vdo},
+diff --git c/drivers/phy/mediatek/phy-mtk-mipi-dsi.c w/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
+index cf9c38638..acc84a30c 100644
+--- c/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
++++ w/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
+@@ -191,6 +191,8 @@ static const struct of_device_id mtk_mipi_tx_match[] = {
+ 	  .data = &mt2701_mipitx_data },
+ 	{ .compatible = "mediatek,mt8173-mipi-tx",
+ 	  .data = &mt8173_mipitx_data },
++	{ .compatible = "mediatek,mt6763-mipi-tx",
++	  .data = &mt8183_mipitx_data },
+ 	{ .compatible = "mediatek,mt8183-mipi-tx",
+ 	  .data = &mt8183_mipitx_data },
+ 	{ },
+diff --git c/drivers/pinctrl/mediatek/pinctrl-mt6763.c w/drivers/pinctrl/mediatek/pinctrl-mt6763.c
+index 46ed23bd2..a9f784a52 100644
+--- c/drivers/pinctrl/mediatek/pinctrl-mt6763.c
++++ w/drivers/pinctrl/mediatek/pinctrl-mt6763.c
+@@ -562,46 +562,130 @@ static const struct mtk_pin_field_calc mt6763_pin_pullsel_range[] = {
+ 	MTK_PIN_INFO(151, 0x080, 12, 1, 4),
+ };
+ 
+-static const struct mtk_pin_field_calc mt6763_pin_pupdr1r0_range[] = {
+-	MTK_PIN_INFO(29, 0x0C0, 0, 3, 2),
+-	MTK_PIN_INFO(30, 0x0C0, 4, 3, 2),
+-	MTK_PIN_INFO(31, 0x0C0, 8, 3, 2),
+-	MTK_PIN_INFO(32, 0x0C0, 12, 3, 2),
+-	MTK_PIN_INFO(33, 0x0C0, 16, 3, 2),
+-	MTK_PIN_INFO(34, 0x0C0, 20, 3, 2),
+-	MTK_PIN_INFO(35, 0x0C0, 0, 3, 3),
+-	MTK_PIN_INFO(36, 0x0C0, 4, 3, 3),
+-	MTK_PIN_INFO(37, 0x0C0, 8, 3, 3),
+-	MTK_PIN_INFO(38, 0x0C0, 12, 3, 3),
+-	MTK_PIN_INFO(39, 0x0C0, 16, 3, 3),
+-	MTK_PIN_INFO(40, 0x0C0, 20, 3, 3),
+-	MTK_PIN_INFO(41, 0x0C0, 24, 3, 3),
+-	MTK_PIN_INFO(42, 0x0C0, 28, 3, 3),
+-	MTK_PIN_INFO(91, 0x0C0, 4, 3, 6),
+-	MTK_PIN_INFO(92, 0x0C0, 0, 3, 6),
+-	MTK_PIN_INFO(93, 0x0C0, 8, 3, 6),
+-	MTK_PIN_INFO(94, 0x0C0, 12, 3, 6),
+-	MTK_PIN_INFO(107, 0x0C0, 0, 3, 7),
+-	MTK_PIN_INFO(108, 0x0C0, 4, 3, 7),
+-	MTK_PIN_INFO(109, 0x0C0, 8, 3, 7),
+-	MTK_PIN_INFO(116, 0x0C0, 12, 3, 7),
+-	MTK_PIN_INFO(117, 0x0C0, 16, 3, 7),
+-	MTK_PIN_INFO(118, 0x0C0, 20, 3, 7),
+-	MTK_PIN_INFO(119, 0x0C0, 24, 3, 7),
+-	MTK_PIN_INFO(120, 0x0C0, 28, 3, 7),
+-	MTK_PIN_INFO(121, 0x0D0, 0, 3, 7),
+-	MTK_PIN_INFO(122, 0x0C0, 0, 3, 8),
+-	MTK_PIN_INFO(123, 0x0C0, 4, 3, 8),
+-	MTK_PIN_INFO(124, 0x0C0, 8, 3, 8),
+-	MTK_PIN_INFO(125, 0x0C0, 12, 3, 8),
+-	MTK_PIN_INFO(126, 0x0C0, 16, 3, 8),
+-	MTK_PIN_INFO(127, 0x0C0, 20, 3, 8),
+-	MTK_PIN_INFO(128, 0x0C0, 24, 3, 8),
+-	MTK_PIN_INFO(129, 0x0C0, 28, 3, 8),
+-	MTK_PIN_INFO(130, 0x0D0, 0, 3, 8),
+-	MTK_PIN_INFO(131, 0x0D0, 4, 3, 8),
+-	MTK_PIN_INFO(132, 0x0D0, 8, 3, 8),
+-	MTK_PIN_INFO(133, 0x0D0, 12, 3, 8),
++static const struct mtk_pin_field_calc mt6763_pin_r0_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 0, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 4, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 8, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 12, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 16, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 20, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 0, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 4, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 8, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 12, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 16, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 20, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 24, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 28, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 4, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 0, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 8, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 12, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 0, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 4, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 8, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 12, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 16, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 20, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 24, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 28, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 0, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 0, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 4, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 8, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 12, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 16, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 20, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 24, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 28, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 0, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 4, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 8, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 12, 1, 8),
++};
++
++static const struct mtk_pin_field_calc mt6763_pin_r1_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 1, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 5, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 9, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 13, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 17, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 21, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 1, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 5, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 9, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 13, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 17, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 21, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 25, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 29, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 5, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 1, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 9, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 13, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 1, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 5, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 9, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 13, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 17, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 21, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 25, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 29, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 1, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 1, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 5, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 9, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 13, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 17, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 21, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 25, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 29, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 1, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 5, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 9, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 13, 1, 8),
++};
++
++static const struct mtk_pin_field_calc mt6763_pin_pupd_range[] = {
++	MTK_PIN_INFO(29, 0x0C0, 2, 1, 2),
++	MTK_PIN_INFO(30, 0x0C0, 6, 1, 2),
++	MTK_PIN_INFO(31, 0x0C0, 10, 1, 2),
++	MTK_PIN_INFO(32, 0x0C0, 14, 1, 2),
++	MTK_PIN_INFO(33, 0x0C0, 18, 1, 2),
++	MTK_PIN_INFO(34, 0x0C0, 22, 1, 2),
++	MTK_PIN_INFO(35, 0x0C0, 2, 1, 3),
++	MTK_PIN_INFO(36, 0x0C0, 6, 1, 3),
++	MTK_PIN_INFO(37, 0x0C0, 10, 1, 3),
++	MTK_PIN_INFO(38, 0x0C0, 14, 1, 3),
++	MTK_PIN_INFO(39, 0x0C0, 18, 1, 3),
++	MTK_PIN_INFO(40, 0x0C0, 22, 1, 3),
++	MTK_PIN_INFO(41, 0x0C0, 26, 1, 3),
++	MTK_PIN_INFO(42, 0x0C0, 30, 1, 3),
++	MTK_PIN_INFO(91, 0x0C0, 6, 1, 6),
++	MTK_PIN_INFO(92, 0x0C0, 2, 1, 6),
++	MTK_PIN_INFO(93, 0x0C0, 10, 1, 6),
++	MTK_PIN_INFO(94, 0x0C0, 14, 1, 6),
++	MTK_PIN_INFO(107, 0x0C0, 2, 1, 7),
++	MTK_PIN_INFO(108, 0x0C0, 6, 1, 7),
++	MTK_PIN_INFO(109, 0x0C0, 10, 1, 7),
++	MTK_PIN_INFO(116, 0x0C0, 14, 1, 7),
++	MTK_PIN_INFO(117, 0x0C0, 18, 1, 7),
++	MTK_PIN_INFO(118, 0x0C0, 22, 1, 7),
++	MTK_PIN_INFO(119, 0x0C0, 26, 1, 7),
++	MTK_PIN_INFO(120, 0x0C0, 30, 1, 7),
++	MTK_PIN_INFO(121, 0x0D0, 2, 1, 7),
++	MTK_PIN_INFO(122, 0x0C0, 2, 1, 8),
++	MTK_PIN_INFO(123, 0x0C0, 6, 1, 8),
++	MTK_PIN_INFO(124, 0x0C0, 10, 1, 8),
++	MTK_PIN_INFO(125, 0x0C0, 14, 1, 8),
++	MTK_PIN_INFO(126, 0x0C0, 18, 1, 8),
++	MTK_PIN_INFO(127, 0x0C0, 22, 1, 8),
++	MTK_PIN_INFO(128, 0x0C0, 26, 1, 8),
++	MTK_PIN_INFO(129, 0x0C0, 30, 1, 8),
++	MTK_PIN_INFO(130, 0x0D0, 2, 1, 8),
++	MTK_PIN_INFO(131, 0x0D0, 6, 1, 8),
++	MTK_PIN_INFO(132, 0x0D0, 10, 1, 8),
++	MTK_PIN_INFO(133, 0x0D0, 14, 1, 8),
+ };
+ 
+ static const struct mtk_pin_field_calc mt6763_pin_mode_range[] = {
+@@ -1384,7 +1468,9 @@ static const struct mtk_pin_reg_calc mt6763_reg_cals[PINCTRL_PIN_REG_MAX] = {
+ 	[PINCTRL_PIN_REG_IES] = MTK_RANGE(mt6763_pin_ies_range),
+ 	[PINCTRL_PIN_REG_PULLEN] = MTK_RANGE(mt6763_pin_pullen_range),
+ 	[PINCTRL_PIN_REG_PULLSEL] = MTK_RANGE(mt6763_pin_pullsel_range),
+-	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt6763_pin_pupdr1r0_range),
++	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt6763_pin_pupd_range),
++	[PINCTRL_PIN_REG_R0] = MTK_RANGE(mt6763_pin_r0_range),
++	[PINCTRL_PIN_REG_R1] = MTK_RANGE(mt6763_pin_r1_range),
+ 	[PINCTRL_PIN_REG_MODE] = MTK_RANGE(mt6763_pin_mode_range),
+ 	[PINCTRL_PIN_REG_DO] = MTK_RANGE(mt6763_pin_do_range),
+ 	[PINCTRL_PIN_REG_DI] = MTK_RANGE(mt6763_pin_di_range),
+@@ -1420,8 +1506,8 @@ static const struct mtk_pin_soc mt6763_data = {
+ 	.bias_get = mtk_pinconf_bias_get_rev1,
+ 	.bias_set_combo = mtk_pinconf_bias_set_combo,
+ 	.bias_get_combo = mtk_pinconf_bias_get_combo,
+-	.drive_set = mtk_pinconf_drive_set_raw,
+-	.drive_get = mtk_pinconf_drive_get_raw,
++	.drive_set = mtk_pinconf_drive_set_rev1,
++	.drive_get = mtk_pinconf_drive_get_rev1,
+ 	.adv_pull_get = mtk_pinconf_adv_pull_get,
+ 	.adv_pull_set = mtk_pinconf_adv_pull_set,
+ };
+diff --git c/drivers/soc/mediatek/Makefile w/drivers/soc/mediatek/Makefile
+index 0e9e703c9..32bec23a5 100644
+--- c/drivers/soc/mediatek/Makefile
++++ w/drivers/soc/mediatek/Makefile
+@@ -4,7 +4,7 @@ obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
+ obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
+ obj-$(CONFIG_MTK_PMIC_WRAP) += mtk-pmic-wrap.o
+ obj-$(CONFIG_MTK_SCPSYS) += mtk-scpsys.o
+-obj-$(CONFIG_MTK_SCPSYS_PM_DOMAINS) += mtk-pm-domains.o
++obj-$(CONFIG_MTK_SCPSYS_PM_DOMAINS) += mtk-pm-domains.o mt6763-smp-prep.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
+ obj-$(CONFIG_MTK_SVS) += mtk-svs.o
+diff --git c/drivers/soc/mediatek/mt6763-pm-domains.h w/drivers/soc/mediatek/mt6763-pm-domains.h
+new file mode 100644
+index 000000000..d8ec66f80
+--- /dev/null
++++ w/drivers/soc/mediatek/mt6763-pm-domains.h
+@@ -0,0 +1,106 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __SOC_MEDIATEK_MT6763_PM_DOMAINS_H
++#define __SOC_MEDIATEK_MT6763_PM_DOMAINS_H
++
++#include "mtk-pm-domains.h"
++#include <dt-bindings/power/mt6763-power.h>
++
++/*
++ * MT6763 MFG power domains extracted from stock Unihertz Atom kernel.Image
++ * (spm_mtcmos_ctrl_mfg_async, spm_mtcmos_ctrl_mfg, spm_mtcmos_ctrl_mfg_core0,
++ *  spm_mtcmos_ctrl_mfg_core1, and mfg_way_en).
++ */
++#define MT6763_TOP_AXI_PROT_EN_SET		0x02a0
++#define MT6763_TOP_AXI_PROT_EN_CLR		0x02a4
++#define MT6763_TOP_AXI_PROT_EN_STA1		0x0228
++#define MT6763_TOP_AXI_PROT_EN_1_SET		0x02a8
++#define MT6763_TOP_AXI_PROT_EN_1_CLR		0x02ac
++#define MT6763_TOP_AXI_PROT_EN_1_STA1		0x0258
++
++#define MT6763_TOP_AXI_PROT_EN_MFG		GENMASK(22, 21)
++#define MT6763_TOP_AXI_PROT_EN_1_MFG		GENMASK(21, 19)
++#define MT6763_TOP_AXI_PROT_EN_1_MFG_ACK	BIT(21)
++#define MT6763_TOP_AXI_PROT_EN_DIS		GENMASK(2, 1)
++
++static const struct scpsys_domain_data scpsys_domain_data_mt6763[] = {
++	[MT6763_POWER_DOMAIN_MFG_ASYNC] = {
++		.name = "mfg_async",
++		.sta_mask = BIT(23),
++		.ctl_offs = 0x0334,
++		.pwr_sta_offs = 0x0180,
++		.pwr_sta2nd_offs = 0x0184,
++		.sram_pdn_bits = 0,
++		.sram_pdn_ack_bits = 0,
++	},
++	[MT6763_POWER_DOMAIN_MFG] = {
++		.name = "mfg",
++		.sta_mask = BIT(4),
++		.ctl_offs = 0x0338,
++		.pwr_sta_offs = 0x0180,
++		.pwr_sta2nd_offs = 0x0184,
++		.sram_pdn_bits = GENMASK(9, 8),
++		.sram_pdn_ack_bits = GENMASK(17, 16),
++	},
++	[MT6763_POWER_DOMAIN_MFG_CORE0] = {
++		.name = "mfg_core0",
++		.sta_mask = BIT(31),
++		.ctl_offs = 0x033c,
++		.pwr_sta_offs = 0x0180,
++		.pwr_sta2nd_offs = 0x0184,
++		.sram_pdn_bits = BIT(5),
++		.sram_pdn_ack_bits = BIT(6),
++	},
++	[MT6763_POWER_DOMAIN_MFG_CORE1] = {
++		.name = "mfg_core1",
++		.sta_mask = BIT(30),
++		.ctl_offs = 0x0340,
++		.pwr_sta_offs = 0x0180,
++		.pwr_sta2nd_offs = 0x0184,
++		.sram_pdn_bits = BIT(5),
++		.sram_pdn_ack_bits = BIT(6),
++		.caps = MTK_SCPD_MFG_WAY_EN,
++		/*
++		 * Order matches stock mfg_way_en:
++		 *  power-off (0 -> 1): protect 0x2a8 (ack BIT(21) on 0x258), then 0x2a0 (ack 0x600000 on 0x228)
++		 *  power-on  (1 -> 0): unprotect 0x2a4 (0x600000), then 0x2ac (0x380000), then WAY_EN BIT(7)
++		 */
++		.bp_infracfg = {
++			{
++				.bus_prot_mask = MT6763_TOP_AXI_PROT_EN_1_MFG,
++				.bus_prot_sta_mask = MT6763_TOP_AXI_PROT_EN_1_MFG_ACK,
++				.bus_prot_set = MT6763_TOP_AXI_PROT_EN_1_SET,
++				.bus_prot_clr = MT6763_TOP_AXI_PROT_EN_1_CLR,
++				.bus_prot_sta = MT6763_TOP_AXI_PROT_EN_1_STA1,
++				.ignore_clr_ack = true,
++			},
++			BUS_PROT_WR_IGN(MT6763_TOP_AXI_PROT_EN_MFG,
++					MT6763_TOP_AXI_PROT_EN_SET,
++					MT6763_TOP_AXI_PROT_EN_CLR,
++					MT6763_TOP_AXI_PROT_EN_STA1),
++		},
++	},
++	[MT6763_POWER_DOMAIN_DIS] = {
++		.name = "dis",
++		.sta_mask = BIT(3),
++		.ctl_offs = 0x030c,
++		.pwr_sta_offs = 0x0180,
++		.pwr_sta2nd_offs = 0x0184,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		/* Keep DIS powered on at boot so simpledrm stays alive until mediatek-drm loads */
++		.caps = MTK_SCPD_ALWAYS_ON,
++		.bp_infracfg = {
++			BUS_PROT_WR_IGN(MT6763_TOP_AXI_PROT_EN_DIS,
++					MT6763_TOP_AXI_PROT_EN_SET,
++					MT6763_TOP_AXI_PROT_EN_CLR,
++					MT6763_TOP_AXI_PROT_EN_STA1),
++		},
++	},
++};
++
++static const struct scpsys_soc_data mt6763_scpsys_data = {
++	.domains_data = scpsys_domain_data_mt6763,
++	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt6763),
++};
++
++#endif /* __SOC_MEDIATEK_MT6763_PM_DOMAINS_H */
+diff --git c/drivers/soc/mediatek/mt6763-smp-prep.c w/drivers/soc/mediatek/mt6763-smp-prep.c
+new file mode 100644
+index 000000000..667c404ce
+--- /dev/null
++++ w/drivers/soc/mediatek/mt6763-smp-prep.c
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MT6763 Cluster 1 (MP1, CPUs 4..7) pre-PSCI bring-up preparation.
++ *
++ * Extracted from stock Unihertz Atom kernel.Image (cpu_hotplug_cb_notifier,
++ * armpll_control(2, 1), mp_enter_suspend(1, 1), and mt_secure_call(0xc2000216, 1)).
++ * Without ARMPLL_L powered on and ATF notified via SMC 0xc2000216 before
++ * PSCI CPU_ON(0x100), Cluster 1 locks up hard on CPU4 bring-up.
++ */
++
++#include <linux/arm-smccc.h>
++#include <linux/cpuhotplug.h>
++#include <linux/cpumask.h>
++#include <linux/delay.h>
++#include <linux/init.h>
++#include <linux/io.h>
++#include <linux/of.h>
++#include <asm/barrier.h>
++
++#define MT6763_APMIXED_PHYS		0x1000c000
++#define MT6763_APMIXED_SIZE		0x1000
++#define AP_PLL_CON3			0x000c
++#define AP_PLL_CON4			0x0010
++#define ARMPLL_L_CON0			0x0210
++#define ARMPLL_L_CON1			0x0214
++#define ARMPLL_L_PWR_CON0		0x021c
++
++#define MTK_SIP_POWER_UP_CLUSTER	0xc2000216
++
++static void __iomem *apmixed_base;
++static bool mp1_prepared;
++
++static int mt6763_cluster1_prepare(unsigned int cpu)
++{
++	struct arm_smccc_res res;
++	u32 val;
++
++	if (cpu < 4 || mp1_prepared)
++		return 0;
++
++	if (!apmixed_base) {
++		apmixed_base = ioremap(MT6763_APMIXED_PHYS, MT6763_APMIXED_SIZE);
++		if (!apmixed_base) {
++			pr_err("mt6763-smp: failed to ioremap apmixedsys\n");
++			return -ENOMEM;
++		}
++	}
++
++	/* 1. armpll_control(2, 1): power on ARMPLL_L for Cluster 1 (MP1) */
++	val = readl(apmixed_base + ARMPLL_L_PWR_CON0);
++	writel(val | BIT(0), apmixed_base + ARMPLL_L_PWR_CON0);
++	dsb(sy);
++	udelay(1);
++
++	val = readl(apmixed_base + ARMPLL_L_PWR_CON0);
++	writel(val & ~BIT(1), apmixed_base + ARMPLL_L_PWR_CON0);
++	dsb(sy);
++	udelay(1);
++
++	val = readl(apmixed_base + ARMPLL_L_CON1);
++	writel(val | BIT(31), apmixed_base + ARMPLL_L_CON1);
++	dsb(sy);
++
++	val = readl(apmixed_base + ARMPLL_L_CON0);
++	writel(val | BIT(0), apmixed_base + ARMPLL_L_CON0);
++	dsb(sy);
++	udelay(20);
++
++	/* 2. mp_enter_suspend(1, 1): clear MP1 PLL suspend masks */
++	val = readl(apmixed_base + AP_PLL_CON3);
++	writel(val & 0xfffeeeef, apmixed_base + AP_PLL_CON3);
++	dsb(sy);
++
++	val = readl(apmixed_base + AP_PLL_CON4);
++	writel(val & ~BIT(0), apmixed_base + AP_PLL_CON4);
++	dsb(sy);
++
++	/* 3. Notify ATF to power up Cluster 1 (MP1) */
++	arm_smccc_smc(MTK_SIP_POWER_UP_CLUSTER, 1, 0, 0, 0, 0, 0, 0, &res);
++
++	mp1_prepared = true;
++	pr_info("mt6763-smp: prepared Cluster 1 (MP1) before cpu%u (ARMPLL_L_CON0=0x%08x smc=0x%lx)\n",
++		cpu, readl(apmixed_base + ARMPLL_L_CON0), res.a0);
++	return 0;
++}
++
++static int __init mt6763_smp_prep_init(void)
++{
++	int ret;
++
++	if (!of_machine_is_compatible("mediatek,mt6763"))
++		return 0;
++
++	ret = cpuhp_setup_state_nocalls(CPUHP_BP_PREPARE_DYN,
++					"soc/mt6763:cluster1",
++					mt6763_cluster1_prepare, NULL);
++	if (ret < 0)
++		pr_err("mt6763-smp: failed to register cpuhp state: %d\n", ret);
++	else
++		pr_info("mt6763-smp: registered Cluster 1 (MP1) cpuhp prepare hook\n");
++
++	return 0;
++}
++early_initcall(mt6763_smp_prep_init);
+diff --git c/drivers/soc/mediatek/mtk-mmsys.c w/drivers/soc/mediatek/mtk-mmsys.c
+index d2c7a87aa..f565b5da4 100644
+--- c/drivers/soc/mediatek/mtk-mmsys.c
++++ w/drivers/soc/mediatek/mtk-mmsys.c
+@@ -95,6 +95,20 @@ static const struct mtk_mmsys_match_data mt8173_mmsys_match_data = {
+ 	},
+ };
+ 
++static const struct mtk_mmsys_driver_data mt6763_mmsys_driver_data = {
++	.clk_driver = "clk-mt6763-mm",
++	.routes = mmsys_mt8183_routing_table,
++	.num_routes = ARRAY_SIZE(mmsys_mt8183_routing_table),
++	.sw0_rst_offset = MT8183_MMSYS_SW0_RST_B,
++};
++
++static const struct mtk_mmsys_match_data mt6763_mmsys_match_data = {
++	.num_drv_data = 1,
++	.drv_data = {
++		&mt6763_mmsys_driver_data,
++	},
++};
++
+ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
+ 	.clk_driver = "clk-mt8183-mm",
+ 	.routes = mmsys_mt8183_routing_table,
+@@ -395,6 +409,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
+ 		.compatible = "mediatek,mt8173-mmsys",
+ 		.data = &mt8173_mmsys_match_data,
+ 	},
++	{
++		.compatible = "mediatek,mt6763-mmsys",
++		.data = &mt6763_mmsys_match_data,
++	},
+ 	{
+ 		.compatible = "mediatek,mt8183-mmsys",
+ 		.data = &mt8183_mmsys_match_data,
+diff --git c/drivers/soc/mediatek/mtk-mutex.c w/drivers/soc/mediatek/mtk-mutex.c
+index c1a33d520..c7b08b6f9 100644
+--- c/drivers/soc/mediatek/mtk-mutex.c
++++ w/drivers/soc/mediatek/mtk-mutex.c
+@@ -848,6 +848,8 @@ static const struct of_device_id mutex_driver_dt_match[] = {
+ 	  .data = &mt8167_mutex_driver_data},
+ 	{ .compatible = "mediatek,mt8173-disp-mutex",
+ 	  .data = &mt8173_mutex_driver_data},
++	{ .compatible = "mediatek,mt6763-disp-mutex",
++	  .data = &mt8183_mutex_driver_data},
+ 	{ .compatible = "mediatek,mt8183-disp-mutex",
+ 	  .data = &mt8183_mutex_driver_data},
+ 	{ .compatible = "mediatek,mt8186-disp-mutex",
+diff --git c/drivers/soc/mediatek/mtk-pm-domains.c w/drivers/soc/mediatek/mtk-pm-domains.c
+index 09e3c38b8..ff0cc87cb 100644
+--- c/drivers/soc/mediatek/mtk-pm-domains.c
++++ w/drivers/soc/mediatek/mtk-pm-domains.c
+@@ -16,6 +16,7 @@
+ #include <linux/regulator/consumer.h>
+ #include <linux/soc/mediatek/infracfg.h>
+ 
++#include "mt6763-pm-domains.h"
+ #include "mt6795-pm-domains.h"
+ #include "mt8167-pm-domains.h"
+ #include "mt8173-pm-domains.h"
+@@ -132,9 +133,13 @@ static int _scpsys_bus_protect_enable(const struct scpsys_bus_prot_data *bpd, st
+ 		else
+ 			regmap_write(regmap, bpd[i].bus_prot_set, mask);
+ 
+-		ret = regmap_read_poll_timeout(regmap, bpd[i].bus_prot_sta,
+-					       val, (val & mask) == mask,
+-					       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
++		{
++			u32 sta_mask = bpd[i].bus_prot_sta_mask ? : mask;
++
++			ret = regmap_read_poll_timeout(regmap, bpd[i].bus_prot_sta,
++						       val, (val & sta_mask) == sta_mask,
++						       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
++		}
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -232,9 +237,11 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
+ 	regmap_clear_bits(scpsys->base, pd->data->ctl_offs, PWR_ISO_BIT);
+ 	regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_RST_B_BIT);
+ 
+-	ret = clk_bulk_prepare_enable(pd->num_subsys_clks, pd->subsys_clks);
+-	if (ret)
+-		goto err_pwr_ack;
++	if (!MTK_SCPD_CAPS(pd, MTK_SCPD_MFG_WAY_EN)) {
++		ret = clk_bulk_prepare_enable(pd->num_subsys_clks, pd->subsys_clks);
++		if (ret)
++			goto err_pwr_ack;
++	}
+ 
+ 	ret = scpsys_sram_enable(pd);
+ 	if (ret < 0)
+@@ -244,6 +251,14 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
+ 	if (ret < 0)
+ 		goto err_disable_sram;
+ 
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_MFG_WAY_EN)) {
++		if (pd->infracfg)
++			regmap_set_bits(pd->infracfg, 0x200, BIT(7));
++		ret = clk_bulk_prepare_enable(pd->num_subsys_clks, pd->subsys_clks);
++		if (ret)
++			goto err_disable_sram;
++	}
++
+ 	return 0;
+ 
+ err_disable_sram:
+@@ -264,6 +279,12 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
+ 	bool tmp;
+ 	int ret;
+ 
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_MFG_WAY_EN)) {
++		clk_bulk_disable_unprepare(pd->num_subsys_clks, pd->subsys_clks);
++		if (pd->infracfg)
++			regmap_clear_bits(pd->infracfg, 0x200, BIT(7));
++	}
++
+ 	ret = scpsys_bus_protect_enable(pd);
+ 	if (ret < 0)
+ 		return ret;
+@@ -272,7 +293,8 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	clk_bulk_disable_unprepare(pd->num_subsys_clks, pd->subsys_clks);
++	if (!MTK_SCPD_CAPS(pd, MTK_SCPD_MFG_WAY_EN))
++		clk_bulk_disable_unprepare(pd->num_subsys_clks, pd->subsys_clks);
+ 
+ 	/* subsys power off */
+ 	regmap_clear_bits(scpsys->base, pd->data->ctl_offs, PWR_RST_B_BIT);
+@@ -559,6 +581,10 @@ static void scpsys_domain_cleanup(struct scpsys *scpsys)
+ }
+ 
+ static const struct of_device_id scpsys_of_match[] = {
++	{
++		.compatible = "mediatek,mt6763-power-controller",
++		.data = &mt6763_scpsys_data,
++	},
+ 	{
+ 		.compatible = "mediatek,mt6795-power-controller",
+ 		.data = &mt6795_scpsys_data,
+diff --git c/drivers/soc/mediatek/mtk-pm-domains.h w/drivers/soc/mediatek/mtk-pm-domains.h
+index 7d3c0c363..24949d0b9 100644
+--- c/drivers/soc/mediatek/mtk-pm-domains.h
++++ w/drivers/soc/mediatek/mtk-pm-domains.h
+@@ -10,6 +10,7 @@
+ #define MTK_SCPD_DOMAIN_SUPPLY		BIT(4)
+ /* can't set MTK_SCPD_KEEP_DEFAULT_OFF at the same time */
+ #define MTK_SCPD_ALWAYS_ON		BIT(5)
++#define MTK_SCPD_MFG_WAY_EN		BIT(6)
+ #define MTK_SCPD_CAPS(_scpd, _x)	((_scpd)->data->caps & (_x))
+ 
+ #define SPM_VDE_PWR_CON			0x0210
+@@ -67,6 +68,7 @@
+ 
+ struct scpsys_bus_prot_data {
+ 	u32 bus_prot_mask;
++	u32 bus_prot_sta_mask;
+ 	u32 bus_prot_set;
+ 	u32 bus_prot_clr;
+ 	u32 bus_prot_sta;
+diff --git c/drivers/tty/serial/Makefile w/drivers/tty/serial/Makefile
+index 238a9557b..8e50483d5 100644
+--- c/drivers/tty/serial/Makefile
++++ w/drivers/tty/serial/Makefile
+@@ -93,3 +93,4 @@ obj-$(CONFIG_SERIAL_MCTRL_GPIO)	+= serial_mctrl_gpio.o
+ 
+ obj-$(CONFIG_SERIAL_KGDB_NMI) += kgdb_nmi.o
+ obj-$(CONFIG_KGDB_SERIAL_CONSOLE) += kgdboc.o
++obj-y += atom_dsi_con.o
+diff --git c/drivers/tty/serial/atom_dsi_con.c w/drivers/tty/serial/atom_dsi_con.c
+new file mode 100644
+index 000000000..98cfb2034
+--- /dev/null
++++ w/drivers/tty/serial/atom_dsi_con.c
+@@ -0,0 +1,326 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Minimal MT6763 DSI0 CMD_MODE 8x8 framebuffer earlycon & console
++ * for Unihertz Atom (240x432, OVL0 layer 3 at 0x7fdd0000, pitch 960, eBGRA8888).
++ */
++#include <linux/atomic.h>
++#include <linux/console.h>
++#include <linux/export.h>
++#include <linux/font.h>
++#include <linux/init.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/serial_core.h>
++#include <linux/spinlock.h>
++#include <linux/string.h>
++#include <asm/barrier.h>
++#include <asm/early_ioremap.h>
++
++#define ATOM_FB_PHYS		0x7fdd0000UL
++#define ATOM_FB_W		240
++#define ATOM_FB_H		432
++#define ATOM_FB_PITCH		960
++#define ATOM_FB_MAP_SIZE	0x66000UL	/* 414720 bytes rounded up to 4K */
++
++/* Early fixmap split: 256 rows * 960 = 0x3c000 (240 KiB <= 256 KiB slot) */
++#define ATOM_EARLY_SPLIT_Y	256
++#define ATOM_EARLY_TOP_SIZE	0x3c000UL
++#define ATOM_EARLY_BOT_PHYS	(ATOM_FB_PHYS + ATOM_EARLY_TOP_SIZE)
++#define ATOM_EARLY_BOT_SIZE	0x2a000UL	/* 176 * 960 = 0x29400 -> 4K aligned */
++
++/* MT6763 DSI0 (0x14014000) + DISP_MUTEX (0x14016000) */
++#define ATOM_MMIO_PHYS		0x14014000UL
++#define ATOM_MMIO_SIZE		0x3000UL
++#define DSI0_START		0x0000
++#define DSI0_INTSTA		0x000c
++#define DSI0_CMDQ_SIZE		0x0060
++#define DSI0_CMDQ0		0x0200
++#define MUTEX0_EN		0x2020
++#define DSI_BUSY_BIT		BIT(31)
++
++/* eBGRA8888 little-endian: 0xAARRGGBB */
++#define ATOM_BG_COLOR		0xFF001840U	/* Dark navy blue */
++#define ATOM_FG_COLOR		0xFFFFFFFFU	/* Bright white */
++
++#define ATOM_FONT_W		8
++#define ATOM_FONT_H		8
++#define ATOM_COLS		(ATOM_FB_W / ATOM_FONT_W)	/* 30 */
++#define ATOM_ROWS		(ATOM_FB_H / ATOM_FONT_H)	/* 54 */
++
++static DEFINE_RAW_SPINLOCK(atom_con_lock);
++
++static void __iomem *fb_early_top;
++static void __iomem *fb_early_bot;
++static void __iomem *mmio_early;
++
++static void __iomem *fb_perm;
++static void __iomem *mmio_perm;
++
++static bool atom_use_perm;
++static bool atom_early_active;
++static atomic_t atom_handed_off = ATOMIC_INIT(0);
++
++static char text_buf[ATOM_ROWS][ATOM_COLS];
++static int cur_col;
++static int cur_row;
++
++static inline void __iomem *atom_fb_row_ptr(int y)
++{
++	if (atom_use_perm)
++		return fb_perm + (size_t)y * ATOM_FB_PITCH;
++	if (y < ATOM_EARLY_SPLIT_Y)
++		return fb_early_top + (size_t)y * ATOM_FB_PITCH;
++	return fb_early_bot + (size_t)(y - ATOM_EARLY_SPLIT_Y) * ATOM_FB_PITCH;
++}
++
++static inline bool atom_fb_ready(void)
++{
++	if (atom_use_perm)
++		return fb_perm && mmio_perm;
++	return fb_early_top && fb_early_bot && mmio_early;
++}
++
++static void __atom_dsi_flush_locked(void)
++{
++	void __iomem *mmio = atom_use_perm ? mmio_perm : mmio_early;
++	int i;
++
++	if (!mmio)
++		return;
++
++	dsb(sy);
++
++	for (i = 0; i < 100000; i++) {
++		if (!(readl_relaxed(mmio + DSI0_INTSTA) & DSI_BUSY_BIT))
++			break;
++		cpu_relax();
++	}
++
++	writel_relaxed(1, mmio + MUTEX0_EN);
++	dsb(sy);
++	writel_relaxed(0x002c3909U, mmio + DSI0_CMDQ0);
++	writel_relaxed(1, mmio + DSI0_CMDQ_SIZE);
++	dsb(sy);
++	writel_relaxed(0, mmio + DSI0_START);
++	dsb(sy);
++	writel_relaxed(1, mmio + DSI0_START);
++	dsb(sy);
++}
++
++void atom_dsi_flush(void)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&atom_con_lock, flags);
++	if (atom_use_perm && mmio_perm)
++		__atom_dsi_flush_locked();
++	raw_spin_unlock_irqrestore(&atom_con_lock, flags);
++}
++EXPORT_SYMBOL_GPL(atom_dsi_flush);
++
++void atom_dsi_con_handoff(void)
++{
++	atomic_set(&atom_handed_off, 1);
++}
++EXPORT_SYMBOL_GPL(atom_dsi_con_handoff);
++
++static void atom_draw_glyph(int col, int row, unsigned char ch)
++{
++	const u8 *glyph = (const u8 *)font_vga_8x8.data + ((size_t)ch * ATOM_FONT_H);
++	int dy, dx;
++
++	for (dy = 0; dy < ATOM_FONT_H; dy++) {
++		void __iomem *dst = atom_fb_row_ptr(row * ATOM_FONT_H + dy) +
++				    (size_t)col * ATOM_FONT_W * 4;
++		u8 bits = glyph[dy];
++
++		for (dx = 0; dx < ATOM_FONT_W; dx++) {
++			u32 px = (bits & (0x80U >> dx)) ? ATOM_FG_COLOR : ATOM_BG_COLOR;
++
++			writel_relaxed(px, dst + (size_t)dx * 4);
++		}
++	}
++}
++
++static void atom_clear_screen(void)
++{
++	int y, x;
++
++	memset(text_buf, ' ', sizeof(text_buf));
++	cur_col = 0;
++	cur_row = 0;
++
++	for (y = 0; y < ATOM_FB_H; y++) {
++		void __iomem *dst = atom_fb_row_ptr(y);
++
++		for (x = 0; x < ATOM_FB_W; x++)
++			writel_relaxed(ATOM_BG_COLOR, dst + (size_t)x * 4);
++	}
++}
++
++static void atom_scroll_up(void)
++{
++	int r, c;
++
++	memmove(text_buf[0], text_buf[1], (ATOM_ROWS - 1) * ATOM_COLS);
++	memset(text_buf[ATOM_ROWS - 1], ' ', ATOM_COLS);
++
++	for (r = 0; r < ATOM_ROWS; r++) {
++		for (c = 0; c < ATOM_COLS; c++)
++			atom_draw_glyph(c, r, (unsigned char)text_buf[r][c]);
++	}
++}
++
++static void atom_newline(void)
++{
++	cur_col = 0;
++	cur_row++;
++	if (cur_row >= ATOM_ROWS) {
++		atom_scroll_up();
++		cur_row = ATOM_ROWS - 1;
++	}
++}
++
++static void atom_putc(char ch)
++{
++	if (ch == '\r') {
++		cur_col = 0;
++		return;
++	}
++	if (ch == '\n') {
++		atom_newline();
++		return;
++	}
++	if (ch == '\t') {
++		int spaces = 4 - (cur_col & 3);
++
++		while (spaces--)
++			atom_putc(' ');
++		return;
++	}
++
++	if ((unsigned char)ch < 0x20 || (unsigned char)ch > 0x7e)
++		ch = ' ';
++
++	if (cur_col >= ATOM_COLS)
++		atom_newline();
++
++	text_buf[cur_row][cur_col] = ch;
++	atom_draw_glyph(cur_col, cur_row, (unsigned char)ch);
++	cur_col++;
++}
++
++static void atom_dsi_write(struct console *co, const char *s, unsigned int count)
++{
++	unsigned long flags;
++	bool locked;
++	unsigned int i;
++
++	if (atomic_read(&atom_handed_off) && !oops_in_progress)
++		return;
++
++	if (oops_in_progress)
++		locked = raw_spin_trylock_irqsave(&atom_con_lock, flags);
++	else {
++		raw_spin_lock_irqsave(&atom_con_lock, flags);
++		locked = true;
++	}
++
++	if (!atom_fb_ready())
++		goto out;
++
++	for (i = 0; i < count; i++)
++		atom_putc(s[i]);
++
++	__atom_dsi_flush_locked();
++
++out:
++	if (locked)
++		raw_spin_unlock_irqrestore(&atom_con_lock, flags);
++}
++
++static int __init atom_dsi_earlycon_setup(struct earlycon_device *device,
++					  const char *opt)
++{
++	unsigned long flags;
++
++	fb_early_top = early_ioremap(ATOM_FB_PHYS, ATOM_EARLY_TOP_SIZE);
++	fb_early_bot = early_ioremap(ATOM_EARLY_BOT_PHYS, ATOM_EARLY_BOT_SIZE);
++	mmio_early = early_ioremap(ATOM_MMIO_PHYS, ATOM_MMIO_SIZE);
++
++	if (!fb_early_top || !fb_early_bot || !mmio_early) {
++		if (fb_early_top)
++			early_iounmap(fb_early_top, ATOM_EARLY_TOP_SIZE);
++		if (fb_early_bot)
++			early_iounmap(fb_early_bot, ATOM_EARLY_BOT_SIZE);
++		if (mmio_early)
++			early_iounmap(mmio_early, ATOM_MMIO_SIZE);
++		fb_early_top = fb_early_bot = mmio_early = NULL;
++		return -ENOMEM;
++	}
++
++	raw_spin_lock_irqsave(&atom_con_lock, flags);
++	atom_clear_screen();
++	__atom_dsi_flush_locked();
++	raw_spin_unlock_irqrestore(&atom_con_lock, flags);
++
++	atom_early_active = true;
++	device->con->write = atom_dsi_write;
++	return 0;
++}
++EARLYCON_DECLARE(atomdsi, atom_dsi_earlycon_setup);
++
++static struct console atom_dsi_console = {
++	.name	= "atomdsi",
++	.write	= atom_dsi_write,
++	.flags	= CON_PRINTBUFFER | CON_ENABLED,
++	.index	= -1,
++};
++
++static int __init atom_dsi_con_upgrade(void)
++{
++	void __iomem *new_fb;
++	void __iomem *new_mmio;
++	void __iomem *old_top, *old_bot, *old_mmio;
++	unsigned long flags;
++
++	new_fb = ioremap_wc(ATOM_FB_PHYS, ATOM_FB_MAP_SIZE);
++	new_mmio = ioremap(ATOM_MMIO_PHYS, ATOM_MMIO_SIZE);
++	if (!new_fb || !new_mmio) {
++		if (new_fb)
++			iounmap(new_fb);
++		if (new_mmio)
++			iounmap(new_mmio);
++		return -ENOMEM;
++	}
++
++	raw_spin_lock_irqsave(&atom_con_lock, flags);
++	fb_perm = new_fb;
++	mmio_perm = new_mmio;
++	old_top = fb_early_top;
++	old_bot = fb_early_bot;
++	old_mmio = mmio_early;
++	fb_early_top = NULL;
++	fb_early_bot = NULL;
++	mmio_early = NULL;
++	atom_use_perm = true;
++	if (!atom_early_active) {
++		atom_clear_screen();
++		__atom_dsi_flush_locked();
++	}
++	raw_spin_unlock_irqrestore(&atom_con_lock, flags);
++
++	if (old_top)
++		early_iounmap(old_top, ATOM_EARLY_TOP_SIZE);
++	if (old_bot)
++		early_iounmap(old_bot, ATOM_EARLY_BOT_SIZE);
++	if (old_mmio)
++		early_iounmap(old_mmio, ATOM_MMIO_SIZE);
++
++	if (!atom_early_active)
++		register_console(&atom_dsi_console);
++
++	return 0;
++}
++arch_initcall(atom_dsi_con_upgrade);
++
+diff --git c/include/dt-bindings/power/mt6763-power.h w/include/dt-bindings/power/mt6763-power.h
+new file mode 100644
+index 000000000..8e3d6e764
+--- /dev/null
++++ w/include/dt-bindings/power/mt6763-power.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _DT_BINDINGS_POWER_MT6763_POWER_H
++#define _DT_BINDINGS_POWER_MT6763_POWER_H
++
++#define MT6763_POWER_DOMAIN_MFG_ASYNC		0
++#define MT6763_POWER_DOMAIN_MFG			1
++#define MT6763_POWER_DOMAIN_MFG_CORE0		2
++#define MT6763_POWER_DOMAIN_MFG_CORE1		3
++#define MT6763_POWER_DOMAIN_DIS			4
++
++#endif /* _DT_BINDINGS_POWER_MT6763_POWER_H */

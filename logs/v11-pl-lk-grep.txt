@@ -1,0 +1,40 @@
+[PMIC]TOP_RST_MISC[0x156]=0x1204
+[pmic_check_rst] PMIC Cold Reset
+[PMIC]just_rst = 0
+[PMIC]pmic_wdt_set
+[PMIC]pmic_wdt_set Reg[0x156]=0x1225
+[RGU] RGU SWSYSRST:  0x8000
+[RGU] mtk_wdt_mode_config mode value=10, tmp:22000010
+[RGU] mtk_wdt_mode_config mode value=5D, tmp:2200005D
+[RGU] mtk_wdt_reset_deglitch_enable: MTK_WDT_RSTDEG_EN1(8000A357), MTK_WDT_RSTDEG_EN2(800067D2)
+[RGU] mtk_wdt_init: MTK_WDT_DEBUG_CTL(0x200F1)
+[RGU] mtk_wdt_init: MTK_WDT_DEBUG_CTL2(0xFF)
+[RGU] mtk_wdt_init: MTK_WDT_LATCH_CTL(0x1F71)
+[RGU] mtk_wdt_init: MTK_WDT_REQ_MODE(3E0013), MTK_WDT_REQ_IRQ_EN(3E0013)
+[RTC] enable_dcxo first con = 0x486, osc32con = 0xDBEE, sec = 0x25C0
+[RTC] rtc_2sec_reboot_check 0x25C0, without 2sec reboot, type 0x2
+[PLFM] WDT reboot bypass power key!
+[9] [WDT]  mtk_wdt_mode LK config  mode value=5d
+[9] [WDT]  mtk_wdt_mode_config LK  mode value=10, tmp:22000010
+[9] [WDT] wdt init
+[9] [WDT]  mtk_wdt_mode LK config  mode value=10
+[9] [WDT]  mtk_wdt_mode_config LK  mode value=5d, tmp:2200005d
+RAM_CONSOLE. set reboot reason info failed: off_linux:0x0, off_llk:0x0, off_pl:0x40, reinit flag:1
+[431] mrdump_write_log: Enter
+[431] mrdump_write_log: offset 53002240 size 20971520
+kedump: boot_reason(4)
+RAM_CONSOLE. wdt_status 0x800, fiq_step 0x0, exp_type 0x0
+RAM_CONSOLE. set reboot reason info done
+kedump: read SYS_PSTORE_RAW from offset 0x1a00 size 0xe0000
+RAM_CONSOLE. wdt_status 0x5, fiq_step 0x0, exp_type 0x0
+RAM_CONSOLE. set reboot reason info done
+[453] [LK_ENV]get_env reboot_meta_flag from area 0
+[454] kpd_sw_pwrkey = 116, kpd_hw_pwrkey = 8, kpd_sw_rstkey = 102, kpd_hw_rstkey = 17
+[503] [WDT] WDT get boot reason is 4 from pre-loader
+[544] mt6370_enable_wdt: en = 1
+[864] mt6370_enable_wdt: en = 0
+[6628] rc_wdt_status = 5, rc_exp_type = 0
+[6652] DTS node:pstore-reserved-memory@54410000 reserved start: 0x54410000 size: 0xe0000
+[6711]        :  androidboot.dtbo_idx=0 printk.disable_uart=1 bootprof.pl_t=5263 bootprof.lk_t=6628 bootprof.logo_t=540 boot_reason=4 androidbo
+[6712]        : ot.serialno=xxxxxxxxxxxxxxxx androidboot.bootreason=watchdog gpt=1 usb2jtag_mode=0 mrdump_ddrsv=yes mrdump_cb=0x11e000,0x2000
+[6714] lk boot reason = wdt_by_pass_pwk

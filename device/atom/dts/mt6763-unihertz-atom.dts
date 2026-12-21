@@ -246,3 +246,35 @@
 &usb2phy {
 	status = "okay";
 };
+
+&gpu {
+	status = "okay";
+};
+
+&dsi0 {
+	status = "okay";
+
+	panel: panel@0 {
+		compatible = "unihertz,atom-r63308";
+		reg = <0>;
+		reset-gpios = <&pio 45 GPIO_ACTIVE_LOW>;
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
